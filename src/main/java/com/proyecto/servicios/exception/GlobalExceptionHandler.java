@@ -82,6 +82,16 @@ public class GlobalExceptionHandler {
         return respuestaError(HttpStatus.UNAUTHORIZED, exception.getMessage());
     }
 
+    @ExceptionHandler(GestoPagoVerificacionException.class)
+    public ResponseEntity<GenericResponse<Void>> manejarVerificacion(GestoPagoVerificacionException exception) {
+        var estado = switch (exception.getMotivo()) {
+            case CODIGO_INVALIDO -> HttpStatus.UNAUTHORIZED;
+            case LIMITE -> HttpStatus.TOO_MANY_REQUESTS;
+            case CORREO_NO_DISPONIBLE -> HttpStatus.SERVICE_UNAVAILABLE;
+        };
+        return respuestaError(estado, exception.getMessage());
+    }
+
     @ExceptionHandler(GestoPagoUsuarioInactivoException.class)
     public ResponseEntity<GenericResponse<Void>> manejarUsuarioInactivo(
             GestoPagoUsuarioInactivoException exception) {

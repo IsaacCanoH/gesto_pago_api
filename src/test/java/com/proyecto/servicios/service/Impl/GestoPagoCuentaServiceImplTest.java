@@ -66,7 +66,7 @@ class GestoPagoCuentaServiceImplTest {
         var cuenta = cuenta();
         cuenta.setSaldo(BigDecimal.ZERO);
         var usuario = usuario(7);
-        when(cuentas.findByNumeroCuenta(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
+        when(cuentas.findByNumeroCuentaParaRetener(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
         when(usuarios.findById(5)).thenReturn(Optional.of(usuario));
 
         servicio().cancelarCuenta(cuenta.getNumeroCuenta(), 5);
@@ -79,7 +79,7 @@ class GestoPagoCuentaServiceImplTest {
     @Test
     void noCancelaCuentaAjena() {
         var cuenta = cuenta();
-        when(cuentas.findByNumeroCuenta(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
+        when(cuentas.findByNumeroCuentaParaRetener(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
         when(usuarios.findById(5)).thenReturn(Optional.of(usuario(8)));
 
         assertThrows(GestoPagoAccesoDenegadoException.class,
@@ -90,11 +90,60 @@ class GestoPagoCuentaServiceImplTest {
     @Test
     void noCancelaCuentaConSaldo() {
         var cuenta = cuenta();
-        when(cuentas.findByNumeroCuenta(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
+        when(cuentas.findByNumeroCuentaParaRetener(cuenta.getNumeroCuenta())).thenReturn(Optional.of(cuenta));
         when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
 
         assertThrows(GestoPagoCuentaNoCancelableException.class,
                 () -> servicio().cancelarCuenta(cuenta.getNumeroCuenta(), 5));
+    }
+
+    @Test
+    void desactivaPorIdLaCuentaPropiaYAdmiteReintentos() {
+        var cuenta = cuenta();
+        cuenta.setSaldo(BigDecimal.ZERO);
+        var usuario = usuario(7);
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario));
+        when(cuentas.findByIdParaRetener(42, 7)).thenReturn(Optional.of(cuenta));
+
+        servicio().desactivarCuentaPorId(42, 5);
+        servicio().desactivarCuentaPorId(42, 5);
+
+        assertEquals("INACTIVA", cuenta.getEstatus());
+        assertTrue(usuario.isActivo());
+        assertTrue(usuario.getCliente().isActiva());
+    }
+
+    @Test
+    void rechazaIdentificadorInexistenteOAjeno() {
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
+        when(cuentas.findByIdParaRetener(42, 7)).thenReturn(Optional.empty());
+
+        assertThrows(GestoPagoCuentaNoEncontradaException.class,
+                () -> servicio().desactivarCuentaPorId(42, 5));
+    }
+
+    @Test
+    void rechazaDesactivacionPorIdConSaldo() {
+        var cuenta = cuenta();
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
+        when(cuentas.findByIdParaRetener(42, 7)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(GestoPagoCuentaNoCancelableException.class,
+                () -> servicio().desactivarCuentaPorId(42, 5));
+        assertEquals("ACTIVA", cuenta.getEstatus());
+    }
+
+    @Test
+    void rechazaDesactivacionConSaldoRetenido() {
+        var cuenta = cuenta();
+        cuenta.setSaldo(BigDecimal.ZERO);
+        cuenta.setSaldoRetenido(BigDecimal.ONE);
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
+        when(cuentas.findByIdParaRetener(42, 7)).thenReturn(Optional.of(cuenta));
+
+        assertThrows(GestoPagoCuentaNoCancelableException.class,
+                () -> servicio().desactivarCuentaPorId(42, 5));
+        assertEquals("ACTIVA", cuenta.getEstatus());
     }
 
     private GestoPagoCuentaServiceImpl servicio() {

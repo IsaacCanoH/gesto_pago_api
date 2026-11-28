@@ -5,6 +5,8 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,6 +19,8 @@ import com.proyecto.servicios.exception.GestoPagoPagoNoEncontradoException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioNoEncontradoException;
 import com.proyecto.servicios.model.gestopago.GestoPagoFormularioTx;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoConsultaResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaConfirmacion;
 import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaEnvio;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCuentaRepository;
@@ -115,13 +119,25 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
     @Override
     @Transactional(transactionManager = "sfTransactionManager", readOnly = true)
     public GestoPagoPagoConsultaResponse consultar(String upc, Integer usuarioId) {
-        GestoPagoUsuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(GestoPagoUsuarioNoEncontradoException::new);
+        Integer clienteId = obtenerClienteId(usuarioId);
         GestoPagoPago pago = pagoRepository.findByUpc(upc)
-                .filter(encontrado -> encontrado.getCuenta().getCliente().getId()
-                        .equals(usuario.getCliente().getId()))
+                .filter(encontrado -> encontrado.getCuenta().getCliente().getId().equals(clienteId))
                 .orElseThrow(GestoPagoPagoNoEncontradoException::new);
         return GestoPagoPagoConsultaResponse.desde(pago);
+    }
+
+    @Override
+    @Transactional(transactionManager = "sfTransactionManager", readOnly = true)
+    public Page<GestoPagoPagoHistorialResponse> consultarHistorial(
+            Integer usuarioId, GestoPagoPagoHistorialRequest request) {
+        return pagoRepository.buscarHistorialPorCliente(obtenerClienteId(usuarioId),
+                PageRequest.of(request.getPagina(), request.getTamanio()));
+    }
+
+    private Integer obtenerClienteId(Integer usuarioId) {
+        GestoPagoUsuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(GestoPagoUsuarioNoEncontradoException::new);
+        return usuario.getCliente().getId();
     }
 
     private GestoPagoPago buscarBloqueado(Long pagoId) {

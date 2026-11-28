@@ -98,7 +98,7 @@ class GestoPagoClienteRegistroRequestTest {
         assertFalse(valido(request, "telefonoMovil"));
         assertFalse(valido(request, "telefonoAlternativo"));
 
-        request.setCorreo("cliente@example.com");
+        request.setCorreo("cliente@gmail.com");
         request.setTelefonoMovil("5512345678");
         request.setTelefonoAlternativo(null);
         assertTrue(valido(request, "correo"));
@@ -171,6 +171,17 @@ class GestoPagoClienteRegistroRequestTest {
 
         assertEquals("debe tener 13 caracteres: 4 letras, 6 dígitos y 3 alfanuméricos",
                 errores.iterator().next().getMessage());
+    }
+
+    @Test
+    void soloAdmiteElDominioGmailEnRegistrosNuevos() {
+        var request = new GestoPagoClienteRegistroRequest();
+        for (String correo : List.of("cliente@outlook.com", "cliente@gmail.com.ejemplo.com", "cliente@gmail")) {
+            request.setCorreo(correo);
+            assertFalse(valido(request, "correo"));
+        }
+        request.setCorreo("cliente@GMAIL.COM");
+        assertTrue(valido(request, "correo"));
     }
 
     private boolean valido(GestoPagoClienteRegistroRequest request, String campo) {

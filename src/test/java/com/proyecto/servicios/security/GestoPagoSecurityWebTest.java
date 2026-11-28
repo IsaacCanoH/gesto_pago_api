@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -14,6 +15,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
 
 import com.proyecto.servicios.config.GestoPagoSecurityConfig;
 import com.proyecto.servicios.controller.GestoPagoAuthController;
@@ -24,12 +27,18 @@ import com.proyecto.servicios.controller.GestoPagoUsuarioController;
 import com.proyecto.servicios.entity.gestopago.GestoPagoEstadoPago;
 import com.proyecto.servicios.exception.GestoPagoCredencialesInvalidasException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioInactivoException;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaGestionResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaPropiaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginRequest;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoVerificacionPendiente;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoConsultaResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoReservaPagoCommand;
 import com.proyecto.servicios.model.gestopago.GestoPagoUsuarioConsultaResponse;
 import com.proyecto.servicios.service.GestoPagoAuthService;
+import com.proyecto.servicios.service.GestoPagoSesionService;
 import com.proyecto.servicios.service.GestoPagoClienteConsultaService;
 import com.proyecto.servicios.service.GestoPagoClienteService;
 import com.proyecto.servicios.service.GestoPagoCuentaService;
@@ -39,11 +48,14 @@ import com.proyecto.servicios.service.GestoPagoPinService;
 import com.proyecto.servicios.service.GestoPagoUsuarioService;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -85,21 +97,68 @@ class GestoPagoSecurityWebTest {
     private GestoPagoPinService pinService;
 
     @MockBean
-    private GestoPagoJwtService jwtService;
+    private GestoPagoSesionService sesionService;
 
     @Test
     void loginPublico() throws Exception {
-        when(authService.iniciarSesion(any(GestoPagoLoginRequest.class)))
-                .thenReturn(new GestoPagoLoginResponse("token", Instant.now()));
+        UUID id = UUID.randomUUID();
+        var pendiente = new GestoPagoVerificacionPendiente(id, Instant.now(), Instant.now());
+        when(authService.iniciarSesion(any(GestoPagoLoginRequest.class))).thenReturn(pendiente);
 
         mvc.perform(post("/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"correo\":\"cliente@example.com\","
                                 + "\"contrasena\":\"ClaveSegura1!\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.datos.token").value("token"))
+                .andExpect(jsonPath("$.datos.idVerificacion").value(id.toString()))
                 .andExpect(jsonPath("$.datos.expiraEn").exists())
-                .andExpect(jsonPath("$.datos.tipo").doesNotExist());
+                .andExpect(jsonPath("$.datos.reenviarDesde").exists())
+                .andExpect(jsonPath("$.datos.token").doesNotExist());
+    }
+
+    @Test
+    void logoutRequiereJwtYRevocaElTokenAutenticado() throws Exception {
+        mvc.perform(post("/auth/logout")).andExpect(status().isUnauthorized());
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+
+        mvc.perform(post("/auth/logout")
+                        .header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"usuarioId\":99,\"token\":\"otro-token\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.codigo").value(0));
+
+        verify(sesionService).cerrar("token-valido");
+    }
+
+    @Test
+    void rechazaElAccesoSiNoSePuedeConsultarLaRevocacion() throws Exception {
+        when(sesionService.validar("token-valido"))
+                .thenThrow(new DataAccessResourceFailureException("prueba"));
+        mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer token-valido"))
+                .andExpect(status().isServiceUnavailable());
+    }
+
+    @Test
+    void refreshPublicoValidaElCuerpoYDevuelveLosDosTokens() throws Exception {
+        String refresh = "r".repeat(43);
+        when(sesionService.renovar(refresh)).thenReturn(
+                new GestoPagoLoginResponse("nuevo-jwt", Instant.now(), "nuevo-refresh", Instant.now()));
+        mvc.perform(post("/auth/refresh")
+                        .header("Authorization", "Bearer expirado")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"refreshToken\":\"" + refresh + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.datos.token").value("nuevo-jwt"))
+                .andExpect(jsonPath("$.datos.refreshToken").value("nuevo-refresh"));
+
+        for (String cuerpo : List.of("{}", "{\"refreshToken\":\"\"}", "{\"refreshToken\":\"corto\"}")) {
+            mvc.perform(post("/auth/refresh").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errores.refreshToken").exists());
+        }
     }
 
     @Test
@@ -113,7 +172,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void tokenValido() throws Exception {
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
         when(usuarioService.consultarUsuario(7, 7))
@@ -130,7 +189,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void tokenInvalido() throws Exception {
-        when(jwtService.verificar("token-malo"))
+        when(sesionService.validar("token-malo"))
                 .thenThrow(new GestoPagoCredencialesInvalidasException());
 
         mvc.perform(post("/usuarios/consultar")
@@ -143,7 +202,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void tokenDeUsuarioInactivo() throws Exception {
-        when(jwtService.verificar("token-anterior")).thenReturn(7);
+        when(sesionService.validar("token-anterior")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenThrow(new GestoPagoUsuarioInactivoException());
 
@@ -180,23 +239,159 @@ class GestoPagoSecurityWebTest {
                         .content(cuerpo))
                 .andExpect(status().isUnauthorized());
 
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
         when(estadoPagoService.consultar("P12345678901234", 7))
                 .thenReturn(new GestoPagoPagoConsultaResponse(
                         "P12345678901234", "00000000000000000007", 205L,
                         BigDecimal.TEN, GestoPagoEstadoPago.PENDIENTE,
-                        false, Instant.now(), null, null, null));
+                        false, Instant.now(), null, null, null, null));
 
         mvc.perform(post("/pagos/consultar")
                         .header("Authorization", "Bearer token-valido")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(cuerpo))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.estatus").value("PENDIENTE"));
+                .andExpect(jsonPath("$.estatus").value("PENDIENTE"))
+                .andExpect(jsonPath("$.numeroCuenta").value("00000000000000000007"));
 
-        verify(estadoPagoService).consultar("P12345678901234", 7);
+        mvc.perform(post("/pagos/consultar")
+                        .header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"upc\":\"P12345678901234\",\"ocultarNumeroCuenta\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estatus").value("PENDIENTE"))
+                .andExpect(jsonPath("$.numeroCuenta").doesNotExist())
+                .andExpect(jsonPath("$.ultimosDigitos").value("0007"));
+
+        verify(estadoPagoService, times(2)).consultar("P12345678901234", 7);
+    }
+
+    @Test
+    void historialRequiereTokenYDevuelveLaPaginaDelUsuarioAutenticado() throws Exception {
+        String cuerpo = "{\"pagina\":1,\"tamanio\":1}";
+
+        mvc.perform(post("/pagos/historial")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo))
+                .andExpect(status().isUnauthorized());
+
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+        var pago = new GestoPagoPagoHistorialResponse(
+                "P12345678901234", "Recarga", BigDecimal.TEN,
+                Instant.parse("2026-11-10T12:00:00Z"), Instant.parse("2026-11-10T12:00:00Z"),
+                GestoPagoEstadoPago.PENDIENTE, 1);
+        when(estadoPagoService.consultarHistorial(eq(7), any(GestoPagoPagoHistorialRequest.class)))
+                .thenReturn(new PageImpl<>(List.of(pago), PageRequest.of(1, 1), 2));
+
+        mvc.perform(post("/pagos/historial")
+                        .header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(cuerpo))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.datos.content[0].upc").value("P12345678901234"))
+                .andExpect(jsonPath("$.datos.content[0].producto").value("Recarga"))
+                .andExpect(jsonPath("$.datos.content[0].monto").value(10))
+                .andExpect(jsonPath("$.datos.content[0].fecha").value("2026-11-10T12:00:00Z"))
+                .andExpect(jsonPath("$.datos.content[0].fechaCreacion").value("2026-11-10T12:00:00Z"))
+                .andExpect(jsonPath("$.datos.content[0].estatus").value("PENDIENTE"))
+                .andExpect(jsonPath("$.datos.content[0].tipoFront").value(1))
+                .andExpect(jsonPath("$.datos.content[0].numeroCuenta").doesNotExist())
+                .andExpect(jsonPath("$.datos.page.number").value(1))
+                .andExpect(jsonPath("$.datos.page.totalElements").value(2));
+
+        var solicitud = ArgumentCaptor.forClass(GestoPagoPagoHistorialRequest.class);
+        verify(estadoPagoService).consultarHistorial(eq(7), solicitud.capture());
+        assertEquals(1, solicitud.getValue().getPagina());
+        assertEquals(1, solicitud.getValue().getTamanio());
+    }
+
+    @Test
+    void historialRechazaPaginacionFueraDeRango() throws Exception {
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+
+        mvc.perform(post("/pagos/historial")
+                        .header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"pagina\":-1,\"tamanio\":101}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errores.pagina").exists())
+                .andExpect(jsonPath("$.errores.tamanio").exists());
+    }
+
+    @Test
+    void cuentasPropiasUsaElUsuarioDelTokenYMuestraSoloElIdentificadorYLaTerminacion() throws Exception {
+        mvc.perform(get("/cuentas/propias")).andExpect(status().isUnauthorized());
+
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+        when(cuentaService.consultarCuentasPropias(7))
+                .thenReturn(List.of(new GestoPagoCuentaPropiaResponse(42, "0724")));
+
+        mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer token-valido"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.datos[0].idCuenta").value(42))
+                .andExpect(jsonPath("$.datos[0].ultimosDigitos").value("0724"))
+                .andExpect(jsonPath("$.datos[0].numeroCuenta").doesNotExist());
+        verify(cuentaService).consultarCuentasPropias(7);
+    }
+
+    @Test
+    void gestionDeCuentasDevuelveSaldoYEstatusSinExponerElNumeroCompleto() throws Exception {
+        mvc.perform(get("/cuentas/propias/gestion")).andExpect(status().isUnauthorized());
+
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+        when(cuentaService.consultarCuentasParaGestion(7)).thenReturn(List.of(
+                new GestoPagoCuentaGestionResponse(42, "0724", BigDecimal.TEN, "ACTIVA"),
+                new GestoPagoCuentaGestionResponse(43, "0725", BigDecimal.ZERO, "INACTIVA")));
+
+        mvc.perform(get("/cuentas/propias/gestion").header("Authorization", "Bearer token-valido"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.datos[0].idCuenta").value(42))
+                .andExpect(jsonPath("$.datos[0].ultimosDigitos").value("0724"))
+                .andExpect(jsonPath("$.datos[0].numeroCuenta").doesNotExist())
+                .andExpect(jsonPath("$.datos[0].saldo").value(10))
+                .andExpect(jsonPath("$.datos[0].estatus").value("ACTIVA"))
+                .andExpect(jsonPath("$.datos[1].estatus").value("INACTIVA"));
+        verify(cuentaService).consultarCuentasParaGestion(7);
+    }
+
+    @Test
+    void iniciarPagoPorIdentificadorOcultaElNumeroDeCuentaYRechazaIdentificadoresAmbiguos() throws Exception {
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+        when(pagoWorkflowService.iniciar(any(GestoPagoReservaPagoCommand.class), eq(7), eq("123456")))
+                .thenReturn(new GestoPagoPagoConsultaResponse(
+                        "P12345678901234", "00000000000000000724", 205L, BigDecimal.TEN,
+                        GestoPagoEstadoPago.PENDIENTE, false, Instant.now(), null, null, null, null));
+
+        String datos = "\"idServicio\":456,\"idProducto\":205,\"tipoFront\":2,"
+                + "\"montoPago\":10,\"referencia\":\"1234\",\"pin\":\"123456\"";
+        mvc.perform(post("/pagos").header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idCuenta\":42," + datos + "}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.upc").value("P12345678901234"))
+                .andExpect(jsonPath("$.numeroCuenta").doesNotExist());
+
+        mvc.perform(post("/pagos").header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idCuenta\":42,\"numeroCuenta\":\"00000000000000000724\"," + datos + "}"))
+                .andExpect(status().isBadRequest());
+
+        var comando = ArgumentCaptor.forClass(GestoPagoReservaPagoCommand.class);
+        verify(pagoWorkflowService).iniciar(comando.capture(), eq(7), eq("123456"));
+        assertEquals(42, comando.getValue().idCuenta());
+        assertNull(comando.getValue().numeroCuenta());
     }
 
     @Test
@@ -212,7 +407,7 @@ class GestoPagoSecurityWebTest {
                         .content(cuerpo))
                 .andExpect(status().isUnauthorized());
 
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
         when(pagoWorkflowService.iniciar(
@@ -220,7 +415,7 @@ class GestoPagoSecurityWebTest {
                 .thenReturn(new GestoPagoPagoConsultaResponse(
                         "P12345678901234", "00000000000000000007", 205L,
                         new BigDecimal("30.00"), GestoPagoEstadoPago.PENDIENTE,
-                        false, Instant.now(), null, null, null));
+                        false, Instant.now(), null, null, null, null));
 
         mvc.perform(post("/pagos")
                         .header("Authorization", "Bearer token-valido")
@@ -250,7 +445,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void rutaInexistenteConTokenDevuelve404() throws Exception {
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
 
@@ -271,7 +466,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void cambiaSuContrasena() throws Exception {
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
 
@@ -287,7 +482,7 @@ class GestoPagoSecurityWebTest {
 
     @Test
     void cancelaCuentaConToken() throws Exception {
-        when(jwtService.verificar("token-valido")).thenReturn(7);
+        when(sesionService.validar("token-valido")).thenReturn(7);
         when(authService.obtenerPrincipalActivo(7))
                 .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
 
@@ -298,6 +493,44 @@ class GestoPagoSecurityWebTest {
                 .andExpect(status().isOk());
 
         verify(cuentaService).cancelarCuenta("00000000000000000007", 7);
+    }
+
+    @Test
+    void desactivaCuentaPorIdUsandoElUsuarioDelToken() throws Exception {
+        mvc.perform(post("/cuentas/desactivar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idCuenta\":42}"))
+                .andExpect(status().isUnauthorized());
+
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+
+        mvc.perform(post("/cuentas/desactivar")
+                        .header("Authorization", "Bearer token-valido")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"idCuenta\":42,\"usuarioId\":99}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.codigo").value(0))
+                .andExpect(jsonPath("$.mensaje").value("Cuenta desactivada correctamente"));
+
+        verify(cuentaService).desactivarCuentaPorId(42, 7);
+    }
+
+    @Test
+    void rechazaIdentificadoresDeCuentaInvalidos() throws Exception {
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7))
+                .thenReturn(new GestoPagoPrincipal(7, "cliente@example.com"));
+
+        for (String cuerpo : List.of("{}", "{\"idCuenta\":null}", "{\"idCuenta\":0}", "{\"idCuenta\":-1}")) {
+            mvc.perform(post("/cuentas/desactivar")
+                            .header("Authorization", "Bearer token-valido")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(cuerpo))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errores.idCuenta").exists());
+        }
     }
 
     @Test

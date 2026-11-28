@@ -46,7 +46,7 @@ class GestoPagoPagoWorkflowServiceImplTest {
         GestoPagoFormularioTx formulario = new GestoPagoFormularioTx("random", "signed");
         GestoPagoPagoConsultaResponse consulta = new GestoPagoPagoConsultaResponse(
                 pago.getUpc(), command.numeroCuenta(), 205L, command.montoPago(),
-                GestoPagoEstadoPago.PENDIENTE, false, null, null, null, null);
+                GestoPagoEstadoPago.PENDIENTE, false, null, null, null, null, null);
         when(reservas.reservar(command, 4)).thenReturn(pago);
         when(proveedor.preparar(pago)).thenReturn(formulario);
         when(estados.iniciarEnvio(12L, formulario)).thenReturn(pago);

@@ -1,8 +1,10 @@
 package com.proyecto.servicios.model.gestopago;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.time.Duration;
+import java.time.Instant;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import com.proyecto.servicios.entity.gestopago.GestoPagoEstadoPago;
 import com.proyecto.servicios.entity.gestopago.GestoPagoPago;
@@ -17,7 +19,18 @@ public record GestoPagoPagoConsultaResponse(
         Instant fechaCreacion,
         Instant fechaResolucion,
         String numeroAutorizacion,
-        String codigoProveedor) {
+        String codigoProveedor,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String ultimosDigitos) {
+
+    public GestoPagoPagoConsultaResponse sinNumeroCuenta() {
+        if (numeroCuenta == null) {
+            return this;
+        }
+        String terminacion = numeroCuenta.matches("[0-9]{20}")
+                ? numeroCuenta.substring(numeroCuenta.length() - 4) : null;
+        return new GestoPagoPagoConsultaResponse(upc, null, idProducto, monto, estatus,
+                requiereRevisionManual, fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor, terminacion);
+    }
 
     public static GestoPagoPagoConsultaResponse desde(GestoPagoPago pago) {
         return new GestoPagoPagoConsultaResponse(
@@ -33,6 +46,7 @@ public record GestoPagoPagoConsultaResponse(
                 pago.getFechaResolucion(),
                 pago.getEstatus() == GestoPagoEstadoPago.EXITOSO
                         ? pago.getNumeroAutorizacion() : null,
-                pago.getCodigoProveedor());
+                pago.getCodigoProveedor(),
+                null);
     }
 }

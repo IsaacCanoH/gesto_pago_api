@@ -54,6 +54,7 @@ public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotBlank(message = "es obligatorio")
     @Email(message = "debe tener un formato válido")
     @Size(max = 100, message = "no debe superar 100 caracteres")
+    @Pattern(regexp = "(?i)^[^@\\s]+@gmail\\.com$", message = "debe ser un correo de Gmail (@gmail.com)")
     private String correo;
 
     @NotBlank(message = "es obligatoria")

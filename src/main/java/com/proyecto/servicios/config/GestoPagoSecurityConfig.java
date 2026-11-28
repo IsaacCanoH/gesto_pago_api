@@ -11,7 +11,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.proyecto.servicios.security.GestoPagoJwtFilter;
-import com.proyecto.servicios.security.GestoPagoJwtService;
+import com.proyecto.servicios.service.GestoPagoSesionService;
 import com.proyecto.servicios.security.GestoPagoSecurityErrorWriter;
 import com.proyecto.servicios.service.GestoPagoAuthService;
 
@@ -20,7 +20,7 @@ public class GestoPagoSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            GestoPagoJwtService jwtService,
+            GestoPagoSesionService sesionService,
             GestoPagoAuthService authService,
             GestoPagoSecurityErrorWriter errorWriter) throws Exception {
         return http
@@ -29,7 +29,8 @@ public class GestoPagoSecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "/clientes", "/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/clientes", "/auth/login", "/auth/totp/login",
+                                "/auth/2fa/verificar", "/auth/2fa/reenviar", "/auth/refresh").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
                                 "/actuator/health", "/error").permitAll()
@@ -42,7 +43,7 @@ public class GestoPagoSecurityConfig {
                                 errorWriter.escribir(response, HttpStatus.FORBIDDEN,
                                         "Acceso denegado")))
                 .addFilterBefore(
-                        new GestoPagoJwtFilter(jwtService, authService, errorWriter),
+                        new GestoPagoJwtFilter(sesionService, authService, errorWriter),
                         UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
