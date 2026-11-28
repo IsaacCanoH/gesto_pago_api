@@ -1,9 +1,13 @@
 package com.proyecto.servicios.security;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
+import java.util.HexFormat;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -26,7 +30,7 @@ public class GestoPagoJwtService {
 
     public GestoPagoJwtService(
             @Value("${gestopago.jwt.secret}") String secreto,
-            @Value("${gestopago.jwt.expiration-minutes:60}") long minutosVigencia) {
+            @Value("${gestopago.jwt.expiration-minutes:10}") long minutosVigencia) {
         if (secreto == null || secreto.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException(
                     "GESTOPAGO_JWT_SECRET debe contener al menos 32 bytes y configurarse fuera del código");
@@ -41,27 +45,55 @@ public class GestoPagoJwtService {
     }
 
     public GestoPagoLoginResponse generar(Integer usuarioId) {
+        return generar(usuarioId, null);
+    }
+
+    public GestoPagoLoginResponse generar(Integer usuarioId, UUID sesionId) {
         Instant ahora = Instant.now();
         Instant expiracion = ahora.plus(vigencia);
-        String token = JWT.create()
+        var builder = JWT.create()
                 .withIssuer(ISSUER)
                 .withSubject(usuarioId.toString())
+                .withJWTId(UUID.randomUUID().toString())
                 .withIssuedAt(Date.from(ahora))
-                .withExpiresAt(Date.from(expiracion))
-                .sign(algorithm);
+                .withExpiresAt(Date.from(expiracion));
+        if (sesionId != null) {
+            builder.withClaim("sid", sesionId.toString());
+        }
+        String token = builder.sign(algorithm);
 
         return new GestoPagoLoginResponse(token, expiracion);
     }
 
     public Integer verificar(String token) {
+        return verificarSesion(token).usuarioId();
+    }
+
+    public GestoPagoTokenValidado verificarSesion(String token) {
         try {
             DecodedJWT jwt = verifier.verify(token);
             if (jwt.getExpiresAt() == null || jwt.getSubject() == null) {
                 throw new GestoPagoCredencialesInvalidasException();
             }
-            return Integer.valueOf(jwt.getSubject());
-        } catch (JWTVerificationException | NumberFormatException exception) {
+            Integer usuarioId = Integer.valueOf(jwt.getSubject());
+            if (usuarioId <= 0) {
+                throw new GestoPagoCredencialesInvalidasException();
+            }
+            String id = jwt.getId() == null ? identificarTokenAnterior(token) : UUID.fromString(jwt.getId()).toString();
+            String sid = jwt.getClaim("sid").asString();
+            return new GestoPagoTokenValidado(usuarioId, id, jwt.getExpiresAt().toInstant(),
+                    sid == null ? null : UUID.fromString(sid));
+        } catch (JWTVerificationException | IllegalArgumentException exception) {
             throw new GestoPagoCredencialesInvalidasException();
+        }
+    }
+
+    private String identificarTokenAnterior(String token) {
+        try {
+            var digest = MessageDigest.getInstance("SHA-256");
+            return "legacy-" + HexFormat.of().formatHex(digest.digest(token.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("No fue posible identificar el token", exception);
         }
     }
 }

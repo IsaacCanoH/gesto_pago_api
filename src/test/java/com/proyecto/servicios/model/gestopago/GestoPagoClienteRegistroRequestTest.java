@@ -98,7 +98,7 @@ class GestoPagoClienteRegistroRequestTest {
         assertFalse(valido(request, "telefonoMovil"));
         assertFalse(valido(request, "telefonoAlternativo"));
 
-        request.setCorreo("cliente@example.com");
+        request.setCorreo("cliente@gmail.com");
         request.setTelefonoMovil("5512345678");
         request.setTelefonoAlternativo(null);
         assertTrue(valido(request, "correo"));
@@ -136,7 +136,7 @@ class GestoPagoClienteRegistroRequestTest {
         domicilio.setCodigoPostal("37803");
         assertTrue(VALIDACION.getValidator().validateProperty(domicilio, "codigoPostal").isEmpty());
 
-        request.setContrasena("ClaveSegura1!");
+        request.setContrasena("Clave1!A");
         assertTrue(valido(request, "contrasena"));
     }
 
@@ -145,7 +145,7 @@ class GestoPagoClienteRegistroRequestTest {
         var request = new GestoPagoClienteRegistroRequest();
 
         for (String contrasena : List.of(
-                "Corta1!", "minusculas1!", "MAYUSCULAS1!", "SinNumero!", "SinSimbolo1")) {
+                "Abcd1!A", "A".repeat(65) + "a1!", "abcd12!a", "ABCD12!A", "Abcdef!A", "Abcde12A")) {
             request.setContrasena(contrasena);
             assertFalse(valido(request, "contrasena"), contrasena);
         }
@@ -171,6 +171,34 @@ class GestoPagoClienteRegistroRequestTest {
 
         assertEquals("debe tener 13 caracteres: 4 letras, 6 dígitos y 3 alfanuméricos",
                 errores.iterator().next().getMessage());
+    }
+
+    @Test
+    void soloAdmiteElDominioGmailEnRegistrosNuevos() {
+        var request = new GestoPagoClienteRegistroRequest();
+        for (String correo : List.of("cliente@outlook.com", "cliente@hotmail.com", "cliente@yahoo.com",
+                "cliente@googlemail.com", "cliente@gmail.com.ejemplo.com", "cliente@sub.gmail.com",
+                "cliente@gmail")) {
+            request.setCorreo(correo);
+            assertFalse(valido(request, "correo"));
+        }
+        request.setCorreo("cliente@GMAIL.COM");
+        assertTrue(valido(request, "correo"));
+    }
+
+    @Test
+    void nombresRequierenTresCaracteresEnRegistroYActualizaciones() {
+        for (Class<?> tipo : List.of(GestoPagoClienteRegistroRequest.class,
+                GestoPagoClienteActualizacionRequest.class, GestoPagoClienteParcialRequest.class)) {
+            for (String campo : List.of("nombre", "segundoNombre", "apellidoPaterno", "apellidoMaterno")) {
+                var validador = VALIDACION.getValidator();
+                assertFalse(validador.validateValue(tipo, campo, "Al").isEmpty(), tipo + ": " + campo);
+                assertTrue(validador.validateValue(tipo, campo, "Ana").isEmpty(), tipo + ": " + campo);
+                assertTrue(validador.validateValue(tipo, campo, "A".repeat(50)).isEmpty());
+                assertFalse(validador.validateValue(tipo, campo, "A".repeat(51)).isEmpty());
+            }
+            assertTrue(VALIDACION.getValidator().validateValue(tipo, "segundoNombre", null).isEmpty());
+        }
     }
 
     private boolean valido(GestoPagoClienteRegistroRequest request, String campo) {

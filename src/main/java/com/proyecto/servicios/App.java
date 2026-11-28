@@ -1,22 +1,20 @@
 package com.proyecto.servicios;
 
-import lombok.extern.slf4j.Slf4j;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.info.BuildProperties;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.ApplicationContext;
 import org.springframework.scheduling.annotation.EnableScheduling;
-
-import com.proyecto.servicios.config.GestoPagoPagoProperties;
 import com.proyecto.servicios.config.GestoPagoCifradoProperties;
 import com.proyecto.servicios.config.GestoPagoIdentidadProveedorProperties;
-
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
+import com.proyecto.servicios.config.GestoPagoPagoProperties;
+import lombok.extern.slf4j.Slf4j;
 
 
 
@@ -32,14 +30,12 @@ public class App implements CommandLineRunner {
     @Autowired
     private ApplicationContext context;
 
-
     public static void main(String[] args) {
         SpringApplication.run(App.class, args);
     }
 
     @Override
     public void run(String... args) {
-        //	displayInfo(context.getBean(BuildProperties.class));
     }
 
     private static void displayInfo(BuildProperties buildProperties) {
@@ -50,7 +46,6 @@ public class App implements CommandLineRunner {
                 + "Fecha Compilación: " + out + "\n"
                 + "Artefacto: " + buildProperties.getArtifact() + "\n"
                 + "Grupo: " + buildProperties.getGroup());
-
 
     }
 }

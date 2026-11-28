@@ -37,6 +37,15 @@ import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
 
 @ExtendWith(MockitoExtension.class)
 class GestoPagoClienteConsultaServiceImplTest {
+    @org.junit.jupiter.api.BeforeEach
+    void prepararPropietario() {
+        var propietario = new com.proyecto.servicios.entity.gestopago.GestoPagoUsuario();
+        var clientePropio = new com.proyecto.servicios.entity.gestopago.GestoPagoCliente();
+        clientePropio.setId(7);
+        propietario.setCliente(clientePropio);
+        org.mockito.Mockito.lenient().when(usuarios.findById(5)).thenReturn(java.util.Optional.of(propietario));
+    }
+
     @Mock private GestoPagoClienteRepository clientes;
     @Mock private GestoPagoDomicilioRepository domicilios;
     @Mock private GestoPagoCuentaRepository cuentas;
@@ -69,7 +78,7 @@ class GestoPagoClienteConsultaServiceImplTest {
                 .thenReturn(new PageImpl<>(List.of(cliente)));
         when(usuarios.findByCliente_IdIn(List.of(7))).thenReturn(List.of(usuario));
 
-        var resultado = service.buscarClientes(request);
+        var resultado = service.buscarClientes(request, 5);
 
         assertEquals(1, resultado.resultados().getTotalElements());
         assertEquals("cliente@example.com", resultado.resultados().getContent().get(0).correo());
@@ -95,7 +104,7 @@ class GestoPagoClienteConsultaServiceImplTest {
         cuenta.setNumeroCuenta("00000000000000000007");
         when(cuentas.findByCliente_Id(7)).thenReturn(List.of(cuenta));
 
-        var resultado = service.buscarClientes(request);
+        var resultado = service.buscarClientes(request, 5);
 
         assertEquals(7, resultado.detalle().getId());
         assertEquals("00000000000000000007",
@@ -111,7 +120,7 @@ class GestoPagoClienteConsultaServiceImplTest {
                 .thenReturn(new PageImpl<>(List.of()));
 
         assertThrows(GestoPagoClienteNoEncontradoException.class,
-                () -> service.buscarClientes(request));
+                () -> service.buscarClientes(request, 5));
     }
 
     @Test
@@ -123,7 +132,7 @@ class GestoPagoClienteConsultaServiceImplTest {
         when(usuarios.findByCliente_IdIn(List.of(7))).thenReturn(List.of(usuario));
 
         assertThrows(GestoPagoClienteInvalidoException.class,
-                () -> service.buscarClientes(request));
+                () -> service.buscarClientes(request, 5));
     }
 
     @Test
@@ -133,7 +142,7 @@ class GestoPagoClienteConsultaServiceImplTest {
         request.setHasta(LocalDate.of(2026, 10, 5));
 
         assertThrows(GestoPagoClienteInvalidoException.class,
-                () -> service.buscarClientes(request));
+                () -> service.buscarClientes(request, 5));
         verifyNoInteractions(clientes);
     }
 }

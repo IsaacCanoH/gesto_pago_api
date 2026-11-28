@@ -65,9 +65,12 @@ public class GestoPagoReservaPagoServiceImpl implements GestoPagoReservaPagoServ
         }
         DatosProveedor datosProveedor = prepararDatosProveedor(command, producto, monto);
 
-        GestoPagoCuenta cuenta = cuentaRepository.findByNumeroCuentaParaRetener(command.numeroCuenta())
-                .orElseThrow(GestoPagoCuentaNoEncontradaException::new);
-        if (!cuenta.getCliente().getId().equals(usuario.getCliente().getId())) {
+        Integer clienteId = usuario.getCliente().getId();
+        var cuentaEncontrada = command.idCuenta() == null
+                ? cuentaRepository.findByNumeroCuentaParaRetener(command.numeroCuenta())
+                : cuentaRepository.findByIdParaRetener(command.idCuenta(), clienteId);
+        GestoPagoCuenta cuenta = cuentaEncontrada.orElseThrow(GestoPagoCuentaNoEncontradaException::new);
+        if (!cuenta.getCliente().getId().equals(clienteId)) {
             throw new GestoPagoAccesoDenegadoException("No puedes pagar con una cuenta de otro cliente");
         }
         if (!"ACTIVA".equals(cuenta.getEstatus())) {
@@ -95,7 +98,7 @@ public class GestoPagoReservaPagoServiceImpl implements GestoPagoReservaPagoServ
     }
 
     private BigDecimal validarCommand(GestoPagoReservaPagoCommand command) {
-        if (command == null || command.numeroCuenta() == null || command.numeroCuenta().isBlank()
+        if (command == null || !command.tieneCuentaValida()
                 || command.idServicio() == null || command.idServicio() <= 0
                 || command.idProducto() == null || command.idProducto() <= 0
                 || command.tipoFront() == null || command.tipoFront() <= 0) {

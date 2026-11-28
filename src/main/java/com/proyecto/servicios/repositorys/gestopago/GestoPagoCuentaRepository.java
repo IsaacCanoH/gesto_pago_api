@@ -25,6 +25,10 @@ public interface GestoPagoCuentaRepository
 
     List<GestoPagoCuenta> findByCliente_Id(Integer clienteId);
 
+    List<GestoPagoCuenta> findByCliente_IdOrderByIdAsc(Integer clienteId);
+
+    List<GestoPagoCuenta> findByCliente_IdAndEstatusOrderByIdAsc(Integer clienteId, String estatus);
+
     Optional<GestoPagoCuenta> findByNumeroCuenta(String numeroCuenta);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -35,6 +39,11 @@ public interface GestoPagoCuentaRepository
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select cuenta from GestoPagoCuenta cuenta where cuenta.id = :id")
     Optional<GestoPagoCuenta> findByIdParaLiquidar(@Param("id") Integer id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select cuenta from GestoPagoCuenta cuenta where cuenta.id = :id and cuenta.cliente.id = :clienteId")
+    Optional<GestoPagoCuenta> findByIdParaRetener(
+            @Param("id") Integer id, @Param("clienteId") Integer clienteId);
 
     List<GestoPagoCuenta> findByCliente_IdIn(Collection<Integer> clienteIds);
 }

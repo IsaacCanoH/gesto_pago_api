@@ -2,9 +2,11 @@ package com.proyecto.servicios.service.Impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -27,15 +29,19 @@ import com.proyecto.servicios.entity.gestopago.GestoPagoPago;
 import com.proyecto.servicios.entity.gestopago.GestoPagoProducto;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
 import com.proyecto.servicios.exception.GestoPagoSaldoInsuficienteException;
+import com.proyecto.servicios.exception.GestoPagoCuentaNoEncontradaException;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaPropiaResponse;
 import com.proyecto.servicios.exception.GestoPagoPinInvalidoException;
 import com.proyecto.servicios.exception.GestoPagoPinNoConfiguradoException;
 import com.proyecto.servicios.model.gestopago.GestoPagoFormularioTx;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialRequest;
 import com.proyecto.servicios.model.gestopago.GestoPagoReservaPagoCommand;
 import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaEnvio;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoClienteRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCuentaRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoProductoRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
+import com.proyecto.servicios.service.GestoPagoCuentaService;
 import com.proyecto.servicios.service.GestoPagoEstadoPagoService;
 import com.proyecto.servicios.service.GestoPagoReservaPagoService;
 import com.proyecto.servicios.service.GestoPagoPinService;
@@ -66,32 +72,14 @@ class GestoPagoPagoPersistenceIntegrationTest {
     @Autowired private GestoPagoProductoRepository productos;
     @Autowired private GestoPagoReservaPagoService reservas;
     @Autowired private GestoPagoEstadoPagoService estados;
+    @Autowired private GestoPagoCuentaService consultaCuentas;
     @Autowired private GestoPagoPinService pines;
     @Autowired private PasswordEncoder encoder;
 
     @Test
     void pagosConcurrentesNoGastanElMismoSaldoYLiquidacionNoDuplicaElDescuento() throws Exception {
-        GestoPagoCliente cliente = new GestoPagoCliente();
-        cliente.setNombre("Prueba");
-        cliente.setApellidoPaterno("Pagos");
-        cliente.setApellidoMaterno("Integracion");
-        cliente.setFechaNacimiento(LocalDate.of(1990, 1, 1));
-        cliente.setCurp("PAGI900101HDFABC01");
-        cliente.setRfc("PAGI900101ABC");
-        cliente.setSexo("HOMBRE");
-        cliente.setNacionalidad("MEXICANA");
-        cliente.setEstadoCivil("SOLTERO");
-        cliente.setTelefonoMovil("5512345678");
-        cliente.setOcupacion("Pruebas");
-        cliente.setEmpresa("Escuela");
-        cliente.setIngresoMensual(new BigDecimal("1000.00"));
-        cliente = clientes.save(cliente);
-
-        GestoPagoUsuario usuario = new GestoPagoUsuario();
-        usuario.setCliente(cliente);
-        usuario.setCorreo("pagos-integracion@example.com");
-        usuario.setPasswordHash("hash-de-prueba");
-        usuario = usuarios.save(usuario);
+        GestoPagoCliente cliente = guardarCliente("PAGI900101HDFABC01", "PAGI900101ABC");
+        GestoPagoUsuario usuario = guardarUsuario(cliente, "pagos-integracion@example.com");
 
         GestoPagoProducto producto = new GestoPagoProducto();
         producto.setIdProducto(14302L);
@@ -110,6 +98,24 @@ class GestoPagoPagoPersistenceIntegrationTest {
 
         int usuarioId = usuario.getId();
         int cuentaId = cuenta.getId();
+        GestoPagoCuenta inactiva = new GestoPagoCuenta();
+        inactiva.setCliente(cliente);
+        inactiva.setNumeroCuenta("00000000000000000002");
+        inactiva.setSaldo(BigDecimal.ZERO);
+        inactiva.setEstatus("INACTIVA");
+        cuentas.save(inactiva);
+        assertEquals(List.of(new GestoPagoCuentaPropiaResponse(cuentaId, "0001")),
+                consultaCuentas.consultarCuentasPropias(usuarioId));
+
+        var cuentasGestion = consultaCuentas.consultarCuentasParaGestion(usuarioId);
+        assertEquals(List.of("ACTIVA", "INACTIVA"),
+                cuentasGestion.stream().map(item -> item.estatus()).toList());
+        assertEquals(List.of("0001", "0002"),
+                cuentasGestion.stream().map(item -> item.ultimosDigitos()).toList());
+        assertEquals(0, new BigDecimal("150.00").compareTo(cuentasGestion.get(0).saldo()));
+
+        var comandoPorId = new GestoPagoReservaPagoCommand(null, 2284L, 14302L, 1,
+                new BigDecimal("100.00"), "5512345678", null, cuentaId);
         assertThrows(GestoPagoPinNoConfiguradoException.class,
                 () -> pines.validar(usuarioId, "123456"));
         usuario.setPinHash(encoder.encode("123456"));
@@ -129,7 +135,7 @@ class GestoPagoPagoPersistenceIntegrationTest {
             });
             Future<GestoPagoPago> segundo = ejecutor.submit(() -> {
                 salida.await();
-                return reservas.reservar(comando(), usuarioId);
+                return reservas.reservar(comandoPorId, usuarioId);
             });
             salida.countDown();
 
@@ -148,6 +154,12 @@ class GestoPagoPagoPersistenceIntegrationTest {
             assertEquals(0, despuesDeReserva.getSaldo().compareTo(new BigDecimal("150.00")));
             assertEquals(0, despuesDeReserva.getSaldoRetenido().compareTo(new BigDecimal("100.00")));
 
+            var solicitudHistorial = new GestoPagoPagoHistorialRequest();
+            solicitudHistorial.setTamanio(1);
+            var pendiente = estados.consultarHistorial(usuarioId, solicitudHistorial).getContent().get(0);
+            assertEquals(aceptado.getUpc(), pendiente.upc());
+            assertEquals(GestoPagoEstadoPago.PENDIENTE, pendiente.estatus());
+
             estados.cancelarSinEnvio(aceptado.getId());
             GestoPagoCuenta liberada = cuentas.findById(cuentaId).orElseThrow();
             assertEquals(0, liberada.getSaldo().compareTo(new BigDecimal("150.00")));
@@ -163,11 +175,88 @@ class GestoPagoPagoPersistenceIntegrationTest {
             GestoPagoCuenta liquidada = cuentas.findById(cuentaId).orElseThrow();
             assertEquals(0, liquidada.getSaldo().compareTo(new BigDecimal("50.00")));
             assertEquals(0, liquidada.getSaldoRetenido().compareTo(BigDecimal.ZERO));
-            assertEquals(GestoPagoEstadoPago.EXITOSO,
-                    estados.consultar(nuevoPago.getUpc(), usuarioId).estatus());
+            var detalle = estados.consultar(nuevoPago.getUpc(), usuarioId);
+            assertEquals(GestoPagoEstadoPago.EXITOSO, detalle.estatus());
+
+            var historial = estados.consultarHistorial(usuarioId, solicitudHistorial);
+            assertEquals(2, historial.getTotalElements());
+            var compra = historial.getContent().get(0);
+            assertEquals(nuevoPago.getUpc(), compra.upc());
+            assertEquals("PRODUCTO 100", compra.producto());
+            assertEquals(new BigDecimal("100.00"), compra.monto());
+            assertEquals(detalle.fechaResolucion(), compra.fecha());
+            assertEquals(detalle.fechaCreacion(), compra.fechaCreacion());
+            assertEquals(GestoPagoEstadoPago.EXITOSO, compra.estatus());
+            assertEquals(1, compra.tipoFront());
+
+            var otroCliente = guardarCliente("PAGI900101HDFABC02", "PAGI900101ABD");
+            var otroUsuario = guardarUsuario(otroCliente, "otro-pagos-integracion@example.com");
+            assertTrue(estados.consultarHistorial(otroUsuario.getId(), solicitudHistorial).isEmpty());
+            assertTrue(consultaCuentas.consultarCuentasPropias(otroUsuario.getId()).isEmpty());
+            assertTrue(consultaCuentas.consultarCuentasParaGestion(otroUsuario.getId()).isEmpty());
+            assertThrows(GestoPagoCuentaNoEncontradaException.class,
+                    () -> reservas.reservar(comandoPorId, otroUsuario.getId()));
+
+            solicitudHistorial.setPagina(1);
+            var fallido = estados.consultarHistorial(usuarioId, solicitudHistorial).getContent().get(0);
+            assertEquals(aceptado.getUpc(), fallido.upc());
+            assertEquals(GestoPagoEstadoPago.FALLIDO, fallido.estatus());
         } finally {
             ejecutor.shutdownNow();
         }
+    }
+
+    @Test
+    void desactivaLaCuentaPropiaSinSaldoYLaExcluyeDelSelectorDePagos() {
+        var cliente = guardarCliente("CTAI900101HDFABC01", "CTAI900101ABC");
+        var usuario = guardarUsuario(cliente, "cuenta-id@example.com");
+        var otroCliente = guardarCliente("CTAI900101HDFABC02", "CTAI900101ABD");
+        var otroUsuario = guardarUsuario(otroCliente, "cuenta-ajena@example.com");
+        var cuenta = new GestoPagoCuenta();
+        cuenta.setCliente(cliente);
+        cuenta.setNumeroCuenta("00000000000000000003");
+        cuenta.setSaldo(BigDecimal.ZERO);
+        cuenta = cuentas.saveAndFlush(cuenta);
+        int id = cuenta.getId();
+
+        assertThrows(GestoPagoCuentaNoEncontradaException.class,
+                () -> consultaCuentas.desactivarCuentaPorId(id, otroUsuario.getId()));
+        assertEquals("ACTIVA", cuentas.findById(id).orElseThrow().getEstatus());
+
+        consultaCuentas.desactivarCuentaPorId(id, usuario.getId());
+        consultaCuentas.desactivarCuentaPorId(id, usuario.getId());
+
+        assertEquals("INACTIVA", cuentas.findById(id).orElseThrow().getEstatus());
+        assertTrue(consultaCuentas.consultarCuentasPropias(usuario.getId()).isEmpty());
+        assertEquals("INACTIVA",
+                consultaCuentas.consultarCuentasParaGestion(usuario.getId()).get(0).estatus());
+        assertTrue(usuarios.findById(usuario.getId()).orElseThrow().isActivo());
+    }
+
+    private GestoPagoCliente guardarCliente(String curp, String rfc) {
+        GestoPagoCliente cliente = new GestoPagoCliente();
+        cliente.setNombre("Prueba");
+        cliente.setApellidoPaterno("Pagos");
+        cliente.setApellidoMaterno("Integracion");
+        cliente.setFechaNacimiento(LocalDate.of(1990, 1, 1));
+        cliente.setCurp(curp);
+        cliente.setRfc(rfc);
+        cliente.setSexo("HOMBRE");
+        cliente.setNacionalidad("MEXICANA");
+        cliente.setEstadoCivil("SOLTERO");
+        cliente.setTelefonoMovil("5512345678");
+        cliente.setOcupacion("Pruebas");
+        cliente.setEmpresa("Escuela");
+        cliente.setIngresoMensual(new BigDecimal("1000.00"));
+        return clientes.save(cliente);
+    }
+
+    private GestoPagoUsuario guardarUsuario(GestoPagoCliente cliente, String correo) {
+        GestoPagoUsuario usuario = new GestoPagoUsuario();
+        usuario.setCliente(cliente);
+        usuario.setCorreo(correo);
+        usuario.setPasswordHash("hash-de-prueba");
+        return usuarios.save(usuario);
     }
 
     private GestoPagoReservaPagoCommand comando() {

@@ -62,6 +62,10 @@ public class GestoPagoUsuario {
     @Column(name = "fecha_actualizacion", nullable = false)
     private LocalDate fechaActualizacion;
 
+    public boolean permiteAcceso() {
+        return activo && cliente.isActiva();
+    }
+
     @PrePersist
     void alCrear() {
         LocalDate hoy = LocalDate.now(ZONA);

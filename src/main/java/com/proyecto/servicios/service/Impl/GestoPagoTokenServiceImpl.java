@@ -64,9 +64,10 @@ public class GestoPagoTokenServiceImpl implements GestoPagoTokenService {
             throw GestoPagoFeignExceptionTranslator.traducir(e);
         }
 
-        if (response == null || response.getToken() == null) {
+        if (response == null || response.getToken() == null || response.getToken().isBlank()) {
             throw new GestoPagoAuthenticationException(
-                    "GestoPago no devolvió un token válido");
+                    "GestoPago no devolvió un token válido",
+                    response == null ? null : response.getMessage(), null);
         }
 
         GestoPagoToken tokenEntity = tokenRepository

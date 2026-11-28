@@ -9,9 +9,9 @@ public interface GestoPagoClienteService {
     GestoPagoClienteRegistroResponse registrarCliente(GestoPagoClienteRegistroRequest request);
 
     void actualizarCliente(
-            Integer id, GestoPagoClienteActualizacionRequest request);
+            Integer id, GestoPagoClienteActualizacionRequest request, Integer usuarioId);
 
-    void actualizarClienteParcial(Integer id, GestoPagoClienteParcialRequest request);
+    void actualizarClienteParcial(Integer id, GestoPagoClienteParcialRequest request, Integer usuarioId);
 
-    void desactivarCliente(Integer id);
+    void desactivarCliente(Integer id, Integer usuarioId);
 }
