@@ -203,6 +203,12 @@ public class GlobalExceptionHandler {
         return respuestaError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
+    @ExceptionHandler(GestoPagoCatalogoNoEncontradoException.class)
+    public ResponseEntity<GenericResponse<Void>> manejarCatalogoNoEncontrado(
+            GestoPagoCatalogoNoEncontradoException exception) {
+        return respuestaError(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
     @ExceptionHandler(GestoPagoCuentaNoEncontradaException.class)
     public ResponseEntity<GenericResponse<Void>> manejarCuentaNoEncontrada(
             GestoPagoCuentaNoEncontradaException exception) {

@@ -19,21 +19,21 @@ import lombok.Setter;
 @Setter
 public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String nombre;
 
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String segundoNombre;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoPaterno;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoMaterno;
 

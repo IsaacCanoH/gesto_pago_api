@@ -184,6 +184,21 @@ class GestoPagoClienteRegistroRequestTest {
         assertTrue(valido(request, "correo"));
     }
 
+    @Test
+    void nombresRequierenTresCaracteresEnRegistroYActualizaciones() {
+        for (Class<?> tipo : List.of(GestoPagoClienteRegistroRequest.class,
+                GestoPagoClienteActualizacionRequest.class, GestoPagoClienteParcialRequest.class)) {
+            for (String campo : List.of("nombre", "segundoNombre", "apellidoPaterno", "apellidoMaterno")) {
+                var validador = VALIDACION.getValidator();
+                assertFalse(validador.validateValue(tipo, campo, "Al").isEmpty(), tipo + ": " + campo);
+                assertTrue(validador.validateValue(tipo, campo, "Ana").isEmpty(), tipo + ": " + campo);
+                assertTrue(validador.validateValue(tipo, campo, "A".repeat(50)).isEmpty());
+                assertFalse(validador.validateValue(tipo, campo, "A".repeat(51)).isEmpty());
+            }
+            assertTrue(VALIDACION.getValidator().validateValue(tipo, "segundoNombre", null).isEmpty());
+        }
+    }
+
     private boolean valido(GestoPagoClienteRegistroRequest request, String campo) {
         return VALIDACION.getValidator().validateProperty(request, campo).isEmpty();
     }

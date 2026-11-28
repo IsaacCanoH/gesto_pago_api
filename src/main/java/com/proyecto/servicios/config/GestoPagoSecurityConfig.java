@@ -31,6 +31,9 @@ public class GestoPagoSecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.POST, "/clientes", "/auth/login", "/auth/totp/login",
                                 "/auth/2fa/verificar", "/auth/2fa/reenviar", "/auth/refresh").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/catalogos/paises", "/catalogos/paises/*/estados",
+                                "/catalogos/estados/*/municipios", "/catalogos/nacionalidades",
+                                "/catalogos/ocupaciones").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
                                 "/actuator/health", "/error").permitAll()

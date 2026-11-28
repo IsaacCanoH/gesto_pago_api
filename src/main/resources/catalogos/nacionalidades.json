@@ -1,0 +1,362 @@
+[
+  {
+    "id": "AD",
+    "nombre": "Andorrana",
+    "idPais": "AD"
+  },
+  {
+    "id": "AE",
+    "nombre": "Emiratí",
+    "idPais": "AE"
+  },
+  {
+    "id": "AF",
+    "nombre": "Afgana",
+    "idPais": "AF"
+  },
+  {
+    "id": "AQ",
+    "nombre": "Antártica",
+    "idPais": "AQ"
+  },
+  {
+    "id": "AR",
+    "nombre": "Argentina",
+    "idPais": "AR"
+  },
+  {
+    "id": "AT",
+    "nombre": "Austriaco",
+    "idPais": "AT"
+  },
+  {
+    "id": "AU",
+    "nombre": "Australiana",
+    "idPais": "AU"
+  },
+  {
+    "id": "BA",
+    "nombre": "Bosnia",
+    "idPais": "BA"
+  },
+  {
+    "id": "BB",
+    "nombre": "Barbadense",
+    "idPais": "BB"
+  },
+  {
+    "id": "BE",
+    "nombre": "Belga",
+    "idPais": "BE"
+  },
+  {
+    "id": "BI",
+    "nombre": "Burundés",
+    "idPais": "BI"
+  },
+  {
+    "id": "BL",
+    "nombre": "Sanbartolomense",
+    "idPais": "BL"
+  },
+  {
+    "id": "BO",
+    "nombre": "Boliviana",
+    "idPais": "BO"
+  },
+  {
+    "id": "BR",
+    "nombre": "Brasileña",
+    "idPais": "BR"
+  },
+  {
+    "id": "BZ",
+    "nombre": "Beliceño",
+    "idPais": "BZ"
+  },
+  {
+    "id": "CH",
+    "nombre": "Suiza",
+    "idPais": "CH"
+  },
+  {
+    "id": "CI",
+    "nombre": "Marfileña",
+    "idPais": "CI"
+  },
+  {
+    "id": "CL",
+    "nombre": "Chilena",
+    "idPais": "CL"
+  },
+  {
+    "id": "CN",
+    "nombre": "China",
+    "idPais": "CN"
+  },
+  {
+    "id": "CO",
+    "nombre": "Colombiana",
+    "idPais": "CO"
+  },
+  {
+    "id": "CU",
+    "nombre": "Cubana",
+    "idPais": "CU"
+  },
+  {
+    "id": "DE",
+    "nombre": "Alemana",
+    "idPais": "DE"
+  },
+  {
+    "id": "DK",
+    "nombre": "Danés",
+    "idPais": "DK"
+  },
+  {
+    "id": "DO",
+    "nombre": "Dominicana",
+    "idPais": "DO"
+  },
+  {
+    "id": "EC",
+    "nombre": "Ecuatoriana",
+    "idPais": "EC"
+  },
+  {
+    "id": "EH",
+    "nombre": "Saharaui",
+    "idPais": "EH"
+  },
+  {
+    "id": "ES",
+    "nombre": "Español",
+    "idPais": "ES"
+  },
+  {
+    "id": "FI",
+    "nombre": "Finés",
+    "idPais": "FI"
+  },
+  {
+    "id": "FR",
+    "nombre": "Francés",
+    "idPais": "FR"
+  },
+  {
+    "id": "GB",
+    "nombre": "Británicos",
+    "idPais": "GB"
+  },
+  {
+    "id": "GI",
+    "nombre": "Llanitos",
+    "idPais": "GI"
+  },
+  {
+    "id": "GM",
+    "nombre": "Gambiana",
+    "idPais": "GM"
+  },
+  {
+    "id": "GQ",
+    "nombre": "Ecuatoguineana",
+    "idPais": "GQ"
+  },
+  {
+    "id": "HK",
+    "nombre": "Hongkonés",
+    "idPais": "HK"
+  },
+  {
+    "id": "HN",
+    "nombre": "Catracho",
+    "idPais": "HN"
+  },
+  {
+    "id": "IL",
+    "nombre": "Israelí",
+    "idPais": "IL"
+  },
+  {
+    "id": "IN",
+    "nombre": "India",
+    "idPais": "IN"
+  },
+  {
+    "id": "IQ",
+    "nombre": "Iraquí",
+    "idPais": "IQ"
+  },
+  {
+    "id": "JM",
+    "nombre": "Jamaicano",
+    "idPais": "JM"
+  },
+  {
+    "id": "JP",
+    "nombre": "Japonés",
+    "idPais": "JP"
+  },
+  {
+    "id": "KE",
+    "nombre": "Keniana",
+    "idPais": "KE"
+  },
+  {
+    "id": "KP",
+    "nombre": "Norcoreana",
+    "idPais": "KP"
+  },
+  {
+    "id": "KZ",
+    "nombre": "Kazajo",
+    "idPais": "KZ"
+  },
+  {
+    "id": "LS",
+    "nombre": "Lesotense",
+    "idPais": "LS"
+  },
+  {
+    "id": "LV",
+    "nombre": "Letón",
+    "idPais": "LV"
+  },
+  {
+    "id": "MA",
+    "nombre": "Marroquí",
+    "idPais": "MA"
+  },
+  {
+    "id": "MC",
+    "nombre": "Monegasca",
+    "idPais": "MC"
+  },
+  {
+    "id": "ME",
+    "nombre": "Montenegrina",
+    "idPais": "ME"
+  },
+  {
+    "id": "MK",
+    "nombre": "Macedonia",
+    "idPais": "MK"
+  },
+  {
+    "id": "MR",
+    "nombre": "Mauritano",
+    "idPais": "MR"
+  },
+  {
+    "id": "MX",
+    "nombre": "Mexicana",
+    "idPais": "MX"
+  },
+  {
+    "id": "MY",
+    "nombre": "Malaya",
+    "idPais": "MY"
+  },
+  {
+    "id": "NL",
+    "nombre": "Neerlandés",
+    "idPais": "NL"
+  },
+  {
+    "id": "NO",
+    "nombre": "Noruega",
+    "idPais": "NO"
+  },
+  {
+    "id": "NP",
+    "nombre": "Nepalí",
+    "idPais": "NP"
+  },
+  {
+    "id": "NU",
+    "nombre": "Niueño",
+    "idPais": "NU"
+  },
+  {
+    "id": "PE",
+    "nombre": "Peruana",
+    "idPais": "PE"
+  },
+  {
+    "id": "PF",
+    "nombre": "Francopolinesia",
+    "idPais": "PF"
+  },
+  {
+    "id": "PK",
+    "nombre": "Pakistaní",
+    "idPais": "PK"
+  },
+  {
+    "id": "PL",
+    "nombre": "Polaca",
+    "idPais": "PL"
+  },
+  {
+    "id": "PR",
+    "nombre": "Boricua",
+    "idPais": "PR"
+  },
+  {
+    "id": "RU",
+    "nombre": "Rusa",
+    "idPais": "RU"
+  },
+  {
+    "id": "SN",
+    "nombre": "Senegalés",
+    "idPais": "SN"
+  },
+  {
+    "id": "SR",
+    "nombre": "Surinamés",
+    "idPais": "SR"
+  },
+  {
+    "id": "TK",
+    "nombre": "Tokelauana",
+    "idPais": "TK"
+  },
+  {
+    "id": "TN",
+    "nombre": "Tunecina",
+    "idPais": "TN"
+  },
+  {
+    "id": "TT",
+    "nombre": "Trinitensa",
+    "idPais": "TT"
+  },
+  {
+    "id": "UA",
+    "nombre": "Ucraniana",
+    "idPais": "UA"
+  },
+  {
+    "id": "US",
+    "nombre": "Estadounidense",
+    "idPais": "US"
+  },
+  {
+    "id": "UY",
+    "nombre": "Uruguaya",
+    "idPais": "UY"
+  },
+  {
+    "id": "VA",
+    "nombre": "Vaticano",
+    "idPais": "VA"
+  },
+  {
+    "id": "VE",
+    "nombre": "Venezolano",
+    "idPais": "VE"
+  }
+]

@@ -38,9 +38,17 @@ public class GestoPagoJwtFilter extends OncePerRequestFilter {
                         && (("/auth/login".equals(path) || "/auth/totp/login".equals(path)) || "/clientes".equals(path)
                                 || "/auth/2fa/verificar".equals(path) || "/auth/2fa/reenviar".equals(path)
                                 || "/auth/refresh".equals(path)))
+                || (HttpMethod.GET.matches(request.getMethod()) && esConsultaCatalogo(path))
                 || path.startsWith("/v3/api-docs/") || "/v3/api-docs".equals(path)
                 || path.startsWith("/swagger-ui/") || "/swagger-ui.html".equals(path)
                 || "/actuator/health".equals(path) || "/error".equals(path);
+    }
+
+    private static boolean esConsultaCatalogo(String path) {
+        return "/catalogos/paises".equals(path) || "/catalogos/nacionalidades".equals(path)
+                || "/catalogos/ocupaciones".equals(path)
+                || path.matches("/catalogos/paises/[^/]+/estados")
+                || path.matches("/catalogos/estados/[^/]+/municipios");
     }
 
     @Override
