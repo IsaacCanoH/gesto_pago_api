@@ -1,18 +1,7 @@
 package com.proyecto.servicios.controller;
 
 import java.util.List;
-
-import com.proyecto.servicios.model.GenericResponse;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaBusquedaRequest;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaCancelacionRequest;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaDesactivacionRequest;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaConsultaResponse;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaGestionResponse;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaPropiaResponse;
-import com.proyecto.servicios.security.GestoPagoPrincipal;
-import com.proyecto.servicios.service.GestoPagoCuentaService;
-import lombok.RequiredArgsConstructor;
-
+import jakarta.validation.Valid;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
@@ -22,8 +11,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-
-import jakarta.validation.Valid;
+import com.proyecto.servicios.model.GenericResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaBusquedaRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaCancelacionRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaConsultaResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaDesactivacionRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaGestionResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaPropiaResponse;
+import com.proyecto.servicios.security.GestoPagoPrincipal;
+import com.proyecto.servicios.service.GestoPagoCuentaService;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
@@ -49,8 +46,9 @@ public class GestoPagoCuentaController {
     @PostMapping(value = "/cuentas/buscar", consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<GenericResponse<PagedModel<GestoPagoCuentaConsultaResponse>>> buscarCuentas(
-            @Valid @RequestBody GestoPagoCuentaBusquedaRequest request) {
-        var pagina = new PagedModel<>(cuentaService.buscarCuentas(request));
+            @Valid @RequestBody GestoPagoCuentaBusquedaRequest request,
+            @AuthenticationPrincipal GestoPagoPrincipal principal) {
+        var pagina = new PagedModel<>(cuentaService.buscarCuentas(request, principal.usuarioId()));
         return ResponseEntity.ok(GenericResponse.exito("Consulta de cuentas realizada", pagina));
     }
 

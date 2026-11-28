@@ -1,0 +1,31 @@
+gestopago:
+  seguridad:
+    require-https: true
+    trusted-proxies: ${GESTOPAGO_TRUSTED_PROXIES:}
+  web:
+    allowed-origins: ${GESTOPAGO_WEB_ALLOWED_ORIGINS}
+    sesion:
+      secure: true
+      same-site: ${GESTOPAGO_WEB_SESION_SAME_SITE:Lax}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+spring:
+  jpa:
+    open-in-view: false

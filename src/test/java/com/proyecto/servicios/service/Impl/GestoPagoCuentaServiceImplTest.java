@@ -44,7 +44,8 @@ class GestoPagoCuentaServiceImplTest {
         when(cuentas.findAll(any(Specification.class), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(cuenta())));
 
-        var resultado = servicio().buscarCuentas(request);
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
+        var resultado = servicio().buscarCuentas(request, 5);
 
         assertEquals(1, resultado.getTotalElements());
         assertEquals("00000000000000000007", resultado.getContent().get(0).getNumeroCuenta());
@@ -57,8 +58,9 @@ class GestoPagoCuentaServiceImplTest {
         when(cuentas.findAll(any(Specification.class), any(Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of()));
 
+        when(usuarios.findById(5)).thenReturn(Optional.of(usuario(7)));
         assertThrows(GestoPagoCuentaNoEncontradaException.class,
-                () -> servicio().buscarCuentas(request));
+                () -> servicio().buscarCuentas(request, 5));
     }
 
     @Test

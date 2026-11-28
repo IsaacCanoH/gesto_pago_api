@@ -1,6 +1,3 @@
--- Solo para la base local de pruebas. No es una migración Flyway.
--- Revisar los IDs y ejecutar manualmente DESPUÉS de aplicar V8 y ANTES de
--- registrar un cliente nuevo. Si los datos no coinciden, la transacción falla.
 BEGIN;
 
 DO $$

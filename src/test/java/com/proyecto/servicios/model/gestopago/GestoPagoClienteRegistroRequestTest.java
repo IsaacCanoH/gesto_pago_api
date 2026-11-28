@@ -145,7 +145,7 @@ class GestoPagoClienteRegistroRequestTest {
         var request = new GestoPagoClienteRegistroRequest();
 
         for (String contrasena : List.of(
-                "Abcd1!A", "Abcde12!A", "abcd12!a", "ABCD12!A", "Abcdef!A", "Abcde12A")) {
+                "Abcd1!A", "A".repeat(65) + "a1!", "abcd12!a", "ABCD12!A", "Abcdef!A", "Abcde12A")) {
             request.setContrasena(contrasena);
             assertFalse(valido(request, "contrasena"), contrasena);
         }

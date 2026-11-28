@@ -31,13 +31,24 @@ import com.proyecto.servicios.service.GestoPagoClienteService;
 @WebMvcTest(GestoPagoClienteController.class)
 @AutoConfigureMockMvc(addFilters = false)
 class GestoPagoClienteControllerTest {
+    @org.junit.jupiter.api.BeforeEach
+    void autenticarCliente() {
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(
+            new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
+                new com.proyecto.servicios.security.GestoPagoPrincipal(5, "cliente@example.com"), null, java.util.List.of()));
+    }
+    @org.junit.jupiter.api.AfterEach
+    void limpiarAutenticacion() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
     @Autowired private MockMvc mvc;
     @MockBean private GestoPagoClienteService clientes;
     @MockBean private GestoPagoClienteConsultaService consultas;
 
     @Test
     void consultaPorId() throws Exception {
-        when(consultas.buscarClientes(any())).thenReturn(new GestoPagoClienteBusquedaResultado(
+        when(consultas.buscarClientes(any(), org.mockito.ArgumentMatchers.any())).thenReturn(new GestoPagoClienteBusquedaResultado(
                 new PageImpl<>(List.of(resumen())), respuesta()));
 
         mvc.perform(post("/clientes/buscar")
@@ -49,7 +60,7 @@ class GestoPagoClienteControllerTest {
 
     @Test
     void otrasBusquedas() throws Exception {
-        when(consultas.buscarClientes(any())).thenReturn(new GestoPagoClienteBusquedaResultado(
+        when(consultas.buscarClientes(any(), org.mockito.ArgumentMatchers.any())).thenReturn(new GestoPagoClienteBusquedaResultado(
                 new PageImpl<>(List.of(resumen())), respuesta()));
 
         mvc.perform(post("/clientes/buscar")
@@ -72,7 +83,7 @@ class GestoPagoClienteControllerTest {
 
     @Test
     void listaClientes() throws Exception {
-        when(consultas.buscarClientes(any())).thenReturn(new GestoPagoClienteBusquedaResultado(
+        when(consultas.buscarClientes(any(), org.mockito.ArgumentMatchers.any())).thenReturn(new GestoPagoClienteBusquedaResultado(
                 new PageImpl<>(List.of(resumen())), null));
 
         mvc.perform(post("/clientes/buscar")
@@ -86,7 +97,7 @@ class GestoPagoClienteControllerTest {
 
     @Test
     void filtros() throws Exception {
-        when(consultas.buscarClientes(any())).thenReturn(new GestoPagoClienteBusquedaResultado(
+        when(consultas.buscarClientes(any(), org.mockito.ArgumentMatchers.any())).thenReturn(new GestoPagoClienteBusquedaResultado(
                 new PageImpl<>(List.of(resumen())), null));
 
         mvc.perform(post("/clientes/buscar")
@@ -98,7 +109,7 @@ class GestoPagoClienteControllerTest {
 
     @Test
     void buscaPorCurpYRfc() throws Exception {
-        when(consultas.buscarClientes(any())).thenReturn(new GestoPagoClienteBusquedaResultado(
+        when(consultas.buscarClientes(any(), org.mockito.ArgumentMatchers.any())).thenReturn(new GestoPagoClienteBusquedaResultado(
                 new PageImpl<>(List.of(resumen())), null));
 
         mvc.perform(post("/clientes/buscar")
@@ -116,7 +127,7 @@ class GestoPagoClienteControllerTest {
                         .content(cambioCompleto()))
                 .andExpect(status().isOk());
 
-        verify(clientes).actualizarCliente(eq(7), any());
+        verify(clientes).actualizarCliente(eq(7), any(), eq(5));
     }
 
     @Test
@@ -126,7 +137,7 @@ class GestoPagoClienteControllerTest {
                         .content("{\"id\":7,\"ocupacion\":\"Analista\"}"))
                 .andExpect(status().isOk());
 
-        verify(clientes).actualizarClienteParcial(eq(7), any());
+        verify(clientes).actualizarClienteParcial(eq(7), any(), eq(5));
     }
 
     @Test
@@ -136,7 +147,7 @@ class GestoPagoClienteControllerTest {
                         .content("{\"id\":7}"))
                 .andExpect(status().isOk());
 
-        verify(clientes).desactivarCliente(7);
+        verify(clientes).desactivarCliente(7, 5);
     }
 
     private GestoPagoClienteConsultaResponse respuesta() {

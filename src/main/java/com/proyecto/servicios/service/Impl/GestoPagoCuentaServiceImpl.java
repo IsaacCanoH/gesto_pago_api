@@ -3,9 +3,13 @@ package com.proyecto.servicios.service.Impl;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-
 import jakarta.persistence.criteria.Predicate;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import com.proyecto.servicios.entity.gestopago.GestoPagoCuenta;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
 import com.proyecto.servicios.exception.GestoPagoAccesoDenegadoException;
@@ -13,21 +17,15 @@ import com.proyecto.servicios.exception.GestoPagoCuentaNoCancelableException;
 import com.proyecto.servicios.exception.GestoPagoCuentaNoEncontradaException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioNoEncontradoException;
 import com.proyecto.servicios.mapper.GestoPagoClienteMapper;
-import com.proyecto.servicios.model.gestopago.GestoPagoCuentaConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoCuentaBusquedaRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoCuentaConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoCuentaGestionResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoCuentaPropiaResponse;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCuentaRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
+import com.proyecto.servicios.security.GestoPagoPropiedadCliente;
 import com.proyecto.servicios.service.GestoPagoCuentaService;
 import lombok.RequiredArgsConstructor;
-
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -67,9 +65,11 @@ public class GestoPagoCuentaServiceImpl implements GestoPagoCuentaService {
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager", readOnly = true)
-    public Page<GestoPagoCuentaConsultaResponse> buscarCuentas(GestoPagoCuentaBusquedaRequest request) {
+    public Page<GestoPagoCuentaConsultaResponse> buscarCuentas(GestoPagoCuentaBusquedaRequest request, Integer usuarioId) {
+        Integer clienteId = GestoPagoPropiedadCliente.obtenerId(usuarioRepository, usuarioId);
         Specification<GestoPagoCuenta> filtro = (cuenta, query, cb) -> {
             var condiciones = new ArrayList<Predicate>();
+            condiciones.add(cb.equal(cuenta.get("cliente").get("id"), clienteId));
             if (request.getNumeroCuenta() != null) {
                 condiciones.add(cb.equal(cuenta.get("numeroCuenta"), request.getNumeroCuenta()));
             }

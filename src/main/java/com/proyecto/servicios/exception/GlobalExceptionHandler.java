@@ -3,16 +3,12 @@ package com.proyecto.servicios.exception;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.stream.Collectors;
-
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import com.proyecto.servicios.model.GenericResponse;
-
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -21,10 +17,32 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import com.proyecto.servicios.model.GenericResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoConflictoSesion;
+import lombok.extern.slf4j.Slf4j;
 
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(GestoPagoSesionActivaException.class)
+    public ResponseEntity<GenericResponse<GestoPagoConflictoSesion>> manejarSesionActiva(
+            GestoPagoSesionActivaException exception) {
+        var response = new GenericResponse<GestoPagoConflictoSesion>();
+        response.setCodigo(1);
+        response.setMensaje(exception.getMessage());
+        response.setDatos(exception.getConflicto());
+        return ResponseEntity.status(HttpStatus.CONFLICT).cacheControl(CacheControl.noStore())
+                .body(response);
+    }
+
+    @ExceptionHandler(GestoPagoSesionSustituidaException.class)
+    public ResponseEntity<Map<String, Object>> manejarSesionSustituida(GestoPagoSesionSustituidaException exception) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).cacheControl(CacheControl.noStore())
+                .body(Map.of("codigo", 1, "mensaje", exception.getMessage(), "motivo", "SESION_SUSTITUIDA"));
+    }
 
     @ExceptionHandler(GestoPagoAuthenticationException.class)
     public ResponseEntity<GenericResponse<Void>> manejarAutenticacion(
@@ -280,6 +298,18 @@ public class GlobalExceptionHandler {
             HttpRequestMethodNotSupportedException exception) {
         return respuestaError(HttpStatus.METHOD_NOT_ALLOWED,
                 "El método HTTP no está permitido para esta ruta");
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<GenericResponse<Void>> manejarAccesoDenegado() {
+        return respuestaError(HttpStatus.FORBIDDEN, "Acceso denegado");
+    }
+
+    @ExceptionHandler(GestoPagoLimiteSolicitudesException.class)
+    public ResponseEntity<GenericResponse<Void>> manejarLimiteSolicitudes(GestoPagoLimiteSolicitudesException exception) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header("Retry-After", Long.toString(exception.getReintentarEn()))
+                .body(GenericResponse.error(exception.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)

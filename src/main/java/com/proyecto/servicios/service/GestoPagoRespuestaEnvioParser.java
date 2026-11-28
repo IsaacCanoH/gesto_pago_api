@@ -1,20 +1,16 @@
 package com.proyecto.servicios.service;
 
 import java.io.StringReader;
-
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
-
-import org.springframework.stereotype.Component;
-
-import com.proyecto.servicios.exception.GestoPagoExternalResponseException;
-import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaEnvio;
-import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaConfirmacion;
-import com.proyecto.servicios.model.gestopago.GestoPagoSendTxXmlResponse;
-
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
+import org.springframework.stereotype.Component;
+import com.proyecto.servicios.exception.GestoPagoExternalResponseException;
+import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaConfirmacion;
+import com.proyecto.servicios.model.gestopago.GestoPagoRespuestaEnvio;
+import com.proyecto.servicios.model.gestopago.GestoPagoSendTxXmlResponse;
 
 @Component
 public class GestoPagoRespuestaEnvioParser {
@@ -81,7 +77,6 @@ public class GestoPagoRespuestaEnvioParser {
                 try {
                     reader.close();
                 } catch (XMLStreamException ignored) {
-                    // La respuesta ya fue procesada.
                 }
             }
         }

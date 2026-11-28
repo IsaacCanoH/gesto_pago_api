@@ -21,9 +21,19 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(GestoPagoCatalogoController.class)
-@Import({GestoPagoSecurityConfig.class, GestoPagoSecurityErrorWriter.class,
+@Import({GestoPagoSecurityConfig.class,
+        com.proyecto.servicios.config.GestoPagoSeguridadWebConfig.class,
+        com.proyecto.servicios.security.GestoPagoWebSession.class, GestoPagoSecurityErrorWriter.class,
         GestoPagoCatalogoRepository.class, GestoPagoCatalogoServiceImpl.class})
 class GestoPagoCatalogoControllerTest {
+    @MockBean private com.proyecto.servicios.security.GestoPagoLimiteSolicitudes limites;
+    @org.junit.jupiter.api.BeforeEach
+    void permitirSolicitudes() {
+        org.mockito.Mockito.when(limites.consumir(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(),
+            org.mockito.ArgumentMatchers.anyInt(), org.mockito.ArgumentMatchers.anyInt()))
+            .thenReturn(new com.proyecto.servicios.security.GestoPagoLimiteSolicitudes.Resultado(true, 60, false));
+    }
+
     @Autowired
     private MockMvc mvc;
 

@@ -3,22 +3,21 @@ package com.proyecto.servicios.service.Impl;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.proyecto.servicios.entity.gestopago.GestoPagoCodigoAcceso;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
+import com.proyecto.servicios.exception.GestoPagoSesionActivaException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioInactivoException;
 import com.proyecto.servicios.exception.GestoPagoVerificacionException;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoPlataforma;
 import com.proyecto.servicios.model.gestopago.GestoPagoVerificacionPendiente;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCodigoAccesoRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
 import com.proyecto.servicios.security.GestoPagoCodigoLoginSeguro;
 import com.proyecto.servicios.service.GestoPagoSesionService;
 import com.proyecto.servicios.service.GestoPagoTotpService;
-
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -63,8 +62,14 @@ public class GestoPagoVerificacionLoginService {
     }
 
     @Transactional(transactionManager = "sfTransactionManager",
-            noRollbackFor = GestoPagoVerificacionException.class)
+            noRollbackFor = {GestoPagoVerificacionException.class, GestoPagoSesionActivaException.class})
     public GestoPagoLoginResponse verificar(UUID idVerificacion, String codigo) {
+        return verificar(idVerificacion, codigo, GestoPagoPlataforma.DESCONOCIDA);
+    }
+
+    @Transactional(transactionManager = "sfTransactionManager",
+            noRollbackFor = {GestoPagoVerificacionException.class, GestoPagoSesionActivaException.class})
+    public GestoPagoLoginResponse verificar(UUID idVerificacion, String codigo, GestoPagoPlataforma plataforma) {
         GestoPagoUsuario usuario = bloquearUsuarioDe(idVerificacion);
         var verificacion = obtenerVigente(usuario.getId(), idVerificacion, Instant.now());
 
@@ -73,7 +78,7 @@ public class GestoPagoVerificacionLoginService {
             throw GestoPagoVerificacionException.codigoInvalido();
         }
         verificacion.consumir();
-        return sesiones.abrir(usuario.getId());
+        return sesiones.abrir(usuario.getId(), plataforma);
     }
 
     private GestoPagoUsuario bloquearUsuarioDe(UUID idVerificacion) {

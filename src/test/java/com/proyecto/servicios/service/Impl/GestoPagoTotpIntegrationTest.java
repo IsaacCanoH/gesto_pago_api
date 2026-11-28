@@ -76,6 +76,7 @@ class GestoPagoTotpIntegrationTest {
     @BeforeEach
     void crearUsuarioAislado() {
         db = new JdbcTemplate(dataSource);
+        db.update("DELETE FROM gestopago_limites_solicitudes");
         var cliente = new GestoPagoCliente();
         cliente.setNombre("Prueba"); cliente.setApellidoPaterno("Autenticador"); cliente.setApellidoMaterno("Integración");
         cliente.setFechaNacimiento(LocalDate.of(1990, 1, 1));

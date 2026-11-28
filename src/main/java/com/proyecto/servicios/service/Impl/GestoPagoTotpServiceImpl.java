@@ -9,9 +9,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.proyecto.servicios.entity.gestopago.GestoPagoAutenticadorTotp;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
+import com.proyecto.servicios.exception.GestoPagoSesionActivaException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioInactivoException;
 import com.proyecto.servicios.exception.GestoPagoVerificacionException;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoPlataforma;
 import com.proyecto.servicios.model.gestopago.GestoPagoVerificacionPendiente;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoAutenticadorTotpRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCodigoAccesoRepository;
@@ -66,8 +68,15 @@ public class GestoPagoTotpServiceImpl implements GestoPagoTotpService {
     }
 
     @Override
-    @Transactional(transactionManager = "sfTransactionManager", noRollbackFor = GestoPagoVerificacionException.class)
+    @Transactional(transactionManager = "sfTransactionManager", noRollbackFor = {GestoPagoVerificacionException.class, GestoPagoSesionActivaException.class})
     public GestoPagoLoginResponse verificar(UUID id, String codigo) {
+        return verificar(id, codigo, GestoPagoPlataforma.DESCONOCIDA);
+    }
+
+    @Override
+    @Transactional(transactionManager = "sfTransactionManager",
+            noRollbackFor = {GestoPagoVerificacionException.class, GestoPagoSesionActivaException.class})
+    public GestoPagoLoginResponse verificar(UUID id, String codigo, GestoPagoPlataforma plataforma) {
         Integer usuarioId = autenticadores.buscarUsuarioPorVerificacion(id)
                 .orElseThrow(GestoPagoVerificacionException::codigoInvalido);
         bloquearUsuario(usuarioId);
@@ -85,7 +94,7 @@ public class GestoPagoTotpServiceImpl implements GestoPagoTotpService {
         }
         autenticador.confirmar(paso.getAsLong());
         codigosCorreo.deleteById(usuarioId);
-        return sesiones.abrir(usuarioId);
+        return sesiones.abrir(usuarioId, plataforma);
     }
 
     private GestoPagoUsuario bloquearUsuario(Integer usuarioId) {

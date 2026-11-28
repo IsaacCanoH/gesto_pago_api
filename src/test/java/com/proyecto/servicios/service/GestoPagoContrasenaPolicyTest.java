@@ -21,7 +21,7 @@ class GestoPagoContrasenaPolicyTest {
     void rechazaLongitudDistintaDeOcho() {
         assertThrows(GestoPagoContrasenaInvalidaException.class,
                 () -> GestoPagoContrasenaPolicy.validar(null));
-        for (String contrasena : List.of("", "Abcd1!A", "Abcde12!A", "ClaveSegura1!")) {
+        for (String contrasena : List.of("", "Abcd1!A", "A".repeat(65) + "a1!", "Á".repeat(40) + "a1!")) {
             assertThrows(GestoPagoContrasenaInvalidaException.class,
                     () -> GestoPagoContrasenaPolicy.validar(contrasena), contrasena);
         }

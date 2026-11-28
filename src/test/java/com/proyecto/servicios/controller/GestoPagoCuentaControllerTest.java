@@ -24,12 +24,23 @@ import com.proyecto.servicios.service.GestoPagoCuentaService;
 @WebMvcTest(GestoPagoCuentaController.class)
 @AutoConfigureMockMvc(addFilters = false)
 class GestoPagoCuentaControllerTest {
+    @org.junit.jupiter.api.BeforeEach
+    void autenticarCliente() {
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(
+            new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
+                new com.proyecto.servicios.security.GestoPagoPrincipal(5, "cliente@example.com"), null, java.util.List.of()));
+    }
+    @org.junit.jupiter.api.AfterEach
+    void limpiarAutenticacion() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
     @Autowired private MockMvc mvc;
     @MockBean private GestoPagoCuentaService cuentas;
 
     @Test
     void consultaSaldo() throws Exception {
-        when(cuentas.buscarCuentas(org.mockito.ArgumentMatchers.any(GestoPagoCuentaBusquedaRequest.class)))
+        when(cuentas.buscarCuentas(org.mockito.ArgumentMatchers.any(GestoPagoCuentaBusquedaRequest.class), org.mockito.ArgumentMatchers.any()))
                 .thenReturn(new PageImpl<>(List.of(respuesta())));
 
         mvc.perform(post("/cuentas/buscar")
@@ -42,7 +53,7 @@ class GestoPagoCuentaControllerTest {
 
     @Test
     void listaActivas() throws Exception {
-        when(cuentas.buscarCuentas(org.mockito.ArgumentMatchers.any(GestoPagoCuentaBusquedaRequest.class)))
+        when(cuentas.buscarCuentas(org.mockito.ArgumentMatchers.any(GestoPagoCuentaBusquedaRequest.class), org.mockito.ArgumentMatchers.any()))
                 .thenReturn(new PageImpl<>(List.of(respuesta())));
 
         mvc.perform(post("/cuentas/buscar")

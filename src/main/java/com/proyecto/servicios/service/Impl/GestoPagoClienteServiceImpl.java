@@ -2,11 +2,9 @@ package com.proyecto.servicios.service.Impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.proyecto.servicios.entity.gestopago.GestoPagoCliente;
 import com.proyecto.servicios.entity.gestopago.GestoPagoCuenta;
 import com.proyecto.servicios.entity.gestopago.GestoPagoDomicilio;
@@ -24,9 +22,9 @@ import com.proyecto.servicios.repositorys.gestopago.GestoPagoClienteRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCuentaRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoDomicilioRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
+import com.proyecto.servicios.security.GestoPagoPropiedadCliente;
 import com.proyecto.servicios.service.GestoPagoClienteService;
 import com.proyecto.servicios.service.GestoPagoContrasenaPolicy;
-
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -73,7 +71,8 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager")
-    public void actualizarCliente(Integer id, GestoPagoClienteActualizacionRequest request) {
+    public void actualizarCliente(Integer id, GestoPagoClienteActualizacionRequest request, Integer usuarioId) {
+        GestoPagoPropiedadCliente.comprobar(usuarioRepository, usuarioId, id);
         GestoPagoCliente cliente = obtenerCliente(id);
         GestoPagoUsuario usuario = obtenerUsuario(id);
         GestoPagoDomicilio domicilio = obtenerDomicilio(id);
@@ -86,7 +85,8 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager")
-    public void actualizarClienteParcial(Integer id, GestoPagoClienteParcialRequest request) {
+    public void actualizarClienteParcial(Integer id, GestoPagoClienteParcialRequest request, Integer usuarioId) {
+        GestoPagoPropiedadCliente.comprobar(usuarioRepository, usuarioId, id);
         GestoPagoCliente cliente = obtenerCliente(id);
 
         if (request.getFechaNacimiento() != null) {
@@ -114,7 +114,8 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager")
-    public void desactivarCliente(Integer id) {
+    public void desactivarCliente(Integer id, Integer usuarioId) {
+        GestoPagoPropiedadCliente.comprobar(usuarioRepository, usuarioId, id);
         GestoPagoCliente cliente = obtenerCliente(id);
         GestoPagoUsuario usuario = obtenerUsuario(id);
 

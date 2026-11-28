@@ -23,7 +23,7 @@ class GestoPagoWebCorsConfigTest {
         filter(null).doFilter(request, response, (req, res) -> reached.set(true));
         assertEquals(200, response.getStatus());
         assertEquals("http://localhost:5173", response.getHeader("Access-Control-Allow-Origin"));
-        assertNull(response.getHeader("Access-Control-Allow-Credentials"));
+        assertEquals("true", response.getHeader("Access-Control-Allow-Credentials"));
         assertFalse(reached.get());
     }
 

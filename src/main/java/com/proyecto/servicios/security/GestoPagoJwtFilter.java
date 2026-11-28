@@ -2,7 +2,10 @@ package com.proyecto.servicios.security;
 
 import java.io.IOException;
 import java.util.List;
-
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -10,16 +13,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import com.proyecto.servicios.exception.GestoPagoCredencialesInvalidasException;
+import com.proyecto.servicios.exception.GestoPagoSesionSustituidaException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioInactivoException;
 import com.proyecto.servicios.service.GestoPagoAuthService;
 import com.proyecto.servicios.service.GestoPagoSesionService;
-
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -37,11 +35,12 @@ public class GestoPagoJwtFilter extends OncePerRequestFilter {
                 || (HttpMethod.POST.matches(request.getMethod())
                         && (("/auth/login".equals(path) || "/auth/totp/login".equals(path)) || "/clientes".equals(path)
                                 || "/auth/2fa/verificar".equals(path) || "/auth/2fa/reenviar".equals(path)
-                                || "/auth/refresh".equals(path)))
+                                || "/auth/refresh".equals(path) || "/auth/sesion/reemplazar".equals(path)
+                                || "/auth/sesion/cancelar-reemplazo".equals(path)))
                 || (HttpMethod.GET.matches(request.getMethod()) && esConsultaCatalogo(path))
                 || path.startsWith("/v3/api-docs/") || "/v3/api-docs".equals(path)
                 || path.startsWith("/swagger-ui/") || "/swagger-ui.html".equals(path)
-                || "/actuator/health".equals(path) || "/error".equals(path);
+                || "/auth/csrf".equals(path) || "/actuator/health".equals(path) || "/error".equals(path);
     }
 
     private static boolean esConsultaCatalogo(String path) {
@@ -69,6 +68,10 @@ public class GestoPagoJwtFilter extends OncePerRequestFilter {
                 var authentication = new UsernamePasswordAuthenticationToken(
                         principal, null, List.of());
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+            } catch (GestoPagoSesionSustituidaException exception) {
+                SecurityContextHolder.clearContext();
+                errorWriter.escribir(response, HttpStatus.UNAUTHORIZED, exception.getMessage(), "SESION_SUSTITUIDA");
+                return;
             } catch (GestoPagoCredencialesInvalidasException exception) {
                 SecurityContextHolder.clearContext();
                 errorWriter.escribir(response, HttpStatus.UNAUTHORIZED, "Token inválido o expirado");

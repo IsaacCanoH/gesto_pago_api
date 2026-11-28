@@ -62,3 +62,14 @@ spring:
             connectTimeout: 2000
             readTimeout: 65000
             loggerLevel: NONE
+
+server:
+  forward-headers-strategy: none
+  port: ${PORT:8080}
+  shutdown: graceful
+  max-http-request-header-size: 16KB
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false

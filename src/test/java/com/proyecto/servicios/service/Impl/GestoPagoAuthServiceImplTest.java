@@ -31,6 +31,12 @@ class GestoPagoAuthServiceImplTest {
     @Mock private PasswordEncoder passwordEncoder;
     @Mock private GestoPagoVerificacionLoginService verificacionLogin;
     @Mock private com.proyecto.servicios.service.GestoPagoTotpService totp;
+    @Mock private com.proyecto.servicios.security.GestoPagoLimiteSolicitudes limites;
+    @org.junit.jupiter.api.BeforeEach
+    void permitirIntentos() {
+        org.mockito.Mockito.lenient().when(limites.consumir(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.anyInt(), org.mockito.ArgumentMatchers.anyInt()))
+            .thenReturn(new com.proyecto.servicios.security.GestoPagoLimiteSolicitudes.Resultado(true, 60, false));
+    }
     @InjectMocks private GestoPagoAuthServiceImpl service;
 
     private GestoPagoUsuario usuario;

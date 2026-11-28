@@ -36,6 +36,17 @@ import com.proyecto.servicios.service.GestoPagoClienteService;
 @WebMvcTest(GestoPagoClienteController.class)
 @AutoConfigureMockMvc(addFilters = false)
 class GestoPagoValidacionWebTest {
+    @org.junit.jupiter.api.BeforeEach
+    void autenticarCliente() {
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(
+            new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(
+                new com.proyecto.servicios.security.GestoPagoPrincipal(5, "cliente@example.com"), null, java.util.List.of()));
+    }
+    @org.junit.jupiter.api.AfterEach
+    void limpiarAutenticacion() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
     @Autowired
     private MockMvc mvc;
 
@@ -199,7 +210,7 @@ class GestoPagoValidacionWebTest {
 
     @Test
     void clienteNoEncontrado() throws Exception {
-        when(consultaService.buscarClientes(any()))
+        when(consultaService.buscarClientes(any(), org.mockito.ArgumentMatchers.any()))
                 .thenThrow(new GestoPagoClienteNoEncontradoException());
 
         mvc.perform(post("/clientes/buscar")
@@ -212,7 +223,7 @@ class GestoPagoValidacionWebTest {
     @Test
     void correoDuplicado() throws Exception {
         doThrow(new GestoPagoCorreoDuplicadoException())
-                .when(clienteService).actualizarClienteParcial(eq(7), any());
+                .when(clienteService).actualizarClienteParcial(eq(7), any(), eq(5));
 
         mvc.perform(patch("/clientes")
                         .contentType(MediaType.APPLICATION_JSON)

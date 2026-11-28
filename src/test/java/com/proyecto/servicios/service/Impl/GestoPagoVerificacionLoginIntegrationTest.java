@@ -7,18 +7,18 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -49,13 +49,13 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.proyecto.servicios.entity.gestopago.GestoPagoCliente;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
-import com.proyecto.servicios.exception.GestoPagoVerificacionException;
 import com.proyecto.servicios.exception.GestoPagoCredencialesInvalidasException;
+import com.proyecto.servicios.exception.GestoPagoVerificacionException;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginResponse;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoClienteRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
@@ -107,6 +107,7 @@ class GestoPagoVerificacionLoginIntegrationTest {
     @BeforeAll
     void crearUsuario() {
         db = new JdbcTemplate(dataSource);
+        db.update("DELETE FROM gestopago_limites_solicitudes");
         var cliente = new GestoPagoCliente();
         cliente.setNombre("Prueba");
         cliente.setApellidoPaterno("Verificación");
@@ -131,7 +132,10 @@ class GestoPagoVerificacionLoginIntegrationTest {
 
     @BeforeEach
     void limpiarVerificacion() {
+        db.update("DELETE FROM gestopago_limites_solicitudes");
         db.update("delete from gestopago_codigos_acceso where usuario_id = ?", usuarioId);
+        db.update("delete from gestopago_reemplazos_sesion where usuario_id = ?", usuarioId);
+        db.update("update gestopago_sesiones set revocada = true where usuario_id = ?", usuarioId);
     }
 
     @Test
@@ -156,9 +160,9 @@ class GestoPagoVerificacionLoginIntegrationTest {
     }
 
     @Test
-    void logoutRevocaSoloElTokenPresentadoYPersisteLaRevocacion() throws Exception {
-        String token = jwt.generar(usuarioId).token();
-        String otroToken = jwt.generar(usuarioId).token();
+    void logoutRevocaLosAccesosDeLaMismaSesionYPersisteLaRevocacion() throws Exception {
+        String token = sesiones.abrir(usuarioId).token();
+        String otroToken = jwt.generar(usuarioId, jwt.verificarSesion(token).sesionId()).token();
         assertNotEquals(token, otroToken);
 
         mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + token))
@@ -186,11 +190,11 @@ class GestoPagoVerificacionLoginIntegrationTest {
         mvc.perform(post("/auth/logout").header("Authorization", "Bearer " + token))
                 .andExpect(status().isUnauthorized());
         mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + otroToken))
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void permiteCerrarTokensAnterioresQueTodaviaNoTienenJti() throws Exception {
+    void rechazaTokensAnterioresSinSesionRegistrada() throws Exception {
         String token = JWT.create()
                 .withIssuer("gestopago-api")
                 .withSubject(usuarioId.toString())
@@ -198,9 +202,9 @@ class GestoPagoVerificacionLoginIntegrationTest {
                 .sign(Algorithm.HMAC256("clave-de-pruebas-con-mas-de-32-caracteres"));
 
         mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
         mvc.perform(post("/auth/logout").header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk());
+                .andExpect(status().isUnauthorized());
         mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + token))
                 .andExpect(status().isUnauthorized());
         assertTrue(jwt.verificarSesion(token).id().startsWith("legacy-"));
@@ -209,7 +213,6 @@ class GestoPagoVerificacionLoginIntegrationTest {
     @Test
     void refreshRotaElTokenYRevocaLaSesionSiSeReutilizaElAnterior() throws Exception {
         var inicial = sesiones.abrir(usuarioId);
-        var independiente = sesiones.abrir(usuarioId);
         String huella = db.queryForObject(
                 "select huella from gestopago_refresh_tokens where sesion_id = ?", String.class,
                 jwt.verificarSesion(inicial.token()).sesionId());
@@ -231,7 +234,8 @@ class GestoPagoVerificacionLoginIntegrationTest {
         refrescar(siguienteRefresh).andExpect(status().isUnauthorized());
         mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + siguienteAcceso))
                 .andExpect(status().isUnauthorized());
-        mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + independiente.token()))
+        var nueva = sesiones.abrir(usuarioId);
+        mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer " + nueva.token()))
                 .andExpect(status().isOk());
     }
 

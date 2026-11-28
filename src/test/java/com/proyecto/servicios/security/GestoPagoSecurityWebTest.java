@@ -66,8 +66,17 @@ import org.springframework.test.web.servlet.MockMvc;
         GestoPagoCuentaController.class,
         GestoPagoPagoController.class
 })
-@Import({GestoPagoSecurityConfig.class, GestoPagoSecurityErrorWriter.class})
+@Import({GestoPagoSecurityConfig.class, GestoPagoSecurityErrorWriter.class,
+    com.proyecto.servicios.config.GestoPagoSeguridadWebConfig.class,
+    com.proyecto.servicios.security.GestoPagoWebSession.class})
 class GestoPagoSecurityWebTest {
+    @MockBean private com.proyecto.servicios.security.GestoPagoLimiteSolicitudes limites;
+    @org.junit.jupiter.api.BeforeEach
+    void permitirSolicitudes() {
+        when(limites.consumir(any(), any(), org.mockito.ArgumentMatchers.anyInt(), org.mockito.ArgumentMatchers.anyInt()))
+            .thenReturn(new com.proyecto.servicios.security.GestoPagoLimiteSolicitudes.Resultado(true, 60, false));
+    }
+
 
     @Autowired
     private MockMvc mvc;
@@ -156,8 +165,7 @@ class GestoPagoSecurityWebTest {
 
         for (String cuerpo : List.of("{}", "{\"refreshToken\":\"\"}", "{\"refreshToken\":\"corto\"}")) {
             mvc.perform(post("/auth/refresh").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.errores.refreshToken").exists());
+                    .andExpect(status().isUnauthorized());
         }
     }
 
@@ -543,5 +551,75 @@ class GestoPagoSecurityWebTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"numeroCuenta\":\"00000000000000000007\"}"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void cookieWebEsHttpOnlyYNoExponeRefreshEnJson() throws Exception {
+        UUID id = UUID.randomUUID();
+        String refresh = "r".repeat(43);
+        when(authService.verificarCodigo(id, "123456", com.proyecto.servicios.model.gestopago.GestoPagoPlataforma.WEB))
+            .thenReturn(new GestoPagoLoginResponse("acceso", Instant.now().plusSeconds(600), refresh, Instant.now().plusSeconds(3600)));
+        var csrf = mvc.perform(get("/auth/csrf")).andExpect(status().isOk()).andReturn().getResponse();
+        String csrfToken = new com.fasterxml.jackson.databind.ObjectMapper().readTree(csrf.getContentAsString())
+            .path("datos").path("token").asText();
+        var respuesta = mvc.perform(post("/auth/2fa/verificar")
+            .header("X-GestoPago-Client", "WEB").header("X-CSRF-TOKEN", csrfToken)
+            .cookie(csrf.getCookie("__Host-GestoPagoCsrf"))
+            .contentType(MediaType.APPLICATION_JSON)
+            .content("{\"idVerificacion\":\"" + id + "\",\"codigo\":\"123456\",\"plataforma\":\"WEB\"}"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.datos.refreshToken").doesNotExist())
+            .andExpect(jsonPath("$.datos.renovacionPorCookie").value(true)).andReturn().getResponse();
+        var cookie = respuesta.getCookie("__Host-GestoPagoRefresh");
+        org.junit.jupiter.api.Assertions.assertTrue(cookie.isHttpOnly());
+        org.junit.jupiter.api.Assertions.assertTrue(cookie.getSecure());
+        org.junit.jupiter.api.Assertions.assertEquals("/", cookie.getPath());
+    }
+
+    @Test
+    void rechazaSolicitudesWebSinCsrf() throws Exception {
+        mvc.perform(post("/auth/totp/login").header("X-GestoPago-Client", "WEB")
+            .contentType(MediaType.APPLICATION_JSON).content("{\"correo\":\"cliente@gmail.com\",\"contrasena\":\"Abcd12!A\"}"))
+            .andExpect(status().isForbidden()).andExpect(jsonPath("$.motivo").value("CSRF_INVALIDO"));
+        org.mockito.Mockito.verifyNoInteractions(authService);
+    }
+
+    @Test
+    void limitaIpAntesDeValidarJwtYDevuelveRetryAfter() throws Exception {
+        when(limites.consumir("ip", "127.0.0.1", 180, 60))
+            .thenReturn(new com.proyecto.servicios.security.GestoPagoLimiteSolicitudes.Resultado(false, 17, true));
+        mvc.perform(get("/cuentas/propias").header("Authorization", "Bearer token-valido"))
+            .andExpect(status().isTooManyRequests())
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("Retry-After", "17"))
+            .andExpect(jsonPath("$.motivo").value("LIMITE_SOLICITUDES"));
+        org.mockito.Mockito.verifyNoInteractions(sesionService);
+    }
+
+    @Test
+    void noPermiteOperacionesInternasAunqueExistaSesion() throws Exception {
+        when(sesionService.validar("token-valido")).thenReturn(7);
+        when(authService.obtenerPrincipalActivo(7)).thenReturn(new GestoPagoPrincipal(7, "cliente@gmail.com"));
+        for (String path : List.of("/personas", "/personas/eliminar", "/gestopago/productos/sincronizar")) {
+            mvc.perform(post(path).header("Authorization", "Bearer token-valido"))
+                .andExpect(status().isForbidden());
+        }
+    }
+
+    @Test
+    void renovarWebUsaCookieYExigeCsrfAunqueEnvienTokenEnElCuerpo() throws Exception {
+        String refresh = "r".repeat(43);
+        var cookie = new jakarta.servlet.http.Cookie("__Host-GestoPagoRefresh", refresh);
+        mvc.perform(post("/auth/refresh").cookie(cookie).contentType(MediaType.APPLICATION_JSON)
+            .content("{\"refreshToken\":\"" + refresh + "\"}"))
+            .andExpect(status().isForbidden());
+        var csrf = mvc.perform(get("/auth/csrf")).andReturn().getResponse();
+        String csrfToken = new com.fasterxml.jackson.databind.ObjectMapper().readTree(csrf.getContentAsString())
+            .path("datos").path("token").asText();
+        when(sesionService.renovar(refresh)).thenReturn(new GestoPagoLoginResponse("renovado",
+            Instant.now().plusSeconds(600), "n".repeat(43), Instant.now().plusSeconds(3600)));
+        mvc.perform(post("/auth/refresh")
+            .header("X-CSRF-TOKEN", csrfToken).cookie(cookie, csrf.getCookie("__Host-GestoPagoCsrf"))
+            .contentType(MediaType.APPLICATION_JSON).content("{}"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.datos.token").value("renovado"))
+            .andExpect(jsonPath("$.datos.refreshToken").doesNotExist());
     }
 }
