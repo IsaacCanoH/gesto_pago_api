@@ -13,6 +13,13 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.proyecto.servicios.service.GestoPagoIncidenciaPagoFactory;
+import com.proyecto.servicios.service.GestoPagoRespuestaEnvioParser;
+import com.proyecto.servicios.model.gestopago.GestoPagoIncidenciaPago;
+import com.proyecto.servicios.exception.GestoPagoPagoIndeterminadoException;
+import com.proyecto.servicios.exception.GestoPagoAuthenticationException;
+import java.net.SocketTimeoutException;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -53,7 +60,7 @@ class GestoPagoPagoWorkflowServiceImplTest {
         when(proveedor.enviar(pago)).thenReturn(new GestoPagoRespuestaEnvio("82", "Timeout", null, "-1"));
         when(estados.consultar(pago.getUpc(), 4)).thenReturn(consulta);
         GestoPagoPagoWorkflowServiceImpl workflow =
-                new GestoPagoPagoWorkflowServiceImpl(reservas, pinService, estados, proveedor);
+                workflow();
 
         assertEquals(GestoPagoEstadoPago.PENDIENTE, workflow.iniciar(command, 4, "123456").estatus());
         verify(pinService).validar(4, "123456");
@@ -68,7 +75,7 @@ class GestoPagoPagoWorkflowServiceImplTest {
                 new BigDecimal("30.00"), "5512345678", null);
         doThrow(new GestoPagoPinInvalidoException()).when(pinService).validar(4, "000000");
         GestoPagoPagoWorkflowServiceImpl workflow =
-                new GestoPagoPagoWorkflowServiceImpl(reservas, pinService, estados, proveedor);
+                workflow();
 
         assertThrows(GestoPagoPinInvalidoException.class,
                 () -> workflow.iniciar(command, 4, "000000"));
@@ -84,12 +91,55 @@ class GestoPagoPagoWorkflowServiceImplTest {
         when(estados.iniciarConfirmacion(12L)).thenReturn(Optional.of(pago));
         when(proveedor.confirmar(pago)).thenReturn(confirmacion);
         GestoPagoPagoWorkflowServiceImpl workflow =
-                new GestoPagoPagoWorkflowServiceImpl(reservas, pinService, estados, proveedor);
+                workflow();
 
         workflow.reconciliar(12L);
 
         verify(estados).registrarConfirmacion(12L, confirmacion);
         verify(proveedor, never()).enviar(any());
+    }
+
+    @Test
+    void errorDeComunicacionSeGuardaSinReenviarNiLiberarElPago() {
+        GestoPagoPago pago = pago();
+        var command = new GestoPagoReservaPagoCommand("00000000000000000007", 456L, 205L, 1,
+                new BigDecimal("30.00"), "5512345678", null);
+        var formulario = new GestoPagoFormularioTx("random", "signed");
+        when(reservas.reservar(command, 4)).thenReturn(pago);
+        when(proveedor.preparar(pago)).thenReturn(formulario);
+        when(estados.iniciarEnvio(12L, formulario)).thenReturn(pago);
+        when(proveedor.enviar(pago)).thenThrow(new GestoPagoPagoIndeterminadoException(
+                new SocketTimeoutException("datos internos")));
+        var consulta = new GestoPagoPagoConsultaResponse(pago.getUpc(), null, 205L,
+                command.montoPago(), GestoPagoEstadoPago.PENDIENTE, false, null, null, null, null, "0724");
+        when(estados.consultar(pago.getUpc(), 4)).thenReturn(consulta);
+
+        assertEquals(GestoPagoEstadoPago.PENDIENTE, workflow().iniciar(command, 4, "123456").estatus());
+
+        verify(estados).registrarIncidencia(12L, new GestoPagoIncidenciaPago(null,
+                "Se agotó el tiempo de espera al comunicarse con Gestopago.", null));
+        verify(proveedor).enviar(pago);
+        verify(proveedor, never()).confirmar(any());
+        verify(estados, never()).cancelarSinEnvio(any());
+    }
+
+    @Test
+    void falloDeAutenticacionDuranteConsultaSeAsociaAlPago() {
+        GestoPagoPago pago = pago();
+        when(estados.iniciarConfirmacion(12L)).thenReturn(Optional.of(pago));
+        when(proveedor.confirmar(pago)).thenThrow(new GestoPagoAuthenticationException(
+                "Sin token", "Distribuidor no autorizado", null));
+
+        workflow().reconciliar(12L);
+
+        verify(estados).registrarIncidencia(12L, new GestoPagoIncidenciaPago("Distribuidor no autorizado",
+                "No fue posible autenticar la conexión con Gestopago.", null));
+        verify(proveedor, never()).enviar(any());
+    }
+
+    private GestoPagoPagoWorkflowServiceImpl workflow() {
+        return new GestoPagoPagoWorkflowServiceImpl(reservas, pinService, estados, proveedor,
+                new GestoPagoIncidenciaPagoFactory(new ObjectMapper(), new GestoPagoRespuestaEnvioParser()));
     }
 
     private GestoPagoPago pago() {

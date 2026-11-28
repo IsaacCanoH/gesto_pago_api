@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 
 import com.proyecto.servicios.entity.gestopago.GestoPagoPago;
 import com.proyecto.servicios.model.gestopago.GestoPagoFormularioTx;
+import com.proyecto.servicios.model.gestopago.GestoPagoIncidenciaPago;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialRequest;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialResponse;
@@ -18,6 +19,8 @@ public interface GestoPagoEstadoPagoService {
     void cancelarSinEnvio(Long pagoId);
 
     void registrarEnvio(Long pagoId, GestoPagoRespuestaEnvio respuesta);
+
+    void registrarIncidencia(Long pagoId, GestoPagoIncidenciaPago incidencia);
 
     Optional<GestoPagoPago> iniciarConfirmacion(Long pagoId);
 

@@ -122,7 +122,7 @@ class GestoPagoValidacionWebTest {
                                   "curp": "  CANO050429HKNTEW00  ",
                                   "rfc": "  CANO0504295G3  ",
                                   "correo": "  cliente@gmail.com  ",
-                                  "contrasena": " ClaveSegura1! ",
+                                  "contrasena": " Abcd1! ",
                                   "pin": "123456",
                                   "telefonoMovil": " 5524698569 ",
                                   "sexo": "HOMBRE",
@@ -157,7 +157,7 @@ class GestoPagoValidacionWebTest {
         assertEquals("37803", request.getDomicilio().getCodigoPostal());
         assertNull(request.getSegundoNombre());
         assertNull(request.getDomicilio().getNumeroInterior());
-        assertEquals(" ClaveSegura1! ", request.getContrasena());
+        assertEquals(" Abcd1! ", request.getContrasena());
     }
 
     @Test

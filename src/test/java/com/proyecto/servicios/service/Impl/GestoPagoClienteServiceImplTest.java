@@ -71,7 +71,7 @@ class GestoPagoClienteServiceImplTest {
         cliente.setId(7);
         GestoPagoDomicilio domicilio = new GestoPagoDomicilio();
 
-        when(passwordEncoder.encode("ClaveSegura1!")).thenReturn("hash-bcrypt");
+        when(passwordEncoder.encode("Clave1!A")).thenReturn("hash-bcrypt");
         when(passwordEncoder.encode("123456")).thenReturn("hash-pin");
         when(clienteMapper.toCliente(request)).thenReturn(cliente);
         when(clienteRepository.save(cliente)).thenReturn(cliente);
@@ -89,7 +89,9 @@ class GestoPagoClienteServiceImplTest {
         assertSame(cliente, domicilio.getCliente());
         assertSame(cliente, cuenta.getValue().getCliente());
         assertEquals("00000000000000000007", cuenta.getValue().getNumeroCuenta());
-        assertEquals("0.00", cuenta.getValue().getSaldo().toPlainString());
+        assertEquals("500.00", cuenta.getValue().getSaldo().toPlainString());
+        assertEquals("500.00", cuenta.getValue().getSaldoDisponible().toPlainString());
+        assertEquals("500.00", response.getSaldoInicial().toPlainString());
         assertEquals("ACTIVA", cuenta.getValue().getEstatus());
         assertSame(cliente, usuario.getValue().getCliente());
         assertEquals("cliente@example.com", usuario.getValue().getCorreo());
@@ -305,7 +307,7 @@ class GestoPagoClienteServiceImplTest {
         request.setCurp("CANO050429HKNTEW00");
         request.setRfc("CANO0504295G3");
         request.setCorreo("cliente@example.com");
-        request.setContrasena("ClaveSegura1!");
+        request.setContrasena("Clave1!A");
         request.setPin("123456");
         request.setDomicilio(new GestoPagoDomicilioRequest());
         return request;

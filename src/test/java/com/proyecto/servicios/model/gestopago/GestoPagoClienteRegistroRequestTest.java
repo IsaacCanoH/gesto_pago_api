@@ -136,7 +136,7 @@ class GestoPagoClienteRegistroRequestTest {
         domicilio.setCodigoPostal("37803");
         assertTrue(VALIDACION.getValidator().validateProperty(domicilio, "codigoPostal").isEmpty());
 
-        request.setContrasena("ClaveSegura1!");
+        request.setContrasena("Clave1!A");
         assertTrue(valido(request, "contrasena"));
     }
 
@@ -145,7 +145,7 @@ class GestoPagoClienteRegistroRequestTest {
         var request = new GestoPagoClienteRegistroRequest();
 
         for (String contrasena : List.of(
-                "Corta1!", "minusculas1!", "MAYUSCULAS1!", "SinNumero!", "SinSimbolo1")) {
+                "Abcd1!A", "Abcde12!A", "abcd12!a", "ABCD12!A", "Abcdef!A", "Abcde12A")) {
             request.setContrasena(contrasena);
             assertFalse(valido(request, "contrasena"), contrasena);
         }
@@ -176,7 +176,9 @@ class GestoPagoClienteRegistroRequestTest {
     @Test
     void soloAdmiteElDominioGmailEnRegistrosNuevos() {
         var request = new GestoPagoClienteRegistroRequest();
-        for (String correo : List.of("cliente@outlook.com", "cliente@gmail.com.ejemplo.com", "cliente@gmail")) {
+        for (String correo : List.of("cliente@outlook.com", "cliente@hotmail.com", "cliente@yahoo.com",
+                "cliente@googlemail.com", "cliente@gmail.com.ejemplo.com", "cliente@sub.gmail.com",
+                "cliente@gmail")) {
             request.setCorreo(correo);
             assertFalse(valido(request, "correo"));
         }

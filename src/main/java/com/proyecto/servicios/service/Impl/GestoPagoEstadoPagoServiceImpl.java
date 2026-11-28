@@ -18,6 +18,7 @@ import com.proyecto.servicios.exception.GestoPagoPagoInvalidoException;
 import com.proyecto.servicios.exception.GestoPagoPagoNoEncontradoException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioNoEncontradoException;
 import com.proyecto.servicios.model.gestopago.GestoPagoFormularioTx;
+import com.proyecto.servicios.model.gestopago.GestoPagoIncidenciaPago;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialRequest;
 import com.proyecto.servicios.model.gestopago.GestoPagoPagoHistorialResponse;
@@ -63,6 +64,7 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
     public void cancelarSinEnvio(Long pagoId) {
         GestoPagoPago pago = buscarBloqueado(pagoId);
         if (pago.getEstatus() == GestoPagoEstadoPago.PENDIENTE && pago.getFechaEnvio() == null) {
+            pago.setDetalleComunicacion("No fue posible preparar la solicitud; el pago no se envió a Gestopago.");
             resolver(pago, GestoPagoEstadoPago.FALLIDO);
         }
     }
@@ -81,6 +83,19 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
         } else if (respuesta.rechazada()) {
             resolver(pago, GestoPagoEstadoPago.FALLIDO);
         }
+    }
+
+    @Override
+    @Transactional(transactionManager = "sfTransactionManager")
+    public void registrarIncidencia(Long pagoId, GestoPagoIncidenciaPago incidencia) {
+        GestoPagoPago pago = buscarBloqueado(pagoId);
+        if (pago.getEstatus() != GestoPagoEstadoPago.PENDIENTE) {
+            return;
+        }
+        pago.setCodigoProveedor(null);
+        pago.setMensajeProveedor(incidencia.mensajeProveedor());
+        pago.setDetalleComunicacion(incidencia.detalleComunicacion());
+        pago.setCodigoHttpProveedor(incidencia.codigoHttpProveedor());
     }
 
     @Override
@@ -166,7 +181,9 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
     private void guardarRespuesta(GestoPagoPago pago, String codigo, String mensaje,
             String idTransaccion, String autorizacion) {
         pago.setCodigoProveedor(limitar(codigo, 10));
-        pago.setMensajeProveedor(limitar(mensaje, 500));
+        pago.setMensajeProveedor(mensaje);
+        pago.setDetalleComunicacion(null);
+        pago.setCodigoHttpProveedor(null);
         pago.setIdTransaccionProveedor(limitar(idTransaccion, 60));
         pago.setNumeroAutorizacion(limitar(autorizacion, 60));
     }

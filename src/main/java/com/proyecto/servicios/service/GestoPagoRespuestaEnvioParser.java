@@ -45,7 +45,15 @@ public class GestoPagoRespuestaEnvioParser {
                 response.getNumeroAutorizacion());
     }
 
+    public String extraerMensaje(String xml) {
+        return leer(xml, false).getMensaje().getTexto();
+    }
+
     private GestoPagoSendTxXmlResponse leer(String xml) {
+        return leer(xml, true);
+    }
+
+    private GestoPagoSendTxXmlResponse leer(String xml, boolean exigirCodigo) {
         if (xml == null || xml.isBlank() || xml.length() > 65_536) {
             throw new GestoPagoExternalResponseException("GestoPago devolvió una respuesta de pago vacía o inválida");
         }
@@ -60,8 +68,9 @@ public class GestoPagoRespuestaEnvioParser {
                     JAXBContext.newInstance(GestoPagoSendTxXmlResponse.class)
                             .createUnmarshaller().unmarshal(reader);
 
-            if (response.getMensaje() == null || response.getMensaje().getCodigo() == null
-                    || response.getMensaje().getCodigo().isBlank()) {
+            if (response.getMensaje() == null || (exigirCodigo
+                    && (response.getMensaje().getCodigo() == null
+                            || response.getMensaje().getCodigo().isBlank()))) {
                 throw new GestoPagoExternalResponseException("GestoPago no devolvió el código del pago");
             }
             return response;

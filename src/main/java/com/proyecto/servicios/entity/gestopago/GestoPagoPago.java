@@ -76,8 +76,14 @@ public class GestoPagoPago {
     @Column(name = "codigo_proveedor", length = 10)
     private String codigoProveedor;
 
-    @Column(name = "mensaje_proveedor", length = 500)
+    @Column(name = "mensaje_proveedor", columnDefinition = "TEXT")
     private String mensajeProveedor;
+
+    @Column(name = "detalle_comunicacion", columnDefinition = "TEXT")
+    private String detalleComunicacion;
+
+    @Column(name = "codigo_http_proveedor")
+    private Integer codigoHttpProveedor;
 
     @Column(name = "id_transaccion_proveedor", length = 60)
     private String idTransaccionProveedor;

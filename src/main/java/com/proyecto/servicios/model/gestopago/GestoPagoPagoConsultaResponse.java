@@ -20,7 +20,19 @@ public record GestoPagoPagoConsultaResponse(
         Instant fechaResolucion,
         String numeroAutorizacion,
         String codigoProveedor,
-        @JsonInclude(JsonInclude.Include.NON_NULL) String ultimosDigitos) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) String ultimosDigitos,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String mensajeProveedor,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String detalleComunicacion,
+        @JsonInclude(JsonInclude.Include.NON_NULL) Integer codigoHttpProveedor) {
+
+    public GestoPagoPagoConsultaResponse(String upc, String numeroCuenta, Long idProducto,
+            BigDecimal monto, GestoPagoEstadoPago estatus, boolean requiereRevisionManual,
+            Instant fechaCreacion, Instant fechaResolucion, String numeroAutorizacion,
+            String codigoProveedor, String ultimosDigitos) {
+        this(upc, numeroCuenta, idProducto, monto, estatus, requiereRevisionManual,
+                fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor,
+                ultimosDigitos, null, null, null);
+    }
 
     public GestoPagoPagoConsultaResponse sinNumeroCuenta() {
         if (numeroCuenta == null) {
@@ -29,7 +41,8 @@ public record GestoPagoPagoConsultaResponse(
         String terminacion = numeroCuenta.matches("[0-9]{20}")
                 ? numeroCuenta.substring(numeroCuenta.length() - 4) : null;
         return new GestoPagoPagoConsultaResponse(upc, null, idProducto, monto, estatus,
-                requiereRevisionManual, fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor, terminacion);
+                requiereRevisionManual, fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor, terminacion,
+                mensajeProveedor, detalleComunicacion, codigoHttpProveedor);
     }
 
     public static GestoPagoPagoConsultaResponse desde(GestoPagoPago pago) {
@@ -47,6 +60,9 @@ public record GestoPagoPagoConsultaResponse(
                 pago.getEstatus() == GestoPagoEstadoPago.EXITOSO
                         ? pago.getNumeroAutorizacion() : null,
                 pago.getCodigoProveedor(),
-                null);
+                null,
+                pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getMensajeProveedor(),
+                pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getDetalleComunicacion(),
+                pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getCodigoHttpProveedor());
     }
 }

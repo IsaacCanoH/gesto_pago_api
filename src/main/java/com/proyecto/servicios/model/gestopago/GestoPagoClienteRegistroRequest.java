@@ -58,7 +58,7 @@ public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     private String correo;
 
     @NotBlank(message = "es obligatoria")
-    @Size(min = 8, max = 72, message = "debe tener entre 8 y 72 caracteres")
+    @Size(min = 8, max = 8, message = "debe tener exactamente 8 caracteres")
     @Pattern(
             regexp = "^(?=.*\\p{Lu})(?=.*\\p{Ll})(?=.*[0-9])(?=.*[^\\p{L}\\p{N}\\s]).+$",
             message = "debe incluir mayúscula, minúscula, número y símbolo")

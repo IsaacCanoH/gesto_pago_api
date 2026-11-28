@@ -32,7 +32,7 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
-    private static final BigDecimal SALDO_INICIAL = new BigDecimal("0.00");
+    private static final BigDecimal SALDO_INICIAL = new BigDecimal("500.00");
 
     private final GestoPagoClienteRepository clienteRepository;
     private final GestoPagoDomicilioRepository domicilioRepository;
