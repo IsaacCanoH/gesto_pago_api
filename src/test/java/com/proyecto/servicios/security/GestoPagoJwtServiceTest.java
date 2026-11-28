@@ -1,6 +1,7 @@
 package com.proyecto.servicios.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Instant;
@@ -21,6 +22,19 @@ class GestoPagoJwtServiceTest {
 
         var respuesta = service.generar(7);
         assertEquals(7, service.verificar(respuesta.token()));
+    }
+
+    @Test
+    void cadaTokenTieneUnIdentificadorUnico() {
+        var service = new GestoPagoJwtService(SECRETO, 60);
+        String primero = service.generar(7).token();
+        String segundo = service.generar(7).token();
+        var validado = service.verificarSesion(primero);
+
+        assertNotEquals(
+                validado.id(), service.verificarSesion(segundo).id());
+        assertEquals(JWT.decode(primero).getId(), validado.id());
+        assertEquals(JWT.decode(primero).getExpiresAt().toInstant(), validado.expiraEn());
     }
 
     @Test

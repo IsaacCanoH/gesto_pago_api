@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import java.time.Instant;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,15 +22,21 @@ import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
 import com.proyecto.servicios.exception.GestoPagoCredencialesInvalidasException;
 import com.proyecto.servicios.exception.GestoPagoUsuarioInactivoException;
 import com.proyecto.servicios.model.gestopago.GestoPagoLoginRequest;
-import com.proyecto.servicios.model.gestopago.GestoPagoLoginResponse;
+import com.proyecto.servicios.model.gestopago.GestoPagoVerificacionPendiente;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
-import com.proyecto.servicios.security.GestoPagoJwtService;
 
 @ExtendWith(MockitoExtension.class)
 class GestoPagoAuthServiceImplTest {
     @Mock private GestoPagoUsuarioRepository usuarioRepository;
     @Mock private PasswordEncoder passwordEncoder;
-    @Mock private GestoPagoJwtService jwtService;
+    @Mock private GestoPagoVerificacionLoginService verificacionLogin;
+    @Mock private com.proyecto.servicios.service.GestoPagoTotpService totp;
+    @Mock private com.proyecto.servicios.security.GestoPagoLimiteSolicitudes limites;
+    @org.junit.jupiter.api.BeforeEach
+    void permitirIntentos() {
+        org.mockito.Mockito.lenient().when(limites.consumir(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.anyInt(), org.mockito.ArgumentMatchers.anyInt()))
+            .thenReturn(new com.proyecto.servicios.security.GestoPagoLimiteSolicitudes.Resultado(true, 60, false));
+    }
     @InjectMocks private GestoPagoAuthServiceImpl service;
 
     private GestoPagoUsuario usuario;
@@ -48,12 +55,30 @@ class GestoPagoAuthServiceImplTest {
     @Test
     void iniciaSesion() {
         var request = new GestoPagoLoginRequest("cliente@example.com", "ClaveSegura1!");
-        var response = new GestoPagoLoginResponse("jwt", Instant.now());
+        var response = new GestoPagoVerificacionPendiente(UUID.randomUUID(), Instant.now(), Instant.now());
         when(usuarioRepository.findByCorreoIgnoreCase(request.correo())).thenReturn(Optional.of(usuario));
         when(passwordEncoder.matches(request.contrasena(), "hash")).thenReturn(true);
-        when(jwtService.generar(7)).thenReturn(response);
+        when(verificacionLogin.iniciar(7)).thenReturn(response);
 
         assertEquals(response, service.iniciarSesion(request));
+    }
+
+    @Test
+    void totpValidaLaContrasenaAntesDeGenerarLaVinculacion() {
+        var request = new GestoPagoLoginRequest("cliente@example.com", "ClaveSegura1!");
+        when(usuarioRepository.findByCorreoIgnoreCase(request.correo())).thenReturn(Optional.of(usuario));
+        assertThrows(GestoPagoCredencialesInvalidasException.class, () -> service.iniciarSesionTotp(request));
+        verifyNoInteractions(totp, verificacionLogin);
+    }
+
+    @Test
+    void totpNoPermiteUnUsuarioInactivo() {
+        usuario.setActivo(false);
+        var request = new GestoPagoLoginRequest("cliente@example.com", "ClaveSegura1!");
+        when(usuarioRepository.findByCorreoIgnoreCase(request.correo())).thenReturn(Optional.of(usuario));
+        when(passwordEncoder.matches(request.contrasena(), "hash")).thenReturn(true);
+        assertThrows(GestoPagoUsuarioInactivoException.class, () -> service.iniciarSesionTotp(request));
+        verifyNoInteractions(totp, verificacionLogin);
     }
 
     @Test
@@ -63,7 +88,7 @@ class GestoPagoAuthServiceImplTest {
 
         assertThrows(GestoPagoCredencialesInvalidasException.class,
                 () -> service.iniciarSesion(request));
-        verifyNoInteractions(jwtService);
+        verifyNoInteractions(verificacionLogin);
     }
 
     @Test
@@ -73,7 +98,7 @@ class GestoPagoAuthServiceImplTest {
 
         assertThrows(GestoPagoCredencialesInvalidasException.class,
                 () -> service.iniciarSesion(request));
-        verifyNoInteractions(jwtService);
+        verifyNoInteractions(verificacionLogin);
     }
 
     @Test
@@ -85,7 +110,7 @@ class GestoPagoAuthServiceImplTest {
 
         assertThrows(GestoPagoUsuarioInactivoException.class,
                 () -> service.iniciarSesion(request));
-        verifyNoInteractions(jwtService);
+        verifyNoInteractions(verificacionLogin);
     }
 
     @Test

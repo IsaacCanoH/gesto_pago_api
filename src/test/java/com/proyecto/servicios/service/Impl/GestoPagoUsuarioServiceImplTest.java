@@ -66,7 +66,7 @@ class GestoPagoUsuarioServiceImplTest {
 
     @Test
     void cambiaContrasena() {
-        var request = new GestoPagoCambioContrasenaRequest("ClaveVieja1!", "ClaveNueva2!");
+        var request = new GestoPagoCambioContrasenaRequest("Clave1!A", "Nueva2!A");
         when(usuarioRepository.findById(7)).thenReturn(Optional.of(usuario));
         when(passwordEncoder.matches(request.contrasenaActual(), "hash-viejo")).thenReturn(true);
         when(passwordEncoder.encode(request.contrasenaNueva())).thenReturn("hash-nuevo");
@@ -74,12 +74,12 @@ class GestoPagoUsuarioServiceImplTest {
         service.cambiarContrasena(7, 7, request);
 
         assertEquals("hash-nuevo", usuario.getPasswordHash());
-        verify(passwordEncoder).encode("ClaveNueva2!");
+        verify(passwordEncoder).encode("Nueva2!A");
     }
 
     @Test
     void contrasenaActualIncorrecta() {
-        var request = new GestoPagoCambioContrasenaRequest("incorrecta", "ClaveNueva2!");
+        var request = new GestoPagoCambioContrasenaRequest("incorrecta", "Nueva2!A");
         when(usuarioRepository.findById(7)).thenReturn(Optional.of(usuario));
 
         assertThrows(GestoPagoCredencialesInvalidasException.class,
@@ -89,7 +89,7 @@ class GestoPagoUsuarioServiceImplTest {
 
     @Test
     void contrasenaDebil() {
-        var request = new GestoPagoCambioContrasenaRequest("ClaveVieja1!", "debil");
+        var request = new GestoPagoCambioContrasenaRequest("Clave1!A", "debil");
         when(usuarioRepository.findById(7)).thenReturn(Optional.of(usuario));
         when(passwordEncoder.matches(request.contrasenaActual(), "hash-viejo")).thenReturn(true);
 
@@ -117,7 +117,7 @@ class GestoPagoUsuarioServiceImplTest {
 
     @Test
     void otroUsuarioNoCambiaLaContrasena() {
-        var request = new GestoPagoCambioContrasenaRequest("ClaveVieja1!", "ClaveNueva2!");
+        var request = new GestoPagoCambioContrasenaRequest("Clave1!A", "Nueva2!A");
 
         assertThrows(GestoPagoAccesoDenegadoException.class,
                 () -> service.cambiarContrasena(7, 8, request));
@@ -126,7 +126,7 @@ class GestoPagoUsuarioServiceImplTest {
 
     @Test
     void noReutilizaContrasena() {
-        var request = new GestoPagoCambioContrasenaRequest("ClaveVieja1!", "ClaveVieja1!");
+        var request = new GestoPagoCambioContrasenaRequest("Clave1!A", "Clave1!A");
         when(usuarioRepository.findById(7)).thenReturn(Optional.of(usuario));
         when(passwordEncoder.matches(request.contrasenaActual(), "hash-viejo"))
                 .thenReturn(true);

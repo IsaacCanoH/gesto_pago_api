@@ -46,6 +46,15 @@ import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
 
 @ExtendWith(MockitoExtension.class)
 class GestoPagoClienteServiceImplTest {
+    @org.junit.jupiter.api.BeforeEach
+    void prepararPropietario() {
+        var propietario = new com.proyecto.servicios.entity.gestopago.GestoPagoUsuario();
+        var clientePropio = new com.proyecto.servicios.entity.gestopago.GestoPagoCliente();
+        clientePropio.setId(7);
+        propietario.setCliente(clientePropio);
+        org.mockito.Mockito.lenient().when(usuarioRepository.findById(5)).thenReturn(java.util.Optional.of(propietario));
+    }
+
 
     @Mock
     private GestoPagoClienteRepository clienteRepository;
@@ -71,7 +80,7 @@ class GestoPagoClienteServiceImplTest {
         cliente.setId(7);
         GestoPagoDomicilio domicilio = new GestoPagoDomicilio();
 
-        when(passwordEncoder.encode("ClaveSegura1!")).thenReturn("hash-bcrypt");
+        when(passwordEncoder.encode("Clave1!A")).thenReturn("hash-bcrypt");
         when(passwordEncoder.encode("123456")).thenReturn("hash-pin");
         when(clienteMapper.toCliente(request)).thenReturn(cliente);
         when(clienteRepository.save(cliente)).thenReturn(cliente);
@@ -89,7 +98,9 @@ class GestoPagoClienteServiceImplTest {
         assertSame(cliente, domicilio.getCliente());
         assertSame(cliente, cuenta.getValue().getCliente());
         assertEquals("00000000000000000007", cuenta.getValue().getNumeroCuenta());
-        assertEquals("0.00", cuenta.getValue().getSaldo().toPlainString());
+        assertEquals("500.00", cuenta.getValue().getSaldo().toPlainString());
+        assertEquals("500.00", cuenta.getValue().getSaldoDisponible().toPlainString());
+        assertEquals("500.00", response.getSaldoInicial().toPlainString());
         assertEquals("ACTIVA", cuenta.getValue().getEstatus());
         assertSame(cliente, usuario.getValue().getCliente());
         assertEquals("cliente@example.com", usuario.getValue().getCorreo());
@@ -180,7 +191,7 @@ class GestoPagoClienteServiceImplTest {
         when(clienteRepository.findById(7)).thenReturn(Optional.of(cliente));
         when(usuarioRepository.findByCliente_Id(7)).thenReturn(Optional.of(usuario));
 
-        service.actualizarClienteParcial(7, request);
+        service.actualizarClienteParcial(7, request, 5);
 
         assertEquals("nuevo@example.com", usuario.getCorreo());
         verify(usuarioRepository).existsByCorreoIgnoreCase("nuevo@example.com");
@@ -203,7 +214,7 @@ class GestoPagoClienteServiceImplTest {
         when(clienteRepository.findById(7)).thenReturn(Optional.of(cliente));
         when(domicilioRepository.findByCliente_Id(7)).thenReturn(Optional.of(domicilio));
 
-        service.actualizarClienteParcial(7, request);
+        service.actualizarClienteParcial(7, request, 5);
 
         assertNull(cliente.getSegundoNombre());
         assertNull(cliente.getTelefonoAlternativo());
@@ -223,7 +234,7 @@ class GestoPagoClienteServiceImplTest {
         when(clienteRepository.findById(7)).thenReturn(Optional.of(cliente));
         when(domicilioRepository.findByCliente_Id(7)).thenReturn(Optional.of(domicilio));
 
-        service.actualizarClienteParcial(7, request);
+        service.actualizarClienteParcial(7, request, 5);
 
         assertEquals("Luis", cliente.getSegundoNombre());
         assertEquals("5512345678", cliente.getTelefonoAlternativo());
@@ -244,7 +255,7 @@ class GestoPagoClienteServiceImplTest {
                 .thenReturn(true);
 
         assertThrows(GestoPagoCorreoDuplicadoException.class,
-                () -> service.actualizarClienteParcial(7, request));
+                () -> service.actualizarClienteParcial(7, request, 5));
 
         assertEquals("anterior@example.com", usuario.getCorreo());
         verifyNoInteractions(clienteMapper);
@@ -267,7 +278,7 @@ class GestoPagoClienteServiceImplTest {
         when(usuarioRepository.findByCliente_Id(7)).thenReturn(Optional.of(usuario));
         when(domicilioRepository.findByCliente_Id(7)).thenReturn(Optional.of(domicilio));
 
-        service.actualizarCliente(7, request);
+        service.actualizarCliente(7, request, 5);
 
         assertEquals("nuevo@example.com", usuario.getCorreo());
         verify(clienteMapper).actualizarCliente(request, cliente);
@@ -285,7 +296,7 @@ class GestoPagoClienteServiceImplTest {
         when(usuarioRepository.findByCliente_Id(7)).thenReturn(Optional.of(usuario));
         when(cuentaRepository.findByCliente_Id(7)).thenReturn(List.of(cuenta));
 
-        service.desactivarCliente(7);
+        service.desactivarCliente(7, 5);
 
         assertFalse(cliente.isActiva());
         assertFalse(usuario.isActivo());
@@ -294,9 +305,9 @@ class GestoPagoClienteServiceImplTest {
 
     @Test
     void clienteInexistente() {
-        assertThrows(GestoPagoClienteNoEncontradoException.class,
-                () -> service.desactivarCliente(99));
-        verifyNoInteractions(usuarioRepository, cuentaRepository);
+        assertThrows(org.springframework.security.access.AccessDeniedException.class,
+                () -> service.desactivarCliente(99, 5));
+        verifyNoInteractions(cuentaRepository);
     }
 
     private GestoPagoClienteRegistroRequest alta() {
@@ -305,7 +316,7 @@ class GestoPagoClienteServiceImplTest {
         request.setCurp("CANO050429HKNTEW00");
         request.setRfc("CANO0504295G3");
         request.setCorreo("cliente@example.com");
-        request.setContrasena("ClaveSegura1!");
+        request.setContrasena("Clave1!A");
         request.setPin("123456");
         request.setDomicilio(new GestoPagoDomicilioRequest());
         return request;

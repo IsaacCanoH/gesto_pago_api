@@ -1,0 +1,1676 @@
+{
+  "head" : {
+    "vars" : [ "codigoPais", "nombre", "genero", "numero" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "español"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "japonés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "japonesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "noruega"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "noruego"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finlandés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finlandesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finlandesas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finlandeses"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "danés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "danesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "rusa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "rusas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ruso"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "rusos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "uruguayas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "uruguayo"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "uruguayos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "keniana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "keniano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "antártica"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "antártico"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "finesas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "fineses"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "mexicano"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "mexicana"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "mexicanas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "mexicanos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MC"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "monegasca"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MC"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "monegasco"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "francés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "francesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "brasileña"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "brasileño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "letón"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "letona"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "china"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "chino"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "estadounidense"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "estadounidenses"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "española"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "españolas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "españoles"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "israelí"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemán"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemanes"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemana"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemanas"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "belga"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "británicos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "bosnia"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "bosnio"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "polaco"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "polacos"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "polaca"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "polacas"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "malaya"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "malayo"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "JM"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "jamaicano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "cubana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "cubano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "colombiana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "colombianas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "colombiano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "colombianos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ucraniana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ucraniano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "india"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "indias"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "indio"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "indios"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "chilena"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "chileno"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "guineoecuatoriano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ecuatoguineana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ecuatoguineano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "afgana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "afgano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "surinamés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "surinamesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "uruguaya"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dominicano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dominicana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "suizo"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BZ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "beliceño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "venezolano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "venezolanos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "EC"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ecuatoriana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "EC"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "ecuatoriano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "australiana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "macedonia"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "macedonio"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "KP"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "norcoreana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "KP"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "norcoreano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "peruana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "peruano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "HN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Catracho"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "suiza"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AT"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "austriaco"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "IQ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Iraquí"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "burundés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "burundesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "andorrano"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499327"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "andorrana"
+      },
+      "genero" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1775415"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "KZ"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "kazajo"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tunecinas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tunecino"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "marfileña"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "CI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "marfileño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TT"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "trinitense"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "boliviana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "boliviano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TT"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "trinitensa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PF"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "francopolinesia"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PF"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "francopolinesio"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gibraltareño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "vaticano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BB"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Barbadense"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "montenegrinos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "montenegrina"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "montenegrinas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "montenegrino"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GM"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "gambiana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GM"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "gambiano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NP"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "nepalí"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "australiano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "argentina"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "argentino"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MA"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "marroquí"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "LS"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "lesotense"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "HK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "hongkonés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "HK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "hongkonesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DD"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemán oriental"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "DD"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "alemana oriental"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gibraltareña"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "GI"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanitos"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "MR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "mauritano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "BL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "sanbartolomense"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "EH"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "saharaui"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "soviética"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "soviético"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "senegalés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "senegalesas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "senegaleses"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antillas Neerlandesas"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "senegalesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "boricua"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "puertorriqueño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PR"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "portorriqueño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "emiratí"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "pakistaní"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "PK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "pakistaníes"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "neerlandés"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "neerlandesa"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tokelauano"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "YU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "yugoslavo"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TK"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tokelauana"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "NU"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "niueño"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tunecina"
+      }
+    }, {
+      "codigoPais" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "nombre" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "tunecinos"
+      }
+    } ]
+  }
+}

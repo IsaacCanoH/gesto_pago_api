@@ -14,6 +14,9 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import com.proyecto.servicios.model.gestopago.GestoPagoIncidenciaPago;
+import com.proyecto.servicios.model.gestopago.GestoPagoPagoConsultaResponse;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -226,6 +229,50 @@ class GestoPagoEstadoPagoServiceImplTest {
 
         assertThrows(GestoPagoPagoNoEncontradoException.class,
                 () -> servicio.consultar("P12345678901234", 4));
+    }
+
+    @Test
+    void mensajeCompletoDelRechazoSeExponeEnDetalleConCuentaOculta() {
+        bloquearPago();
+        prepararLiquidacion();
+        pago.setUpc("P12345678901234");
+        cuenta.setNumeroCuenta("00000000000000000724");
+        String mensaje = "Rechazo informado por Gestopago. ".repeat(40);
+
+        servicio.registrarEnvio(12L, new GestoPagoRespuestaEnvio("02", mensaje, null, null));
+        var detalle = GestoPagoPagoConsultaResponse.desde(pago).sinNumeroCuenta();
+
+        assertEquals(mensaje, pago.getMensajeProveedor());
+        assertEquals(mensaje, detalle.mensajeProveedor());
+        assertEquals("02", detalle.codigoProveedor());
+        assertEquals("0724", detalle.ultimosDigitos());
+        assertNull(detalle.numeroCuenta());
+        assertNull(detalle.detalleComunicacion());
+        assertEquals(GestoPagoEstadoPago.FALLIDO, detalle.estatus());
+    }
+
+    @Test
+    void incidenciaNoCambiaSaldoNiEstatusYSeLimpiaAlConfirmarExito() {
+        bloquearPago();
+        prepararLiquidacion();
+        cuenta.setNumeroCuenta("00000000000000000724");
+        servicio.registrarIncidencia(12L, new GestoPagoIncidenciaPago("Access denied", "Error HTTP 403", 403));
+        var pendiente = GestoPagoPagoConsultaResponse.desde(pago).sinNumeroCuenta();
+        assertEquals("Access denied", pendiente.mensajeProveedor());
+        assertEquals("Error HTTP 403", pendiente.detalleComunicacion());
+        assertEquals(403, pendiente.codigoHttpProveedor());
+        assertEquals(GestoPagoEstadoPago.PENDIENTE, pago.getEstatus());
+        assertEquals(new BigDecimal("30.00"), cuenta.getSaldoRetenido());
+        assertEquals(new BigDecimal("100.00"), cuenta.getSaldo());
+
+        servicio.registrarConfirmacion(12L, new GestoPagoRespuestaConfirmacion("06", "Aplicada", "901", "701"));
+        servicio.registrarIncidencia(12L, new GestoPagoIncidenciaPago("Error tardío", "No debe guardarse", 500));
+        var resuelto = GestoPagoPagoConsultaResponse.desde(pago);
+        assertEquals(GestoPagoEstadoPago.EXITOSO, resuelto.estatus());
+        assertNull(resuelto.mensajeProveedor());
+        assertNull(resuelto.detalleComunicacion());
+        assertNull(resuelto.codigoHttpProveedor());
+        assertEquals("Aplicada", pago.getMensajeProveedor());
     }
 
     private void prepararLiquidacion() {

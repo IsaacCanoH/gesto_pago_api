@@ -1,0 +1,2490 @@
+[
+  {
+    "id": "1111",
+    "nombre": "Alta autoridad gubernamental y jurisdiccional",
+    "codigo": "1111"
+  },
+  {
+    "id": "1112",
+    "nombre": "Legislador",
+    "codigo": "1112"
+  },
+  {
+    "id": "1113",
+    "nombre": "Presidente y autoridad municipal",
+    "codigo": "1113"
+  },
+  {
+    "id": "1121",
+    "nombre": "Presidente y director general en instituciones públicas",
+    "codigo": "1121"
+  },
+  {
+    "id": "1122",
+    "nombre": "Presidente y director general en instituciones y empresas privadas",
+    "codigo": "1122"
+  },
+  {
+    "id": "1129",
+    "nombre": "Otro presidente y director general, no clasificado anteriormente",
+    "codigo": "1129"
+  },
+  {
+    "id": "1131",
+    "nombre": "Director de organizaciones políticas",
+    "codigo": "1131"
+  },
+  {
+    "id": "1132",
+    "nombre": "Director de organizaciones sindicales",
+    "codigo": "1132"
+  },
+  {
+    "id": "1133",
+    "nombre": "Director de organizaciones empresariales",
+    "codigo": "1133"
+  },
+  {
+    "id": "1134",
+    "nombre": "Director de organizaciones agrarias",
+    "codigo": "1134"
+  },
+  {
+    "id": "1135",
+    "nombre": "Director de organizaciones civiles y religiosas",
+    "codigo": "1135"
+  },
+  {
+    "id": "1211",
+    "nombre": "Director y gerente en administración, recursos humanos y mercadotecnia",
+    "codigo": "1211"
+  },
+  {
+    "id": "1212",
+    "nombre": "Director y gerente en servicios contables, financieros, banca y seguros",
+    "codigo": "1212"
+  },
+  {
+    "id": "1221",
+    "nombre": "Director y gerente en servicios de salud, protección civil y medio ambiente",
+    "codigo": "1221"
+  },
+  {
+    "id": "1222",
+    "nombre": "Director y gerente en desarrollo social y económico",
+    "codigo": "1222"
+  },
+  {
+    "id": "1223",
+    "nombre": "Director y gerente en centros de enseñanza y capacitación",
+    "codigo": "1223"
+  },
+  {
+    "id": "1224",
+    "nombre": "Juez de juzgado, director y gerente en servicios legales y procuración de justicia",
+    "codigo": "1224"
+  },
+  {
+    "id": "1225",
+    "nombre": "Comandante de la Armada, Ejército y Fuerza Aérea",
+    "codigo": "1225"
+  },
+  {
+    "id": "1226",
+    "nombre": "Director en servicios de vigilancia y seguridad",
+    "codigo": "1226"
+  },
+  {
+    "id": "1311",
+    "nombre": "Director y gerente en producción agropecuaria, silvícola y pesquera",
+    "codigo": "1311"
+  },
+  {
+    "id": "1312",
+    "nombre": "Director y gerente en producción minera, petrolera y gas",
+    "codigo": "1312"
+  },
+  {
+    "id": "1313",
+    "nombre": "Director y gerente en generación y provisión de energía eléctrica y agua",
+    "codigo": "1313"
+  },
+  {
+    "id": "1314",
+    "nombre": "Director y gerente en producción manufacturera",
+    "codigo": "1314"
+  },
+  {
+    "id": "1315",
+    "nombre": "Director y gerente de construcción y mantenimiento de maquinaria, equipos y transporte",
+    "codigo": "1315",
+    "descripcion": "Director y gerente en construcción, reparación y mantenimiento de maquinaria y equipo industrial, telecomunicaciones, de transporte, etcétera"
+  },
+  {
+    "id": "1319",
+    "nombre": "Otro director y gerente agropecuario, industrial, de construcción y mantenimiento",
+    "codigo": "1319",
+    "descripcion": "Otro director y gerente de área en producción agropecuaria, industrial, construcción y mantenimiento, no clasificado anteriormente"
+  },
+  {
+    "id": "1321",
+    "nombre": "Director y gerente en informática",
+    "codigo": "1321"
+  },
+  {
+    "id": "1322",
+    "nombre": "Director y gerente en comunicación y telecomunicaciones",
+    "codigo": "1322"
+  },
+  {
+    "id": "1323",
+    "nombre": "Director y gerente en servicios de transporte",
+    "codigo": "1323"
+  },
+  {
+    "id": "1324",
+    "nombre": "Director y gerente en centros de investigación y desarrollo tecnológico",
+    "codigo": "1324"
+  },
+  {
+    "id": "1329",
+    "nombre": "Otro director y gerente de TI, telecomunicaciones, transporte e investigación y desarrollo",
+    "codigo": "1329",
+    "descripcion": "Otro director y gerente en informática, telecomunicaciones, transporte y en investigación y desarrollo tecnológico, no clasificado anteriormente"
+  },
+  {
+    "id": "1411",
+    "nombre": "Director y gerente de ventas, comercialización y alquiler",
+    "codigo": "1411"
+  },
+  {
+    "id": "1412",
+    "nombre": "Director y gerente de restaurantes y hoteles",
+    "codigo": "1412"
+  },
+  {
+    "id": "1421",
+    "nombre": "Director y productor artístico de cine, teatro y afines",
+    "codigo": "1421"
+  },
+  {
+    "id": "1422",
+    "nombre": "Director y gerente de museos, cines y otros establecimientos deportivos y culturales",
+    "codigo": "1422"
+  },
+  {
+    "id": "1423",
+    "nombre": "Director y gerente en servicios funerarios y otros servicios",
+    "codigo": "1423"
+  },
+  {
+    "id": "1511",
+    "nombre": "Coordinador y jefe de área en administración, recursos humanos y mercadotecnia",
+    "codigo": "1511"
+  },
+  {
+    "id": "1512",
+    "nombre": "Coordinador y jefe de área en servicios contables, financieros, banca y seguros",
+    "codigo": "1512"
+  },
+  {
+    "id": "1521",
+    "nombre": "Coordinador y jefe de área en servicios de salud, protección civil y medio ambiente",
+    "codigo": "1521"
+  },
+  {
+    "id": "1522",
+    "nombre": "Coordinador y jefe de área en desarrollo social y económico",
+    "codigo": "1522"
+  },
+  {
+    "id": "1523",
+    "nombre": "Coordinador y jefe de área en centros de enseñanza y capacitación",
+    "codigo": "1523"
+  },
+  {
+    "id": "1524",
+    "nombre": "Coordinador y jefe de área en servicios legales, juez calificador y fiscal",
+    "codigo": "1524"
+  },
+  {
+    "id": "1525",
+    "nombre": "Capitán, teniente coronel y jefe de área de la Armada, Ejército y Fuerza Aérea",
+    "codigo": "1525"
+  },
+  {
+    "id": "1526",
+    "nombre": "Coordinador y jefe de área en servicios de vigilancia y seguridad",
+    "codigo": "1526"
+  },
+  {
+    "id": "1611",
+    "nombre": "Coordinador y jefe de área en producción agropecuaria, silvícola y pesquera",
+    "codigo": "1611"
+  },
+  {
+    "id": "1612",
+    "nombre": "Coordinador y jefe de área en producción minera, petrolera y gas",
+    "codigo": "1612"
+  },
+  {
+    "id": "1613",
+    "nombre": "Coordinador y jefe de área en generación y provisión de energía eléctrica y agua",
+    "codigo": "1613"
+  },
+  {
+    "id": "1614",
+    "nombre": "Coordinador y jefe de área en producción manufacturera",
+    "codigo": "1614"
+  },
+  {
+    "id": "1615",
+    "nombre": "Coordinador y jefe de construcción y mantenimiento de maquinaria, equipos y transporte",
+    "codigo": "1615",
+    "descripcion": "Coordinador y jefe de área en construcción, reparación y mantenimiento de maquinaria y equipo industrial, telecomunicaciones, de transporte, etcétera"
+  },
+  {
+    "id": "1619",
+    "nombre": "Otro coordinador y jefe agropecuario, industrial, de construcción y mantenimiento",
+    "codigo": "1619",
+    "descripcion": "Otro coordinador y jefe de área en producción agropecuaria, industrial, construcción y mantenimiento, no clasificado anteriormente"
+  },
+  {
+    "id": "1621",
+    "nombre": "Coordinador y jefe de área en informática",
+    "codigo": "1621"
+  },
+  {
+    "id": "1622",
+    "nombre": "Coordinador y jefe de área en comunicación y telecomunicaciones",
+    "codigo": "1622"
+  },
+  {
+    "id": "1623",
+    "nombre": "Coordinador y jefe de área en servicios de transporte",
+    "codigo": "1623"
+  },
+  {
+    "id": "1624",
+    "nombre": "Coordinador y jefe de área en centros de investigación y desarrollo tecnológico",
+    "codigo": "1624"
+  },
+  {
+    "id": "1629",
+    "nombre": "Otro coordinador y jefe de TI, telecomunicaciones, transporte e investigación y desarrollo",
+    "codigo": "1629",
+    "descripcion": "Otro coordinador y jefe de área en informática, telecomunicaciones, transporte y en investigación y desarrollo tecnológico, no clasificado anteriormente"
+  },
+  {
+    "id": "1711",
+    "nombre": "Coordinador y jefe de área de ventas, comercialización y alquiler",
+    "codigo": "1711"
+  },
+  {
+    "id": "1712",
+    "nombre": "Coordinador y jefe de área de restaurantes y hoteles",
+    "codigo": "1712"
+  },
+  {
+    "id": "1721",
+    "nombre": "Coordinador y jefe de área en actividades artísticas, de cine, teatro y afines",
+    "codigo": "1721"
+  },
+  {
+    "id": "1722",
+    "nombre": "Coordinador y jefe de área en museos, cines, deportivos y servicios culturales",
+    "codigo": "1722"
+  },
+  {
+    "id": "1723",
+    "nombre": "Coordinador y jefe de área en servicios funerarios y otros servicios",
+    "codigo": "1723"
+  },
+  {
+    "id": "1999",
+    "nombre": "Otro director, funcionario, gerente, coordinador y jefe de área, no clasificado anteriormente",
+    "codigo": "1999"
+  },
+  {
+    "id": "2111",
+    "nombre": "Administrador y profesionista en recursos humanos y sistemas de gestión",
+    "codigo": "2111"
+  },
+  {
+    "id": "2112",
+    "nombre": "Profesionista y consultor en mercadotecnia, publicidad, comunicación y comercio exterior",
+    "codigo": "2112"
+  },
+  {
+    "id": "2113",
+    "nombre": "Profesionista en hotelería y turismo",
+    "codigo": "2113"
+  },
+  {
+    "id": "2121",
+    "nombre": "Contador y auditor",
+    "codigo": "2121"
+  },
+  {
+    "id": "2122",
+    "nombre": "Asesor y analista en finanzas",
+    "codigo": "2122"
+  },
+  {
+    "id": "2131",
+    "nombre": "Antropólogo, arqueólogo e historiador",
+    "codigo": "2131"
+  },
+  {
+    "id": "2132",
+    "nombre": "Investigador y profesionista en sociología y desarrollo social",
+    "codigo": "2132"
+  },
+  {
+    "id": "2133",
+    "nombre": "Investigador y profesionista en ciencias políticas y administración pública",
+    "codigo": "2133"
+  },
+  {
+    "id": "2134",
+    "nombre": "Geógrafo",
+    "codigo": "2134"
+  },
+  {
+    "id": "2135",
+    "nombre": "Abogado",
+    "codigo": "2135"
+  },
+  {
+    "id": "2136",
+    "nombre": "Economista, consultor e investigador en política económica",
+    "codigo": "2136"
+  },
+  {
+    "id": "2141",
+    "nombre": "Investigador y profesionista en filosofía y letras (filólogo)",
+    "codigo": "2141"
+  },
+  {
+    "id": "2142",
+    "nombre": "Psicólogo",
+    "codigo": "2142"
+  },
+  {
+    "id": "2143",
+    "nombre": "Profesionista en trabajo social",
+    "codigo": "2143"
+  },
+  {
+    "id": "2144",
+    "nombre": "Profesionista en archivonomía, biblioteconomía y museografía",
+    "codigo": "2144"
+  },
+  {
+    "id": "2145",
+    "nombre": "Sacerdote, pastor y otro teólogo",
+    "codigo": "2145"
+  },
+  {
+    "id": "2151",
+    "nombre": "Escritor y crítico literario",
+    "codigo": "2151"
+  },
+  {
+    "id": "2152",
+    "nombre": "Periodista y redactor",
+    "codigo": "2152"
+  },
+  {
+    "id": "2153",
+    "nombre": "Traductor e intérprete",
+    "codigo": "2153"
+  },
+  {
+    "id": "2161",
+    "nombre": "Pintor",
+    "codigo": "2161"
+  },
+  {
+    "id": "2162",
+    "nombre": "Dibujante y diseñador artístico, ilustrador y grabador",
+    "codigo": "2162"
+  },
+  {
+    "id": "2163",
+    "nombre": "Escultor",
+    "codigo": "2163"
+  },
+  {
+    "id": "2164",
+    "nombre": "Escenógrafo",
+    "codigo": "2164"
+  },
+  {
+    "id": "2171",
+    "nombre": "Compositor y arreglista",
+    "codigo": "2171"
+  },
+  {
+    "id": "2172",
+    "nombre": "Músico",
+    "codigo": "2172"
+  },
+  {
+    "id": "2173",
+    "nombre": "Cantante",
+    "codigo": "2173"
+  },
+  {
+    "id": "2174",
+    "nombre": "Bailarín y coreógrafo",
+    "codigo": "2174"
+  },
+  {
+    "id": "2175",
+    "nombre": "Actor",
+    "codigo": "2175"
+  },
+  {
+    "id": "2211",
+    "nombre": "Investigador y profesionista en física y astronomía",
+    "codigo": "2211"
+  },
+  {
+    "id": "2212",
+    "nombre": "Investigador y profesionista en matemáticas, estadística y actuaría",
+    "codigo": "2212"
+  },
+  {
+    "id": "2221",
+    "nombre": "Biólogo y profesionista en ciencias del mar y oceanógrafo",
+    "codigo": "2221"
+  },
+  {
+    "id": "2222",
+    "nombre": "Químico",
+    "codigo": "2222"
+  },
+  {
+    "id": "2223",
+    "nombre": "Ecólogo y profesionista en ciencias atmosféricas",
+    "codigo": "2223"
+  },
+  {
+    "id": "2231",
+    "nombre": "Agrónomo",
+    "codigo": "2231"
+  },
+  {
+    "id": "2232",
+    "nombre": "Veterinario y zootecnista",
+    "codigo": "2232"
+  },
+  {
+    "id": "2233",
+    "nombre": "Profesionista en forestación, silvicultura y similares",
+    "codigo": "2233"
+  },
+  {
+    "id": "2234",
+    "nombre": "Profesionista en pesca y en acuacultura",
+    "codigo": "2234"
+  },
+  {
+    "id": "2241",
+    "nombre": "Ingeniero eléctrico",
+    "codigo": "2241"
+  },
+  {
+    "id": "2242",
+    "nombre": "Ingeniero electrónico",
+    "codigo": "2242"
+  },
+  {
+    "id": "2251",
+    "nombre": "Ingeniero químico",
+    "codigo": "2251"
+  },
+  {
+    "id": "2252",
+    "nombre": "Ingeniero mecánico",
+    "codigo": "2252"
+  },
+  {
+    "id": "2253",
+    "nombre": "Ingeniero industrial",
+    "codigo": "2253"
+  },
+  {
+    "id": "2254",
+    "nombre": "Ingeniero en minas, metalurgia y petróleo",
+    "codigo": "2254"
+  },
+  {
+    "id": "2261",
+    "nombre": "Ingeniero civil y de la construcción",
+    "codigo": "2261"
+  },
+  {
+    "id": "2262",
+    "nombre": "Ingeniero en topografía, hidrología, geología y geodesia",
+    "codigo": "2262"
+  },
+  {
+    "id": "2263",
+    "nombre": "Arquitecto, planificador urbano y del transporte",
+    "codigo": "2263"
+  },
+  {
+    "id": "2271",
+    "nombre": "Desarrollador y analista de software y multimedia",
+    "codigo": "2271"
+  },
+  {
+    "id": "2272",
+    "nombre": "Administrador de bases de datos y redes de computadora",
+    "codigo": "2272"
+  },
+  {
+    "id": "2281",
+    "nombre": "Ingeniero en comunicaciones y telecomunicaciones",
+    "codigo": "2281"
+  },
+  {
+    "id": "2311",
+    "nombre": "Supervisor e inspector educativo",
+    "codigo": "2311"
+  },
+  {
+    "id": "2312",
+    "nombre": "Pedagogo, orientador educativo y otro especialista en ciencias educativas",
+    "codigo": "2312"
+  },
+  {
+    "id": "2321",
+    "nombre": "Profesor universitario y de enseñanza superior",
+    "codigo": "2321"
+  },
+  {
+    "id": "2322",
+    "nombre": "Profesor de preparatoria y equivalentes",
+    "codigo": "2322"
+  },
+  {
+    "id": "2331",
+    "nombre": "Profesor de enseñanza secundaria",
+    "codigo": "2331"
+  },
+  {
+    "id": "2332",
+    "nombre": "Profesor de enseñanza primaria",
+    "codigo": "2332"
+  },
+  {
+    "id": "2333",
+    "nombre": "Alfabetizador",
+    "codigo": "2333"
+  },
+  {
+    "id": "2334",
+    "nombre": "Profesor de enseñanza bilingüe (indígena)",
+    "codigo": "2334"
+  },
+  {
+    "id": "2335",
+    "nombre": "Profesor de enseñanza preescolar",
+    "codigo": "2335"
+  },
+  {
+    "id": "2339",
+    "nombre": "Otro profesor de nivel básico, no clasificado anteriormente",
+    "codigo": "2339"
+  },
+  {
+    "id": "2341",
+    "nombre": "Profesor de personas con problemas de audición y lenguaje",
+    "codigo": "2341"
+  },
+  {
+    "id": "2342",
+    "nombre": "Profesor de personas con problemas de aprendizaje",
+    "codigo": "2342"
+  },
+  {
+    "id": "2343",
+    "nombre": "Otro profesor de enseñanza especial",
+    "codigo": "2343"
+  },
+  {
+    "id": "2399",
+    "nombre": "Otro profesor y especialista en docencia, no clasificado anteriormente",
+    "codigo": "2399"
+  },
+  {
+    "id": "2411",
+    "nombre": "Médico general y familiar",
+    "codigo": "2411"
+  },
+  {
+    "id": "2412",
+    "nombre": "Dentista",
+    "codigo": "2412"
+  },
+  {
+    "id": "2421",
+    "nombre": "Anestesiólogo",
+    "codigo": "2421"
+  },
+  {
+    "id": "2422",
+    "nombre": "Cirujano",
+    "codigo": "2422"
+  },
+  {
+    "id": "2423",
+    "nombre": "Ginecólogo y obstetra",
+    "codigo": "2423"
+  },
+  {
+    "id": "2424",
+    "nombre": "Médico interno",
+    "codigo": "2424"
+  },
+  {
+    "id": "2425",
+    "nombre": "Patólogo",
+    "codigo": "2425"
+  },
+  {
+    "id": "2426",
+    "nombre": "Pediatra",
+    "codigo": "2426"
+  },
+  {
+    "id": "2427",
+    "nombre": "Psiquiatra",
+    "codigo": "2427"
+  },
+  {
+    "id": "2428",
+    "nombre": "Radiólogo",
+    "codigo": "2428"
+  },
+  {
+    "id": "2429",
+    "nombre": "Otro médico especialista",
+    "codigo": "2429"
+  },
+  {
+    "id": "2431",
+    "nombre": "Ingeniero biomédico",
+    "codigo": "2431"
+  },
+  {
+    "id": "2432",
+    "nombre": "Optometrista",
+    "codigo": "2432"
+  },
+  {
+    "id": "2433",
+    "nombre": "Nutriólogo",
+    "codigo": "2433"
+  },
+  {
+    "id": "2434",
+    "nombre": "Profesionista en seguridad e higiene y salud pública",
+    "codigo": "2434"
+  },
+  {
+    "id": "2435",
+    "nombre": "Profesionista en medicina tradicional y alternativa",
+    "codigo": "2435"
+  },
+  {
+    "id": "2436",
+    "nombre": "Enfermera y paramédico profesional",
+    "codigo": "2436"
+  },
+  {
+    "id": "2437",
+    "nombre": "Fisioterapeuta y logopeda",
+    "codigo": "2437"
+  },
+  {
+    "id": "2438",
+    "nombre": "Farmacólogo",
+    "codigo": "2438"
+  },
+  {
+    "id": "2511",
+    "nombre": "Auxiliar en administración, mercadotecnia, comercialización y comercio exterior",
+    "codigo": "2511"
+  },
+  {
+    "id": "2512",
+    "nombre": "Auxiliar en contabilidad, finanzas y agente de bolsa",
+    "codigo": "2512"
+  },
+  {
+    "id": "2513",
+    "nombre": "Tramitador aduanal",
+    "codigo": "2513"
+  },
+  {
+    "id": "2514",
+    "nombre": "Valuador, subastador y rematador",
+    "codigo": "2514"
+  },
+  {
+    "id": "2521",
+    "nombre": "Oficial del ministerio público y detective",
+    "codigo": "2521"
+  },
+  {
+    "id": "2522",
+    "nombre": "Agente aduanal y fronterizo",
+    "codigo": "2522"
+  },
+  {
+    "id": "2523",
+    "nombre": "Agente de recaudación tributaria y de expedición de licencias",
+    "codigo": "2523"
+  },
+  {
+    "id": "2524",
+    "nombre": "Inspector en seguridad social, de precios y otro inspector público",
+    "codigo": "2524"
+  },
+  {
+    "id": "2531",
+    "nombre": "Auxiliar en ciencias sociales y humanistas",
+    "codigo": "2531"
+  },
+  {
+    "id": "2532",
+    "nombre": "Auxiliar en servicios jurídicos",
+    "codigo": "2532"
+  },
+  {
+    "id": "2533",
+    "nombre": "Monja y predicador",
+    "codigo": "2533"
+  },
+  {
+    "id": "2541",
+    "nombre": "Diseñador de moda y vestuario",
+    "codigo": "2541"
+  },
+  {
+    "id": "2542",
+    "nombre": "Diseñador industrial",
+    "codigo": "2542"
+  },
+  {
+    "id": "2543",
+    "nombre": "Diseñador gráfico",
+    "codigo": "2543"
+  },
+  {
+    "id": "2544",
+    "nombre": "Decorador de interiores, jardines y diversos materiales (tazas, llaveros, etcétera)",
+    "codigo": "2544"
+  },
+  {
+    "id": "2551",
+    "nombre": "Locutor de radio, televisión y otros medios de comunicación",
+    "codigo": "2551"
+  },
+  {
+    "id": "2552",
+    "nombre": "Animador y organizador de eventos",
+    "codigo": "2552"
+  },
+  {
+    "id": "2553",
+    "nombre": "Payaso, mimo y cirquero",
+    "codigo": "2553"
+  },
+  {
+    "id": "2561",
+    "nombre": "Deportista",
+    "codigo": "2561"
+  },
+  {
+    "id": "2562",
+    "nombre": "Entrenador deportivo y director técnico",
+    "codigo": "2562"
+  },
+  {
+    "id": "2563",
+    "nombre": "Árbitro y juez deportivo",
+    "codigo": "2563"
+  },
+  {
+    "id": "2611",
+    "nombre": "Auxiliar y técnico en física, astronomía, matemáticas, estadística y actuaría",
+    "codigo": "2611"
+  },
+  {
+    "id": "2612",
+    "nombre": "Auxiliar y técnico en ciencias biológicas, químicas y del medio ambiente",
+    "codigo": "2612"
+  },
+  {
+    "id": "2613",
+    "nombre": "Auxiliar y técnico en agronomía",
+    "codigo": "2613"
+  },
+  {
+    "id": "2614",
+    "nombre": "Auxiliar y técnico en veterinaria, pesca y forestación",
+    "codigo": "2614"
+  },
+  {
+    "id": "2621",
+    "nombre": "Auxiliar y técnico industrial y químico",
+    "codigo": "2621"
+  },
+  {
+    "id": "2622",
+    "nombre": "Auxiliar y técnico topógrafo, en hidrología y geología",
+    "codigo": "2622"
+  },
+  {
+    "id": "2623",
+    "nombre": "Auxiliar y técnico minero, metalúrgico y petrolero",
+    "codigo": "2623"
+  },
+  {
+    "id": "2624",
+    "nombre": "Auxiliar y técnico en ingeniería civil, en construcción y arquitectura",
+    "codigo": "2624"
+  },
+  {
+    "id": "2625",
+    "nombre": "Dibujante técnico",
+    "codigo": "2625"
+  },
+  {
+    "id": "2630",
+    "nombre": "Supervisor de mantenimiento mecánico, vehículos, instrumentación y refrigeración",
+    "codigo": "2630",
+    "descripcion": "Supervisor de mecánicos y técnicos en mantenimiento y reparación de equipos mecánicos, vehículos de motor, instrumentos industriales y equipo de refrigeración"
+  },
+  {
+    "id": "2631",
+    "nombre": "Técnico en mantenimiento y reparación de vehículos de motor",
+    "codigo": "2631"
+  },
+  {
+    "id": "2632",
+    "nombre": "Mecánico en mantenimiento y reparación de vehículos de motor",
+    "codigo": "2632"
+  },
+  {
+    "id": "2633",
+    "nombre": "Técnico en mantenimiento y reparación de maquinaria e instrumentos industriales",
+    "codigo": "2633"
+  },
+  {
+    "id": "2634",
+    "nombre": "Mecánico en mantenimiento y reparación de maquinaria e instrumentos industriales",
+    "codigo": "2634"
+  },
+  {
+    "id": "2635",
+    "nombre": "Técnico en mantenimiento y reparación de instrumentos de precisión y musicales",
+    "codigo": "2635"
+  },
+  {
+    "id": "2636",
+    "nombre": "Mecánico en mantenimiento y reparación de instrumentos de precisión y musicales",
+    "codigo": "2636"
+  },
+  {
+    "id": "2637",
+    "nombre": "Técnico en instalación, reparación y mantenimiento de refrigeración y aire acondicionado",
+    "codigo": "2637",
+    "descripcion": "Técnico en la instalación, reparación y mantenimiento de equipos de refrigeración, climas y aire acondicionado"
+  },
+  {
+    "id": "2638",
+    "nombre": "Mecánico en instalación, mantenimiento y reparación de refrigeración y aire acondicionado",
+    "codigo": "2638",
+    "descripcion": "Mecánico en instalación, mantenimiento y reparación de equipos de refrigeración, climas y aire acondicionado"
+  },
+  {
+    "id": "2639",
+    "nombre": "Otra ocupación de mecánica y mantenimiento de equipos, vehículos e instrumentos industriales",
+    "codigo": "2639",
+    "descripcion": "Otra ocupación de mecánicos y técnicos en el mantenimiento y reparación de equipos mecánicos, vehículos de motor e instrumentos industriales, no clasificada anteriormente"
+  },
+  {
+    "id": "2640",
+    "nombre": "Supervisor de técnicos eléctricos, electrónicos, de telecomunicaciones y electromecánicos",
+    "codigo": "2640",
+    "descripcion": "Supervisor de técnicos eléctricos, en electrónica y de equipos en telecomunicaciones y electromecánicos"
+  },
+  {
+    "id": "2641",
+    "nombre": "Técnico eléctrico",
+    "codigo": "2641"
+  },
+  {
+    "id": "2642",
+    "nombre": "Electricista y liniero",
+    "codigo": "2642"
+  },
+  {
+    "id": "2643",
+    "nombre": "Técnico instalador y reparador de electrónica, telecomunicaciones y electrodomésticos, excepto TI",
+    "codigo": "2643",
+    "descripcion": "Técnico en instalación y reparación de equipos electrónicos, telecomunicaciones y electrodomésticos (excepto equipos informáticos)"
+  },
+  {
+    "id": "2644",
+    "nombre": "Trabajador instalador y reparador de electrónica, telecomunicaciones y electrodomésticos, excepto TI",
+    "codigo": "2644",
+    "descripcion": "Trabajador en instalación y reparación de equipos electrónicos, telecomunicaciones y electrodomésticos (excepto equipos informáticos)"
+  },
+  {
+    "id": "2645",
+    "nombre": "Técnico en reparación de equipos electromecánicos",
+    "codigo": "2645"
+  },
+  {
+    "id": "2646",
+    "nombre": "Trabajador en reparación de equipos electromecánicos",
+    "codigo": "2646"
+  },
+  {
+    "id": "2649",
+    "nombre": "Otro técnico eléctrico, electrónico, de telecomunicaciones y electromecánico",
+    "codigo": "2649",
+    "descripcion": "Otro técnico eléctrico, en electrónica y de equipos en telecomunicaciones y electromecánicos, no clasificado anteriormente"
+  },
+  {
+    "id": "2651",
+    "nombre": "Técnico en la instalación y reparación de redes, equipos y en sistemas computacionales",
+    "codigo": "2651"
+  },
+  {
+    "id": "2652",
+    "nombre": "Técnico en operaciones de equipos de radio",
+    "codigo": "2652"
+  },
+  {
+    "id": "2653",
+    "nombre": "Auxiliar y técnico de equipos de grabación y reproducción de video",
+    "codigo": "2653"
+  },
+  {
+    "id": "2654",
+    "nombre": "Auxiliar y técnico de ingeniería de audio, sonido e iluminación",
+    "codigo": "2654"
+  },
+  {
+    "id": "2655",
+    "nombre": "Fotógrafo",
+    "codigo": "2655"
+  },
+  {
+    "id": "2661",
+    "nombre": "Controlador de tráfico aéreo",
+    "codigo": "2661"
+  },
+  {
+    "id": "2662",
+    "nombre": "Controlador de tráfico de otros transportes (terrestre, ferroviario y marítimo)",
+    "codigo": "2662"
+  },
+  {
+    "id": "2711",
+    "nombre": "Auxiliar y técnico en pedagogía y en educación",
+    "codigo": "2711"
+  },
+  {
+    "id": "2712",
+    "nombre": "Instructor en estudios y capacitación artística",
+    "codigo": "2712"
+  },
+  {
+    "id": "2713",
+    "nombre": "Instructor en estudios y capacitación comercial y administrativa",
+    "codigo": "2713"
+  },
+  {
+    "id": "2714",
+    "nombre": "Instructor en idiomas extranjeros",
+    "codigo": "2714"
+  },
+  {
+    "id": "2715",
+    "nombre": "Instructor y capacitador en oficios y para el trabajo",
+    "codigo": "2715"
+  },
+  {
+    "id": "2716",
+    "nombre": "Instructor en educación física y deporte",
+    "codigo": "2716"
+  },
+  {
+    "id": "2811",
+    "nombre": "Enfermera técnica",
+    "codigo": "2811"
+  },
+  {
+    "id": "2812",
+    "nombre": "Técnico en aparatos de diagnóstico, tratamiento médico, podólogo y fisioterapeuta",
+    "codigo": "2812"
+  },
+  {
+    "id": "2813",
+    "nombre": "Técnico de laboratorios médicos",
+    "codigo": "2813"
+  },
+  {
+    "id": "2814",
+    "nombre": "Técnico y asistente farmacéutico",
+    "codigo": "2814"
+  },
+  {
+    "id": "2815",
+    "nombre": "Técnico de prótesis médicas y dentales",
+    "codigo": "2815"
+  },
+  {
+    "id": "2816",
+    "nombre": "Técnico dietista y nutriólogo",
+    "codigo": "2816"
+  },
+  {
+    "id": "2817",
+    "nombre": "Técnico en medicina alternativa",
+    "codigo": "2817"
+  },
+  {
+    "id": "2821",
+    "nombre": "Auxiliar en enfermería y paramédico",
+    "codigo": "2821"
+  },
+  {
+    "id": "2822",
+    "nombre": "Auxiliar y asistente dental",
+    "codigo": "2822"
+  },
+  {
+    "id": "2823",
+    "nombre": "Auxiliar hospitalario y de medicina",
+    "codigo": "2823"
+  },
+  {
+    "id": "2824",
+    "nombre": "Partera",
+    "codigo": "2824"
+  },
+  {
+    "id": "2825",
+    "nombre": "Técnico en seguridad en el trabajo e higiene",
+    "codigo": "2825"
+  },
+  {
+    "id": "2826",
+    "nombre": "Curandero, hierbero y huesero",
+    "codigo": "2826"
+  },
+  {
+    "id": "2827",
+    "nombre": "Fumigador y controlador de plagas",
+    "codigo": "2827"
+  },
+  {
+    "id": "2991",
+    "nombre": "Otro profesionista no clasificado anteriormente",
+    "codigo": "2991"
+  },
+  {
+    "id": "2992",
+    "nombre": "Otro técnico no clasificado anteriormente",
+    "codigo": "2992"
+  },
+  {
+    "id": "3101",
+    "nombre": "Supervisor de secretarias, capturistas, cajeros y trabajadores de control de archivo y transporte",
+    "codigo": "3101"
+  },
+  {
+    "id": "3111",
+    "nombre": "Secretaria",
+    "codigo": "3111"
+  },
+  {
+    "id": "3112",
+    "nombre": "Taquígrafo, mecanógrafo u ocupación similar",
+    "codigo": "3112"
+  },
+  {
+    "id": "3113",
+    "nombre": "Capturista de datos",
+    "codigo": "3113"
+  },
+  {
+    "id": "3114",
+    "nombre": "Operador de máquinas de oficina",
+    "codigo": "3114"
+  },
+  {
+    "id": "3115",
+    "nombre": "Trabajador de apoyo en actividades administrativas diversas",
+    "codigo": "3115"
+  },
+  {
+    "id": "3121",
+    "nombre": "Cajero, taquillero, receptor de apuestas u ocupación similar",
+    "codigo": "3121"
+  },
+  {
+    "id": "3122",
+    "nombre": "Cobrador, pagador y prestamista",
+    "codigo": "3122"
+  },
+  {
+    "id": "3131",
+    "nombre": "Trabajador en archivo y correspondencia",
+    "codigo": "3131"
+  },
+  {
+    "id": "3132",
+    "nombre": "Trabajador en control de almacén y bodega",
+    "codigo": "3132"
+  },
+  {
+    "id": "3141",
+    "nombre": "Despachador de transporte",
+    "codigo": "3141"
+  },
+  {
+    "id": "3142",
+    "nombre": "Checador y revisor de transporte",
+    "codigo": "3142"
+  },
+  {
+    "id": "3201",
+    "nombre": "Supervisor de trabajadores que brindan y manejan información",
+    "codigo": "3201"
+  },
+  {
+    "id": "3211",
+    "nombre": "Recepcionista y trabajador que brinda información (de forma personal)",
+    "codigo": "3211"
+  },
+  {
+    "id": "3212",
+    "nombre": "Trabajador que brinda información por teléfono (centro de llamadas) y anunciador",
+    "codigo": "3212"
+  },
+  {
+    "id": "3213",
+    "nombre": "Telefonista y telegrafista",
+    "codigo": "3213"
+  },
+  {
+    "id": "3221",
+    "nombre": "Trabajador en agencias de viajes",
+    "codigo": "3221"
+  },
+  {
+    "id": "3222",
+    "nombre": "Guía de turismo en museos, casinos, parques, cines y otros centros recreativos",
+    "codigo": "3222"
+  },
+  {
+    "id": "3231",
+    "nombre": "Encuestador",
+    "codigo": "3231"
+  },
+  {
+    "id": "3232",
+    "nombre": "Codificador de información",
+    "codigo": "3232"
+  },
+  {
+    "id": "3999",
+    "nombre": "Otro trabajador auxiliar en actividades administrativas, no clasificado anteriormente",
+    "codigo": "3999"
+  },
+  {
+    "id": "4111",
+    "nombre": "Comerciante en establecimientos",
+    "codigo": "4111"
+  },
+  {
+    "id": "4201",
+    "nombre": "Encargado y supervisor de ventas de productos y de servicios financieros",
+    "codigo": "4201"
+  },
+  {
+    "id": "4211",
+    "nombre": "Empleado de ventas, despachador y dependiente en comercios",
+    "codigo": "4211"
+  },
+  {
+    "id": "4212",
+    "nombre": "Anaquelero, acomodador y seleccionador de mercancías y alimentador de máquinas expendedoras",
+    "codigo": "4212"
+  },
+  {
+    "id": "4213",
+    "nombre": "Vendedor por teléfono",
+    "codigo": "4213"
+  },
+  {
+    "id": "4214",
+    "nombre": "Chofer vendedor",
+    "codigo": "4214"
+  },
+  {
+    "id": "4221",
+    "nombre": "Agente y representante de ventas y consignatario",
+    "codigo": "4221"
+  },
+  {
+    "id": "4222",
+    "nombre": "Agente de seguros y servicios financieros (ejecutivo de cuenta)",
+    "codigo": "4222"
+  },
+  {
+    "id": "4223",
+    "nombre": "Agente de bienes raíces",
+    "codigo": "4223"
+  },
+  {
+    "id": "4224",
+    "nombre": "Vendedor por catálogo",
+    "codigo": "4224"
+  },
+  {
+    "id": "4231",
+    "nombre": "Demostrador y promotor",
+    "codigo": "4231"
+  },
+  {
+    "id": "4232",
+    "nombre": "Edecán",
+    "codigo": "4232"
+  },
+  {
+    "id": "4233",
+    "nombre": "Modelo de moda, arte y publicidad",
+    "codigo": "4233"
+  },
+  {
+    "id": "4301",
+    "nombre": "Supervisor en servicios de alquiler",
+    "codigo": "4301"
+  },
+  {
+    "id": "4311",
+    "nombre": "Trabajador en servicios de alquiler inmobiliario",
+    "codigo": "4311"
+  },
+  {
+    "id": "4312",
+    "nombre": "Trabajador en servicios de alquiler de bienes muebles",
+    "codigo": "4312"
+  },
+  {
+    "id": "4999",
+    "nombre": "Otro comerciante, empleado y agente de ventas en establecimientos",
+    "codigo": "4999",
+    "descripcion": "Otro comerciante, empleado en ventas y agente de ventas en establecimientos, no clasificado anteriormente"
+  },
+  {
+    "id": "5101",
+    "nombre": "Supervisor de preparación y servicio de alimentos y bebidas, esparcimiento y hotelería",
+    "codigo": "5101",
+    "descripcion": "Supervisor en la preparación y servicio de alimentos y bebidas, así como en servicios de esparcimiento y de hotelería"
+  },
+  {
+    "id": "5111",
+    "nombre": "Cocinero",
+    "codigo": "5111"
+  },
+  {
+    "id": "5112",
+    "nombre": "Fondero, vendedor y comerciante de comida",
+    "codigo": "5112"
+  },
+  {
+    "id": "5113",
+    "nombre": "Cocinero doméstico",
+    "codigo": "5113"
+  },
+  {
+    "id": "5114",
+    "nombre": "Taquero y preparador de comida rápida, antojitos, pizzas, hot dogs, jugos, café, etcétera",
+    "codigo": "5114"
+  },
+  {
+    "id": "5115",
+    "nombre": "Cantinero",
+    "codigo": "5115"
+  },
+  {
+    "id": "5116",
+    "nombre": "Mesero",
+    "codigo": "5116"
+  },
+  {
+    "id": "5119",
+    "nombre": "Otro trabajador en la preparación y servicio de alimentos y bebidas en establecimientos",
+    "codigo": "5119"
+  },
+  {
+    "id": "5201",
+    "nombre": "Supervisor y encargado de trabajadores en cuidados personales y del hogar",
+    "codigo": "5201"
+  },
+  {
+    "id": "5211",
+    "nombre": "Peluquero, barbero, estilista y peinador",
+    "codigo": "5211"
+  },
+  {
+    "id": "5212",
+    "nombre": "Maquillista, manicurista, pedicurista y tatuador",
+    "codigo": "5212"
+  },
+  {
+    "id": "5213",
+    "nombre": "Bañero y masajista",
+    "codigo": "5213"
+  },
+  {
+    "id": "5221",
+    "nombre": "Cuidador de niños, personas con discapacidad y ancianos en establecimientos",
+    "codigo": "5221"
+  },
+  {
+    "id": "5222",
+    "nombre": "Cuidador de niños, personas con discapacidad y ancianos en casas particulares",
+    "codigo": "5222"
+  },
+  {
+    "id": "5231",
+    "nombre": "Azafata y sobrecargo",
+    "codigo": "5231"
+  },
+  {
+    "id": "5241",
+    "nombre": "Jardinero en establecimientos",
+    "codigo": "5241"
+  },
+  {
+    "id": "5242",
+    "nombre": "Jardinero en casas particulares",
+    "codigo": "5242"
+  },
+  {
+    "id": "5251",
+    "nombre": "Astrólogo, adivinador u ocupación afín",
+    "codigo": "5251"
+  },
+  {
+    "id": "5252",
+    "nombre": "Trabajadora y trabajador sexual",
+    "codigo": "5252"
+  },
+  {
+    "id": "5253",
+    "nombre": "Trabajador en servicios funerarios",
+    "codigo": "5253"
+  },
+  {
+    "id": "5254",
+    "nombre": "Entrenador de animales u ocupación relacionada con el cuidado de mascotas",
+    "codigo": "5254"
+  },
+  {
+    "id": "5299",
+    "nombre": "Otro trabajador en servicios personales no clasificado anteriormente",
+    "codigo": "5299"
+  },
+  {
+    "id": "5301",
+    "nombre": "Supervisor en servicios de protección y vigilancia",
+    "codigo": "5301"
+  },
+  {
+    "id": "5311",
+    "nombre": "Bombero",
+    "codigo": "5311"
+  },
+  {
+    "id": "5312",
+    "nombre": "Policía y agente de tránsito",
+    "codigo": "5312"
+  },
+  {
+    "id": "5313",
+    "nombre": "Vigilante y guardia en establecimientos",
+    "codigo": "5313"
+  },
+  {
+    "id": "5314",
+    "nombre": "Vigilante y portero en casas particulares",
+    "codigo": "5314"
+  },
+  {
+    "id": "5319",
+    "nombre": "Otro trabajador en servicios de protección y vigilancia",
+    "codigo": "5319"
+  },
+  {
+    "id": "5401",
+    "nombre": "Supervisor de la Armada, Ejército y Fuerza Aérea",
+    "codigo": "5401"
+  },
+  {
+    "id": "5411",
+    "nombre": "Trabajador de la Fuerza Aérea",
+    "codigo": "5411"
+  },
+  {
+    "id": "5412",
+    "nombre": "Trabajador de la Armada",
+    "codigo": "5412"
+  },
+  {
+    "id": "5413",
+    "nombre": "Trabajador del Ejército",
+    "codigo": "5413"
+  },
+  {
+    "id": "5419",
+    "nombre": "Otro trabajador de la Armada, Ejército y Fuerza Aérea, no clasificado anteriormente",
+    "codigo": "5419"
+  },
+  {
+    "id": "6101",
+    "nombre": "Supervisor, encargado y capataz agropecuario",
+    "codigo": "6101"
+  },
+  {
+    "id": "6111",
+    "nombre": "Trabajador en el cultivo de maíz y/o frijol",
+    "codigo": "6111"
+  },
+  {
+    "id": "6112",
+    "nombre": "Trabajador en el cultivo de hortalizas y verduras",
+    "codigo": "6112"
+  },
+  {
+    "id": "6113",
+    "nombre": "Trabajador en el cultivo de café, cacao y tabaco",
+    "codigo": "6113"
+  },
+  {
+    "id": "6114",
+    "nombre": "Trabajador en el cultivo de frutales",
+    "codigo": "6114"
+  },
+  {
+    "id": "6115",
+    "nombre": "Trabajador en el cultivo de flores",
+    "codigo": "6115"
+  },
+  {
+    "id": "6116",
+    "nombre": "Trabajador en otros cultivos agrícolas",
+    "codigo": "6116"
+  },
+  {
+    "id": "6117",
+    "nombre": "Trabajador en actividades de beneficio de productos agrícolas",
+    "codigo": "6117"
+  },
+  {
+    "id": "6119",
+    "nombre": "Otro trabajador en actividades agrícolas, no clasificado anteriormente",
+    "codigo": "6119"
+  },
+  {
+    "id": "6121",
+    "nombre": "Trabajador en la cría de ganado bovino",
+    "codigo": "6121"
+  },
+  {
+    "id": "6122",
+    "nombre": "Trabajador en la cría de porcinos",
+    "codigo": "6122"
+  },
+  {
+    "id": "6123",
+    "nombre": "Trabajador en la cría avícola",
+    "codigo": "6123"
+  },
+  {
+    "id": "6124",
+    "nombre": "Trabajador en la cría de caprinos y ovinos",
+    "codigo": "6124"
+  },
+  {
+    "id": "6125",
+    "nombre": "Trabajador en la cría de equinos",
+    "codigo": "6125"
+  },
+  {
+    "id": "6126",
+    "nombre": "Trabajador en la apicultura",
+    "codigo": "6126"
+  },
+  {
+    "id": "6127",
+    "nombre": "Trabajador en la cría y cuidado de otro tipo de animales",
+    "codigo": "6127"
+  },
+  {
+    "id": "6128",
+    "nombre": "Trabajador en actividades de beneficio de productos pecuarios",
+    "codigo": "6128"
+  },
+  {
+    "id": "6129",
+    "nombre": "Otro trabajador en actividades ganaderas y en la cría de animales, no clasificado anteriormente",
+    "codigo": "6129"
+  },
+  {
+    "id": "6131",
+    "nombre": "Trabajador que combina actividades agrícolas con ganaderas",
+    "codigo": "6131"
+  },
+  {
+    "id": "6201",
+    "nombre": "Supervisor, encargado y capataz pesquero, acuícola, forestal y de caza",
+    "codigo": "6201",
+    "descripcion": "Supervisor, encargado y capataz de trabajadores en actividades pesqueras, acuícolas, forestales, caza y similares"
+  },
+  {
+    "id": "6211",
+    "nombre": "Trabajador en actividades pesqueras",
+    "codigo": "6211"
+  },
+  {
+    "id": "6212",
+    "nombre": "Trabajador en actividades de acuacultura",
+    "codigo": "6212"
+  },
+  {
+    "id": "6213",
+    "nombre": "Trabajador en actividades de beneficio de productos pesqueros o acuícolas",
+    "codigo": "6213"
+  },
+  {
+    "id": "6221",
+    "nombre": "Talador, trocador, cortador de árboles u ocupación similar",
+    "codigo": "6221"
+  },
+  {
+    "id": "6222",
+    "nombre": "Cauchero, chiclero, resinero u ocupación similar",
+    "codigo": "6222"
+  },
+  {
+    "id": "6223",
+    "nombre": "Trabajador en viveros e invernaderos",
+    "codigo": "6223"
+  },
+  {
+    "id": "6224",
+    "nombre": "Trabajador en actividades de plantación, reforestación y conservación de bosques",
+    "codigo": "6224"
+  },
+  {
+    "id": "6225",
+    "nombre": "Cortador de leña",
+    "codigo": "6225"
+  },
+  {
+    "id": "6226",
+    "nombre": "Trabajador en actividades de recolección de plantas, hierbas y raíces no cultivadas",
+    "codigo": "6226"
+  },
+  {
+    "id": "6227",
+    "nombre": "Productor de carbón vegetal",
+    "codigo": "6227"
+  },
+  {
+    "id": "6231",
+    "nombre": "Trabajador en actividades de caza, trampería y similares",
+    "codigo": "6231"
+  },
+  {
+    "id": "6311",
+    "nombre": "Operador de maquinaria agropecuaria y forestal",
+    "codigo": "6311"
+  },
+  {
+    "id": "6999",
+    "nombre": "Otro trabajador agrícola, ganadero, forestal, de caza y pesca",
+    "codigo": "6999",
+    "descripcion": "Otro trabajador en actividades agrícolas, ganaderas, forestales, caza y pesca, no clasificado anteriormente"
+  },
+  {
+    "id": "7101",
+    "nombre": "Supervisor de trabajadores en la extracción, albañiles y en acabados de la construcción",
+    "codigo": "7101"
+  },
+  {
+    "id": "7111",
+    "nombre": "Minero y trabajador en la extracción en minas de minerales metálicos",
+    "codigo": "7111"
+  },
+  {
+    "id": "7112",
+    "nombre": "Trabajador en la extracción de cantera, arcilla, arena, piedra y grava",
+    "codigo": "7112"
+  },
+  {
+    "id": "7113",
+    "nombre": "Dinamitero y buzo en perforación de pozos y en la construcción",
+    "codigo": "7113"
+  },
+  {
+    "id": "7121",
+    "nombre": "Albañil, mampostero u oficio afín",
+    "codigo": "7121"
+  },
+  {
+    "id": "7122",
+    "nombre": "Techador (colocador de palapas, etcétera)",
+    "codigo": "7122"
+  },
+  {
+    "id": "7123",
+    "nombre": "Carpintero de obra negra",
+    "codigo": "7123"
+  },
+  {
+    "id": "7131",
+    "nombre": "Yesero, escayolista y otro recubridor de techos y paredes",
+    "codigo": "7131"
+  },
+  {
+    "id": "7132",
+    "nombre": "Instalador de pisos, azulejos, mosaicos y baldosas",
+    "codigo": "7132"
+  },
+  {
+    "id": "7133",
+    "nombre": "Instalador de material aislante, de impermeabilización, vidrio y otros materiales",
+    "codigo": "7133"
+  },
+  {
+    "id": "7134",
+    "nombre": "Plomero, fontanero e instalador de tubería",
+    "codigo": "7134"
+  },
+  {
+    "id": "7135",
+    "nombre": "Pintor de brocha gorda",
+    "codigo": "7135"
+  },
+  {
+    "id": "7199",
+    "nombre": "Otro trabajador de extracción y edificación de construcciones",
+    "codigo": "7199",
+    "descripcion": "Otro trabajador relacionado con la extracción y la edificación de construcción, no clasificado anteriormente"
+  },
+  {
+    "id": "7201",
+    "nombre": "Supervisor de artesanos y trabajadores en el tratamiento y elaboración de productos de metal",
+    "codigo": "7201"
+  },
+  {
+    "id": "7211",
+    "nombre": "Moldeador, tornero y troquelador",
+    "codigo": "7211"
+  },
+  {
+    "id": "7212",
+    "nombre": "Soldador y oxicortador",
+    "codigo": "7212"
+  },
+  {
+    "id": "7213",
+    "nombre": "Hojalatero, chapero, latonero, cobrero y pintor de metales",
+    "codigo": "7213"
+  },
+  {
+    "id": "7214",
+    "nombre": "Montador de estructuras metálicas",
+    "codigo": "7214"
+  },
+  {
+    "id": "7221",
+    "nombre": "Herrero, balconero, aluminador y forjador",
+    "codigo": "7221"
+  },
+  {
+    "id": "7222",
+    "nombre": "Cerrajero, afilador y pulidor de metales y herramientas",
+    "codigo": "7222"
+  },
+  {
+    "id": "7223",
+    "nombre": "Joyero, orfebre, platero y pulidor de metales preciosos",
+    "codigo": "7223"
+  },
+  {
+    "id": "7299",
+    "nombre": "Otro trabajador del tratamiento y elaboración de productos de metal",
+    "codigo": "7299",
+    "descripcion": "Otro trabajador relacionado con el tratamiento y elaboración de productos de metal, no clasificado anteriormente"
+  },
+  {
+    "id": "7301",
+    "nombre": "Supervisor de artesanos y trabajadores de madera, papel, textiles, cuero y piel",
+    "codigo": "7301",
+    "descripcion": "Supervisor de artesanos y trabajadores en la elaboración de productos de madera, papel, textiles y de cuero y piel"
+  },
+  {
+    "id": "7311",
+    "nombre": "Carpintero, ebanista y cepillador en la elaboración de productos de madera",
+    "codigo": "7311"
+  },
+  {
+    "id": "7312",
+    "nombre": "Pintor y barnizador de madera",
+    "codigo": "7312"
+  },
+  {
+    "id": "7313",
+    "nombre": "Artesano de productos de bejuco, vara, palma, carrizo, mimbre y similares, excepto madera",
+    "codigo": "7313"
+  },
+  {
+    "id": "7321",
+    "nombre": "Artesano y trabajador en la elaboración de productos de papel y cartón",
+    "codigo": "7321"
+  },
+  {
+    "id": "7322",
+    "nombre": "Impresor, linotipista, fotograbador y encuadernador",
+    "codigo": "7322"
+  },
+  {
+    "id": "7323",
+    "nombre": "Revelador e impresor de fotografías",
+    "codigo": "7323"
+  },
+  {
+    "id": "7331",
+    "nombre": "Trabajador en la preparación de fibras e hilados",
+    "codigo": "7331"
+  },
+  {
+    "id": "7332",
+    "nombre": "Tejedor de fibras",
+    "codigo": "7332"
+  },
+  {
+    "id": "7341",
+    "nombre": "Sastre, modisto, costurera y confeccionador de prendas y accesorios de tela, cuero y piel",
+    "codigo": "7341",
+    "descripcion": "Sastre y modisto, costurera y confeccionador de prendas y accesorios de vestir, de tela, cuero, piel y similares"
+  },
+  {
+    "id": "7342",
+    "nombre": "Artesano y confeccionador de textiles, cuero, piel y sucedáneos, excepto prendas y calzado",
+    "codigo": "7342",
+    "descripcion": "Artesano y confeccionador de productos textiles, cuero, piel y materiales sucedáneos (excepto prendas de vestir y calzado)"
+  },
+  {
+    "id": "7343",
+    "nombre": "Bordador y deshilador",
+    "codigo": "7343"
+  },
+  {
+    "id": "7344",
+    "nombre": "Patronista de productos textiles, cuero, piel y similares",
+    "codigo": "7344"
+  },
+  {
+    "id": "7351",
+    "nombre": "Tapicero",
+    "codigo": "7351"
+  },
+  {
+    "id": "7352",
+    "nombre": "Peletero, cortador, curtidor y teñidor de cuero, piel y similares",
+    "codigo": "7352"
+  },
+  {
+    "id": "7353",
+    "nombre": "Zapatero artesanal",
+    "codigo": "7353"
+  },
+  {
+    "id": "7399",
+    "nombre": "Otro trabajador de productos de madera, papel, textiles, cuero y piel",
+    "codigo": "7399",
+    "descripcion": "Otro trabajador relacionado con la elaboración de productos de madera, papel, textiles, cuero y piel, no clasificado anteriormente"
+  },
+  {
+    "id": "7401",
+    "nombre": "Supervisor de artesanos y trabajadores de hule, caucho, plásticos y sustancias químicas",
+    "codigo": "7401",
+    "descripcion": "Supervisor de artesanos y trabajadores en la elaboración de productos de hule, caucho, plásticos y de sustancias químicas"
+  },
+  {
+    "id": "7411",
+    "nombre": "Trabajador de elaboración y reparación de hule, caucho y plásticos, y vulcanizado de neumáticos",
+    "codigo": "7411",
+    "descripcion": "Trabajador en la elaboración y reparación de productos de hule, caucho, plásticos y vulcanización de neumáticos"
+  },
+  {
+    "id": "7412",
+    "nombre": "Trabajador en la elaboración de sustancias y productos químicos",
+    "codigo": "7412"
+  },
+  {
+    "id": "7501",
+    "nombre": "Supervisor de elaboración y procesamiento de alimentos, bebidas y productos de tabaco",
+    "codigo": "7501",
+    "descripcion": "Supervisor de trabajadores en la elaboración y procesamiento de alimentos, bebidas y productos de tabaco"
+  },
+  {
+    "id": "7511",
+    "nombre": "Trabajador en la elaboración de productos de carne, pescado y sus derivados",
+    "codigo": "7511"
+  },
+  {
+    "id": "7512",
+    "nombre": "Trabajador en la elaboración de productos lácteos",
+    "codigo": "7512"
+  },
+  {
+    "id": "7513",
+    "nombre": "Trabajador en la elaboración de pan, tortilla, repostería, y otros productos de cereales y harinas",
+    "codigo": "7513"
+  },
+  {
+    "id": "7514",
+    "nombre": "Trabajador en la elaboración de productos a base de frutas, verduras y legumbres",
+    "codigo": "7514"
+  },
+  {
+    "id": "7515",
+    "nombre": "Trabajador en la elaboración de productos a base de azúcar, chocolate y confitería",
+    "codigo": "7515"
+  },
+  {
+    "id": "7516",
+    "nombre": "Trabajador en la elaboración de aceites, grasas, sal y especias",
+    "codigo": "7516"
+  },
+  {
+    "id": "7517",
+    "nombre": "Trabajador en la elaboración de bebidas alcohólicas y no alcohólicas",
+    "codigo": "7517"
+  },
+  {
+    "id": "7518",
+    "nombre": "Trabajador en la elaboración de productos de tabaco",
+    "codigo": "7518"
+  },
+  {
+    "id": "7599",
+    "nombre": "Otro trabajador de elaboración y procesamiento de alimentos, bebidas y tabaco",
+    "codigo": "7599",
+    "descripcion": "Otro trabajador relacionado con la elaboración y procesamiento de alimentos, bebidas y productos de tabaco, no clasificado anteriormente"
+  },
+  {
+    "id": "7601",
+    "nombre": "Supervisor de artesanos y trabajadores de cerámica, vidrio, azulejo y similares",
+    "codigo": "7601",
+    "descripcion": "Supervisor de artesanos y trabajadores en la elaboración de productos de cerámica, vidrio, azulejo y similares"
+  },
+  {
+    "id": "7611",
+    "nombre": "Alfarero y trabajador ceramista",
+    "codigo": "7611"
+  },
+  {
+    "id": "7612",
+    "nombre": "Trabajador en la elaboración de productos de cemento, cal, yeso, azulejo y piedra, y ladrillero",
+    "codigo": "7612"
+  },
+  {
+    "id": "7613",
+    "nombre": "Trabajador del vidrio u ocupación similar",
+    "codigo": "7613"
+  },
+  {
+    "id": "7614",
+    "nombre": "Trabajador en la elaboración de productos de hueso, concha, coral y similares",
+    "codigo": "7614"
+  },
+  {
+    "id": "7999",
+    "nombre": "Otro trabajador artesanal no clasificado anteriormente",
+    "codigo": "7999"
+  },
+  {
+    "id": "8101",
+    "nombre": "Supervisor de operadores de maquinaria industrial",
+    "codigo": "8101"
+  },
+  {
+    "id": "8111",
+    "nombre": "Operador de máquinas y equipos para la extracción y beneficio en minas y canteras",
+    "codigo": "8111"
+  },
+  {
+    "id": "8112",
+    "nombre": "Operador de máquinas y equipos para la extracción en pozos petroleros",
+    "codigo": "8112"
+  },
+  {
+    "id": "8113",
+    "nombre": "Operador de máquinas y equipos para la captación, bombeo y distribución de agua",
+    "codigo": "8113"
+  },
+  {
+    "id": "8114",
+    "nombre": "Operador de equipos portátiles especializados para la construcción",
+    "codigo": "8114"
+  },
+  {
+    "id": "8121",
+    "nombre": "Operador de hornos metalúrgicos, colador, laminador y operador de trefilado y estirado de metales",
+    "codigo": "8121",
+    "descripcion": "Operador de hornos metalúrgicos, colador y laminador y operador de máquinas trefiladoras y estiradoras de metales"
+  },
+  {
+    "id": "8122",
+    "nombre": "Operador de máquinas pulidoras, galvanizadoras y recubridoras de metal",
+    "codigo": "8122"
+  },
+  {
+    "id": "8123",
+    "nombre": "Operador de máquinas de corte, perforado, doblado, troquelado y soldadura de productos metálicos",
+    "codigo": "8123",
+    "descripcion": "Operador de máquinas que cortan, perforan, doblan, troquelan, sueldan, etc., piezas y productos metálicos"
+  },
+  {
+    "id": "8131",
+    "nombre": "Operador de máquinas para la elaboración de productos químicos",
+    "codigo": "8131"
+  },
+  {
+    "id": "8132",
+    "nombre": "Operador de máquinas para la elaboración de productos farmacéuticos y cosméticos",
+    "codigo": "8132"
+  },
+  {
+    "id": "8133",
+    "nombre": "Operador de máquinas para la elaboración y ensamble de productos de plástico y hule",
+    "codigo": "8133"
+  },
+  {
+    "id": "8134",
+    "nombre": "Operador de máquinas para el tratamiento de agua",
+    "codigo": "8134"
+  },
+  {
+    "id": "8135",
+    "nombre": "Operador de máquinas y equipos para la refinación del petróleo y gas",
+    "codigo": "8135"
+  },
+  {
+    "id": "8141",
+    "nombre": "Operador de máquinas para el tratamiento de la madera y elaboración de aglomerados y triplay",
+    "codigo": "8141"
+  },
+  {
+    "id": "8142",
+    "nombre": "Operador de máquinas para la elaboración de productos de madera, bejuco, mimbre y similares",
+    "codigo": "8142"
+  },
+  {
+    "id": "8143",
+    "nombre": "Operador de máquinas en la elaboración de celulosa, papel y similares",
+    "codigo": "8143"
+  },
+  {
+    "id": "8144",
+    "nombre": "Operador de máquinas para la impresión y encuadernación",
+    "codigo": "8144"
+  },
+  {
+    "id": "8145",
+    "nombre": "Operador de máquinas para la elaboración de productos a base de papel y cartón",
+    "codigo": "8145"
+  },
+  {
+    "id": "8151",
+    "nombre": "Operador de máquinas y equipos de hilar y bobinar fibras textiles naturales y sintéticas",
+    "codigo": "8151"
+  },
+  {
+    "id": "8152",
+    "nombre": "Operador de máquinas para fabricar tejidos de punto, telas y alfombras",
+    "codigo": "8152"
+  },
+  {
+    "id": "8153",
+    "nombre": "Operador de máquinas de costura, bordado y corte de textiles y prendas de vestir",
+    "codigo": "8153",
+    "descripcion": "Operador de máquinas de costura, bordado y de corte para la confección de productos textiles y prendas de vestir"
+  },
+  {
+    "id": "8154",
+    "nombre": "Operador de máquinas de tratamiento de cuero y piel para calzado y otros productos",
+    "codigo": "8154",
+    "descripcion": "Operador de máquinas en el tratamiento del cuero y piel, para la elaboración de calzado y otros productos de cuero o piel"
+  },
+  {
+    "id": "8155",
+    "nombre": "Operador de máquinas de lavado, blanqueo, teñido, estampado, afelpado y acabado textil",
+    "codigo": "8155",
+    "descripcion": "Operador de máquinas de lavado, blanqueo, teñido, estampado, afelpado, planchado y acabado de productos textiles"
+  },
+  {
+    "id": "8161",
+    "nombre": "Operador de máquinas en la elaboración de alimentos, aceites, grasas, sal y especias",
+    "codigo": "8161"
+  },
+  {
+    "id": "8162",
+    "nombre": "Operador de máquinas en la elaboración de tabaco",
+    "codigo": "8162"
+  },
+  {
+    "id": "8163",
+    "nombre": "Operador de máquinas en la elaboración de bebidas alcohólicas y no alcohólicas",
+    "codigo": "8163"
+  },
+  {
+    "id": "8171",
+    "nombre": "Operador de máquinas en la elaboración de cemento, cal, yeso y productos de cemento",
+    "codigo": "8171"
+  },
+  {
+    "id": "8172",
+    "nombre": "Operador de máquinas en la elaboración de productos de cerámica, mosaico, azulejo y similares",
+    "codigo": "8172"
+  },
+  {
+    "id": "8173",
+    "nombre": "Operador de máquinas en la elaboración de vidrio y productos de vidrio y similares",
+    "codigo": "8173"
+  },
+  {
+    "id": "8181",
+    "nombre": "Operador de máquinas e instalaciones para la generación de energía",
+    "codigo": "8181"
+  },
+  {
+    "id": "8199",
+    "nombre": "Otro operador de instalaciones y maquinaria fija industrial, no clasificado anteriormente",
+    "codigo": "8199"
+  },
+  {
+    "id": "8201",
+    "nombre": "Supervisor de ensamble y montaje de maquinaria, herramientas y productos metálicos y electrónicos",
+    "codigo": "8201",
+    "descripcion": "Supervisor en procesos de ensamblado y montaje de maquinaria, herramientas y productos metálicos, eléctricos y electrónicos"
+  },
+  {
+    "id": "8211",
+    "nombre": "Ensamblador y montador de herramientas, maquinaria, equipos y productos metálicos",
+    "codigo": "8211"
+  },
+  {
+    "id": "8212",
+    "nombre": "Ensamblador y montador de partes eléctricas y electrónicas",
+    "codigo": "8212"
+  },
+  {
+    "id": "8301",
+    "nombre": "Supervisor de conductores de transporte y de maquinaria móvil",
+    "codigo": "8301"
+  },
+  {
+    "id": "8311",
+    "nombre": "Piloto de aviación",
+    "codigo": "8311"
+  },
+  {
+    "id": "8321",
+    "nombre": "Capitán y conductor de transporte marítimo",
+    "codigo": "8321"
+  },
+  {
+    "id": "8322",
+    "nombre": "Oficial y marinero de cubierta y práctico",
+    "codigo": "8322"
+  },
+  {
+    "id": "8323",
+    "nombre": "Oficial maquinista de transporte marítimo",
+    "codigo": "8323"
+  },
+  {
+    "id": "8324",
+    "nombre": "Conductor de pequeñas embarcaciones (lanchas, botes, trajineras, etcétera)",
+    "codigo": "8324"
+  },
+  {
+    "id": "8331",
+    "nombre": "Conductor de transporte en vías férreas (tren, metro y tren ligero)",
+    "codigo": "8331"
+  },
+  {
+    "id": "8341",
+    "nombre": "Conductor de camiones, camionetas y automóviles de carga",
+    "codigo": "8341"
+  },
+  {
+    "id": "8342",
+    "nombre": "Conductor de autobuses, camiones, camionetas, taxis y automóviles de pasajeros",
+    "codigo": "8342"
+  },
+  {
+    "id": "8343",
+    "nombre": "Chofer en casas particulares",
+    "codigo": "8343"
+  },
+  {
+    "id": "8344",
+    "nombre": "Conductor de motocicleta",
+    "codigo": "8344"
+  },
+  {
+    "id": "8349",
+    "nombre": "Otro conductor de transporte terrestre con motor no clasificado anteriormente",
+    "codigo": "8349"
+  },
+  {
+    "id": "8351",
+    "nombre": "Conductor de maquinaria móvil para la construcción y minería",
+    "codigo": "8351"
+  },
+  {
+    "id": "8352",
+    "nombre": "Conductor de maquinaria móvil para mover mercancías en fábricas, puertos y comercios",
+    "codigo": "8352",
+    "descripcion": "Conductor de maquinaria móvil para el movimiento de mercancías en fábricas, puertos, comercios, etcétera"
+  },
+  {
+    "id": "8999",
+    "nombre": "Otro operador de maquinaria industrial, ensamblador y conductor de transporte",
+    "codigo": "8999",
+    "descripcion": "Otro operador de maquinaria industrial, ensamblador y conductor de transporte, no clasificado anteriormente"
+  },
+  {
+    "id": "9111",
+    "nombre": "Trabajador de apoyo en actividades agrícolas",
+    "codigo": "9111"
+  },
+  {
+    "id": "9112",
+    "nombre": "Trabajador de apoyo en actividades ganaderas",
+    "codigo": "9112"
+  },
+  {
+    "id": "9113",
+    "nombre": "Trabajador de apoyo que realiza actividades agrícolas y ganaderas",
+    "codigo": "9113"
+  },
+  {
+    "id": "9121",
+    "nombre": "Trabajador de apoyo en actividades silvícolas y forestales",
+    "codigo": "9121"
+  },
+  {
+    "id": "9122",
+    "nombre": "Trabajador de apoyo en actividades de acuicultura y pesca",
+    "codigo": "9122"
+  },
+  {
+    "id": "9123",
+    "nombre": "Trabajador de apoyo en actividades de caza y captura",
+    "codigo": "9123"
+  },
+  {
+    "id": "9124",
+    "nombre": "Recolector de leña y acarreador de agua",
+    "codigo": "9124"
+  },
+  {
+    "id": "9211",
+    "nombre": "Trabajador de apoyo en la minería",
+    "codigo": "9211"
+  },
+  {
+    "id": "9212",
+    "nombre": "Trabajador de apoyo en la extracción de petróleo, gas y agua",
+    "codigo": "9212"
+  },
+  {
+    "id": "9213",
+    "nombre": "Ayudante de dinamiteros y de buzos en perforación de pozos y en la construcción",
+    "codigo": "9213"
+  },
+  {
+    "id": "9221",
+    "nombre": "Trabajador de apoyo en la construcción",
+    "codigo": "9221"
+  },
+  {
+    "id": "9222",
+    "nombre": "Trabajador de apoyo en plomería e instalación de tuberías",
+    "codigo": "9222"
+  },
+  {
+    "id": "9231",
+    "nombre": "Trabajador de apoyo en fabricación y mantenimiento de equipos, maquinaria y productos de precisión",
+    "codigo": "9231",
+    "descripcion": "Trabajador de apoyo en la elaboración, reparación y mantenimiento mecánico de equipos, maquinaria y productos de metal y de precisión"
+  },
+  {
+    "id": "9232",
+    "nombre": "Trabajador de apoyo en la industria eléctrica, electrónica y comunicaciones",
+    "codigo": "9232"
+  },
+  {
+    "id": "9233",
+    "nombre": "Trabajador de apoyo en la industria química, petroquímica, tratamiento de agua y plásticos",
+    "codigo": "9233"
+  },
+  {
+    "id": "9234",
+    "nombre": "Trabajador de apoyo en la industria de la madera, papel y cartón",
+    "codigo": "9234"
+  },
+  {
+    "id": "9235",
+    "nombre": "Trabajador de apoyo en la industria textil y del zapato",
+    "codigo": "9235"
+  },
+  {
+    "id": "9236",
+    "nombre": "Trabajador de apoyo en la industria de alimentos, bebidas y productos de tabaco",
+    "codigo": "9236"
+  },
+  {
+    "id": "9237",
+    "nombre": "Trabajador de apoyo en la industria de la cerámica, vidrio y similares",
+    "codigo": "9237"
+  },
+  {
+    "id": "9239",
+    "nombre": "Trabajador de apoyo en la industria, no clasificado anteriormente",
+    "codigo": "9239"
+  },
+  {
+    "id": "9311",
+    "nombre": "Ayudante de conductores de transporte terrestre con motor y de maquinaria móvil",
+    "codigo": "9311"
+  },
+  {
+    "id": "9312",
+    "nombre": "Ayudante de conductores de transporte en vías férreas",
+    "codigo": "9312"
+  },
+  {
+    "id": "9321",
+    "nombre": "Conductor de vehículos de transporte en bicicleta",
+    "codigo": "9321"
+  },
+  {
+    "id": "9322",
+    "nombre": "Conductor de transporte de tracción animal",
+    "codigo": "9322"
+  },
+  {
+    "id": "9331",
+    "nombre": "Cargador",
+    "codigo": "9331"
+  },
+  {
+    "id": "9332",
+    "nombre": "Cargador por propina",
+    "codigo": "9332"
+  },
+  {
+    "id": "9411",
+    "nombre": "Ayudante en la preparación de alimentos",
+    "codigo": "9411"
+  },
+  {
+    "id": "9511",
+    "nombre": "Vendedor ambulante de periódicos y lotería",
+    "codigo": "9511"
+  },
+  {
+    "id": "9512",
+    "nombre": "Vendedor ambulante de artículos diversos (excluyendo los de venta de alimentos)",
+    "codigo": "9512"
+  },
+  {
+    "id": "9521",
+    "nombre": "Preparador y vendedor ambulante de alimentos",
+    "codigo": "9521"
+  },
+  {
+    "id": "9599",
+    "nombre": "Otro vendedor ambulante no clasificado anteriormente",
+    "codigo": "9599"
+  },
+  {
+    "id": "9601",
+    "nombre": "Supervisor en limpieza, ama de llaves, mayordomo y supervisor en estacionamientos",
+    "codigo": "9601"
+  },
+  {
+    "id": "9611",
+    "nombre": "Trabajador doméstico",
+    "codigo": "9611"
+  },
+  {
+    "id": "9621",
+    "nombre": "Barrendero y trabajador de limpieza (excepto en hoteles y restaurantes)",
+    "codigo": "9621"
+  },
+  {
+    "id": "9622",
+    "nombre": "Recamarista y camarista",
+    "codigo": "9622"
+  },
+  {
+    "id": "9623",
+    "nombre": "Mozo de hotel y restaurante",
+    "codigo": "9623"
+  },
+  {
+    "id": "9624",
+    "nombre": "Limpiador de calzado",
+    "codigo": "9624"
+  },
+  {
+    "id": "9631",
+    "nombre": "Lavador de vehículos en establecimientos",
+    "codigo": "9631"
+  },
+  {
+    "id": "9632",
+    "nombre": "Lavador de vehículos en vía pública",
+    "codigo": "9632"
+  },
+  {
+    "id": "9633",
+    "nombre": "Cuidador y acomodador de autos en estacionamientos",
+    "codigo": "9633"
+  },
+  {
+    "id": "9634",
+    "nombre": "Cuidador de autos en la vía pública",
+    "codigo": "9634"
+  },
+  {
+    "id": "9641",
+    "nombre": "Lavandero en establecimientos",
+    "codigo": "9641"
+  },
+  {
+    "id": "9642",
+    "nombre": "Planchador y tintorero en establecimientos",
+    "codigo": "9642"
+  },
+  {
+    "id": "9643",
+    "nombre": "Lavandero y planchador doméstico",
+    "codigo": "9643"
+  },
+  {
+    "id": "9651",
+    "nombre": "Ayudante de jardineros",
+    "codigo": "9651"
+  },
+  {
+    "id": "9661",
+    "nombre": "Recolector de basura y material reciclable",
+    "codigo": "9661"
+  },
+  {
+    "id": "9662",
+    "nombre": "Clasificador de desechos",
+    "codigo": "9662"
+  },
+  {
+    "id": "9663",
+    "nombre": "Recolector de residuos peligrosos",
+    "codigo": "9663"
+  },
+  {
+    "id": "9664",
+    "nombre": "Recolector de otros materiales",
+    "codigo": "9664"
+  },
+  {
+    "id": "9711",
+    "nombre": "Trabajador de paquetería, maletero y botones de hotel",
+    "codigo": "9711"
+  },
+  {
+    "id": "9712",
+    "nombre": "Empacador de objetos y mercancías",
+    "codigo": "9712"
+  },
+  {
+    "id": "9713",
+    "nombre": "Trabajador de apoyo a la realización de espectáculos, deportes y en parques de diversiones",
+    "codigo": "9713"
+  },
+  {
+    "id": "9721",
+    "nombre": "Cartero (a pie o en bicicleta)",
+    "codigo": "9721"
+  },
+  {
+    "id": "9722",
+    "nombre": "Repartidor de mensajería (a pie o en bicicleta) y mandadero",
+    "codigo": "9722"
+  },
+  {
+    "id": "9723",
+    "nombre": "Repartidor de mercancías (a pie o en bicicleta)",
+    "codigo": "9723"
+  },
+  {
+    "id": "9731",
+    "nombre": "Lecturista de medidores",
+    "codigo": "9731"
+  },
+  {
+    "id": "9732",
+    "nombre": "Recolector de dinero",
+    "codigo": "9732"
+  },
+  {
+    "id": "9733",
+    "nombre": "Elevadorista y ascensorista",
+    "codigo": "9733"
+  },
+  {
+    "id": "9899",
+    "nombre": "Otro trabajador en actividades elementales y de apoyo, no clasificado anteriormente",
+    "codigo": "9899"
+  },
+  {
+    "id": "9999",
+    "nombre": "Ocupación no especificada",
+    "codigo": "9999"
+  }
+]

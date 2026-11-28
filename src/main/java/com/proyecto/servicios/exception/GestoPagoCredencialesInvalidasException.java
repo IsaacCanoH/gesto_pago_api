@@ -1,7 +1,13 @@
 package com.proyecto.servicios.exception;
 
+
+
 public class GestoPagoCredencialesInvalidasException extends RuntimeException {
     public GestoPagoCredencialesInvalidasException() {
-        super("Credenciales inválidas");
+        this("Credenciales inválidas");
+    }
+
+    protected GestoPagoCredencialesInvalidasException(String mensaje) {
+        super(mensaje);
     }
 }

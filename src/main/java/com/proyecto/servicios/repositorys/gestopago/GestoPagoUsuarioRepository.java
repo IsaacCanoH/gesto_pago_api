@@ -34,5 +34,9 @@ public interface GestoPagoUsuarioRepository extends JpaRepository<GestoPagoUsuar
     @Query("select usuario from GestoPagoUsuario usuario join fetch usuario.cliente where usuario.id = :id")
     Optional<GestoPagoUsuario> findByIdParaPin(@Param("id") Integer id);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from GestoPagoUsuario u where u.id = :id")
+    Optional<GestoPagoUsuario> findByIdParaVerificacion(@Param("id") Integer id);
+
     List<GestoPagoUsuario> findByCliente_IdIn(Collection<Integer> clienteIds);
 }

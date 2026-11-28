@@ -2,7 +2,6 @@ package com.proyecto.servicios.model.gestopago;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
@@ -19,21 +18,21 @@ import lombok.Setter;
 @Setter
 public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String nombre;
 
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String segundoNombre;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoPaterno;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
+    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoMaterno;
 
@@ -54,10 +53,11 @@ public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotBlank(message = "es obligatorio")
     @Email(message = "debe tener un formato válido")
     @Size(max = 100, message = "no debe superar 100 caracteres")
+    @Pattern(regexp = "(?i)^[^@\\s]+@gmail\\.com$", message = "debe ser un correo de Gmail (@gmail.com)")
     private String correo;
 
     @NotBlank(message = "es obligatoria")
-    @Size(min = 8, max = 72, message = "debe tener entre 8 y 72 caracteres")
+    @Size(min = 8, max = 64, message = "debe tener entre 8 y 64 caracteres")
     @Pattern(
             regexp = "^(?=.*\\p{Lu})(?=.*\\p{Ll})(?=.*[0-9])(?=.*[^\\p{L}\\p{N}\\s]).+$",
             message = "debe incluir mayúscula, minúscula, número y símbolo")

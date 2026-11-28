@@ -5,14 +5,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
-
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.proyecto.servicios.entity.gestopago.GestoPagoCliente;
 import com.proyecto.servicios.entity.gestopago.GestoPagoCuenta;
 import com.proyecto.servicios.entity.gestopago.GestoPagoDomicilio;
@@ -20,20 +21,16 @@ import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
 import com.proyecto.servicios.exception.GestoPagoClienteInvalidoException;
 import com.proyecto.servicios.exception.GestoPagoClienteNoEncontradoException;
 import com.proyecto.servicios.mapper.GestoPagoClienteMapper;
-import com.proyecto.servicios.model.gestopago.GestoPagoClienteConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoClienteBusquedaRequest;
+import com.proyecto.servicios.model.gestopago.GestoPagoClienteConsultaResponse;
 import com.proyecto.servicios.model.gestopago.GestoPagoClienteResumenResponse;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoClienteRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoCuentaRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoDomicilioRepository;
 import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
-import com.proyecto.servicios.service.GestoPagoClienteConsultaService;
+import com.proyecto.servicios.security.GestoPagoPropiedadCliente;
 import com.proyecto.servicios.service.GestoPagoClienteBusquedaResultado;
-
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
-import jakarta.persistence.criteria.Subquery;
-
+import com.proyecto.servicios.service.GestoPagoClienteConsultaService;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -47,7 +44,8 @@ public class GestoPagoClienteConsultaServiceImpl implements GestoPagoClienteCons
     private final GestoPagoClienteMapper clienteMapper;
 
     @Override
-    public GestoPagoClienteBusquedaResultado buscarClientes(GestoPagoClienteBusquedaRequest request) {
+    public GestoPagoClienteBusquedaResultado buscarClientes(GestoPagoClienteBusquedaRequest request, Integer usuarioId) {
+        Integer clienteId = GestoPagoPropiedadCliente.obtenerId(usuarioRepository, usuarioId);
         if (request.getDesde() != null && request.getHasta() != null
                 && request.getDesde().isAfter(request.getHasta())) {
             throw new GestoPagoClienteInvalidoException(
@@ -59,7 +57,8 @@ public class GestoPagoClienteConsultaServiceImpl implements GestoPagoClienteCons
         }
 
         Page<GestoPagoClienteResumenResponse> resultados = resumirPagina(
-                clienteRepository.findAll(crearFiltro(request),
+                clienteRepository.findAll(crearFiltro(request).and((cliente, query, cb) ->
+                                cb.equal(cliente.get("id"), clienteId)),
                         crearPageRequest(request.getPagina(), request.getTamanio())));
         GestoPagoClienteConsultaResponse detalle = null;
         if (request.isDetalle()) {
