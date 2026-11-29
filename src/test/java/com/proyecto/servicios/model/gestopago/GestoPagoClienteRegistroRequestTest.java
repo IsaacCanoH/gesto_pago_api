@@ -138,6 +138,8 @@ class GestoPagoClienteRegistroRequestTest {
 
         request.setContrasena("Clave1!A");
         assertTrue(valido(request, "contrasena"));
+        request.setContrasena("Clave1!A9");
+        assertFalse(valido(request, "contrasena"));
     }
 
     @Test
