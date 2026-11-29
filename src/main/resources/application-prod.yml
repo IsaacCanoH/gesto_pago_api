@@ -1,6 +1,7 @@
 gestopago:
   seguridad:
     require-https: true
+    railway-edge: ${GESTOPAGO_RAILWAY_EDGE:false}
     trusted-proxies: ${GESTOPAGO_TRUSTED_PROXIES:}
   web:
     allowed-origins: ${GESTOPAGO_WEB_ALLOWED_ORIGINS}
