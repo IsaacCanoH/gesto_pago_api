@@ -10,13 +10,16 @@ import com.proyecto.servicios.config.GestoPagoLimitesProperties;
 public final class GestoPagoOrigenSolicitud {
     private final List<IpAddressMatcher> proxies;
     private final boolean requireHttps;
+    private final boolean railwayEdge;
 
     public GestoPagoOrigenSolicitud(GestoPagoLimitesProperties properties) {
         requireHttps = properties.requireHttps();
+        railwayEdge = properties.railwayEdge();
         proxies = properties.trustedProxies().stream().map(IpAddressMatcher::new).toList();
     }
 
     public String direccion(HttpServletRequest request) {
+        if (railwayEdge) return normalizar(cabeceraUnica(request, "X-Real-IP"));
         String actual = normalizar(request.getRemoteAddr());
         String forwarded = request.getHeader("X-Forwarded-For");
         if (forwarded == null || forwarded.length() > 1024 || !esProxy(actual)) return actual;
@@ -30,8 +33,18 @@ public final class GestoPagoOrigenSolicitud {
     }
 
     public boolean transportePermitido(HttpServletRequest request) {
-        return !requireHttps || request.isSecure() || (esProxy(normalizar(request.getRemoteAddr()))
-                && "https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto")));
+        if (!requireHttps || request.isSecure()) return true;
+        boolean https = "https".equalsIgnoreCase(cabeceraUnica(request, "X-Forwarded-Proto"));
+        if (railwayEdge) return https && !"desconocida".equals(direccion(request));
+        return https && esProxy(normalizar(request.getRemoteAddr()));
+    }
+
+    private String cabeceraUnica(HttpServletRequest request, String nombre) {
+        var valores = request.getHeaders(nombre);
+        if (valores == null || !valores.hasMoreElements()) return null;
+        String valor = valores.nextElement();
+        if (valores.hasMoreElements() || valor == null || valor.length() > 128) return null;
+        return valor.trim();
     }
 
     private boolean esProxy(String direccion) {

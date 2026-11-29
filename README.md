@@ -54,9 +54,14 @@ Activa `SPRING_PROFILES_ACTIVE=prod` y configura:
 | --- | --- |
 | `GESTOPAGO_WEB_ALLOWED_ORIGINS` | Origen HTTPS de la web, sin rutas ni barra final. Admite varios orígenes separados por coma. |
 | `GESTOPAGO_TRUSTED_PROXIES` | IP o rangos CIDR de los proxies del hosting, separados por coma. |
+| `GESTOPAGO_RAILWAY_EDGE` | `true` cuando la API se publica por el proxy HTTP de Railway; `false` por defecto. |
 | `GESTOPAGO_WEB_SESION_SAME_SITE` | Política de cookies: `Lax` por defecto; también admite `Strict` o `None`. |
 
-El perfil de producción exige HTTPS, mantiene las cookies `Secure` y `HttpOnly` y deshabilita Swagger. Las cabeceras `X-Forwarded-For` y `X-Forwarded-Proto` solo se aceptan desde los proxies configurados. Para usar cookies bajo el mismo dominio, la web puede acceder a la API mediante una ruta `/api` atendida por el proxy del hosting.
+El perfil de producción exige HTTPS, mantiene las cookies `Secure` y `HttpOnly` y deshabilita Swagger. Con proxies propios, las cabeceras `X-Forwarded-For` y `X-Forwarded-Proto` solo se aceptan desde las direcciones configuradas.
+
+En Railway, activa `GESTOPAGO_RAILWAY_EDGE=true` para reconocer el HTTPS mediante `X-Forwarded-Proto` y contar las solicitudes por la IP de `X-Real-IP`. Estas cabeceras las establece su proxy HTTP público. La API debe exponerse mediante ese proxy, sin acceso TCP público, y compartir el entorno únicamente con servicios de confianza: las llamadas por la red privada no pasan por la limpieza de cabeceras del proxy. No se necesitan rangos inventados en `GESTOPAGO_TRUSTED_PROXIES`. [Red pública de Railway](https://docs.railway.com/networking/public-networking/specs-and-limits).
+
+Para usar cookies bajo el mismo dominio, la web puede acceder a la API mediante una ruta `/api` atendida por el proxy del hosting.
 
 Al cambiar variables del servidor, reinicia la API. La URL utilizada por Flutter se configura al compilar su web o APK; es independiente del origen permitido por CORS.
 
