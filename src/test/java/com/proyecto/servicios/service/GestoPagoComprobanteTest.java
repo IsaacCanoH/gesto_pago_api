@@ -39,7 +39,8 @@ class GestoPagoComprobanteTest {
         var pago = pago(GestoPagoEstadoPago.EXITOSO, usuario);
         pago.setLeyendaProducto("Válido por 30 días.<br>Conserva <script>tu recibo</script>.");
         var correo = new GestoPagoComprobanteRenderer().crear(pago, usuario);
-        assertTrue(correo.html().contains("Leyenda del producto"));
+        assertFalse(correo.html().contains("Leyenda del producto"));
+        assertFalse(correo.texto().contains("Leyenda del producto"));
         assertTrue(correo.html().contains("Válido por 30 días.<br>Conserva &lt;script&gt;"));
         assertFalse(correo.html().contains("<script>"));
         assertTrue(correo.texto().contains("Válido por 30 días.\nConserva"));

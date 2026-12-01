@@ -46,8 +46,11 @@ public class GestoPagoComprobanteRenderer {
             agregar(datos, "Motivo de fallo", pago.getDetalleComunicacion());
             agregar(datos, "Mensaje de GestoPago", pago.getMensajeProveedor());
         }
-        agregar(datos, "Leyenda del producto", pago.getLeyendaProducto() == null ? null
-                : pago.getLeyendaProducto().replaceAll("(?i)<br\\s*/?>", "\n"));
+        String leyenda = pago.getLeyendaProducto() == null ? ""
+                : pago.getLeyendaProducto().replaceAll("(?i)<br\\s*/?>", "\n").trim();
+        String leyendaHtml = leyenda.isEmpty() ? "" : """
+                <tr><td style="padding:0 28px 26px"><p style="margin:0;color:#665B74;font-size:13px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word">%s</p></td></tr>
+                """.formatted(escapar(leyenda).replace("\n", "<br>"));
         String filas = datos.entrySet().stream().map(entry -> """
                 <tr><td style="padding:12px;border-bottom:1px solid #E5E1EB;color:#665B74;width:42%%;vertical-align:top">%s</td>
                 <td style="padding:12px;border-bottom:1px solid #E5E1EB;text-align:right;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;vertical-align:top">%s</td></tr>
@@ -79,17 +82,19 @@ public class GestoPagoComprobanteRenderer {
                 </table></td></tr>
                 <tr><td style="padding:0 28px 26px"><h2 style="margin:0 0 8px;font-size:17px;font-weight:600">Detalle de la operación</h2>
                 <table width="100%%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:14px;line-height:1.5;table-layout:fixed">%s</table></td></tr>
+                %s
                 <tr><td style="padding:20px 28px;background:#FAF8FC;border-top:1px solid #E5E1EB">
                 <p style="margin:0 0 7px;color:#352245;font-size:13px;line-height:1.6">Puedes consultar esta operación en el historial de Gesto Pago.</p>
                 <p style="margin:0;color:#665B74;font-size:12px;line-height:1.6">Conserva este correo como referencia. Este comprobante no es un comprobante fiscal.</p>
                 </td></tr></table></td></tr></table></body></html>
                 """.formatted(escapar(nombre),
                         exitoso ? "Tu pago se realizó correctamente." : "El pago no se completó. Consulta el motivo en el detalle de la operación.",
-                        escapar(importe), fondoEstado, colorEstado, estado, filas);
+                        escapar(importe), fondoEstado, colorEstado, estado, filas, leyendaHtml);
         String texto = String.join(System.lineSeparator(), "Gesto Pago", "Hola, " + nombre + ".",
                 "Comprobante de pago " + estado.toLowerCase(Locale.ROOT), "",
                 datos.entrySet().stream().map(e -> e.getKey() + ": " + e.getValue())
-                        .collect(Collectors.joining(System.lineSeparator())));
+                        .collect(Collectors.joining(System.lineSeparator())))
+                + (leyenda.isEmpty() ? "" : System.lineSeparator().repeat(2) + leyenda);
         return new GestoPagoComprobanteCorreo(usuario.getCorreo(), asunto, html, texto);
     }
 
