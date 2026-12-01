@@ -25,12 +25,13 @@ import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
 import com.proyecto.servicios.security.GestoPagoPropiedadCliente;
 import com.proyecto.servicios.service.GestoPagoClienteService;
 import com.proyecto.servicios.service.GestoPagoContrasenaPolicy;
+import com.proyecto.servicios.validation.GestoPagoDomicilioValidator;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
-    private static final BigDecimal SALDO_INICIAL = new BigDecimal("500.00");
+    private static final BigDecimal SALDO_INICIAL = new BigDecimal("100.00");
 
     private final GestoPagoClienteRepository clienteRepository;
     private final GestoPagoDomicilioRepository domicilioRepository;
@@ -38,6 +39,7 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
     private final GestoPagoUsuarioRepository usuarioRepository;
     private final GestoPagoClienteMapper clienteMapper;
     private final PasswordEncoder passwordEncoder;
+    private final com.proyecto.servicios.service.GestoPagoRegistroCorreoService correoVerificado;
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager")
@@ -45,6 +47,8 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
         GestoPagoContrasenaPolicy.validar(request.getContrasena());
         String passwordHash = passwordEncoder.encode(request.getContrasena());
         validarRegistro(request);
+        GestoPagoDomicilioValidator.validar(request.getDomicilio());
+        correoVerificado.consumir(request.getCorreo(), request.getVerificacionCorreo());
 
         GestoPagoCliente cliente = clienteRepository.save(clienteMapper.toCliente(request));
 
@@ -62,7 +66,6 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
         usuario.setCliente(cliente);
         usuario.setCorreo(request.getCorreo());
         usuario.setPasswordHash(passwordHash);
-        usuario.setPinHash(passwordEncoder.encode(request.getPin()));
         usuarioRepository.save(usuario);
 
         return new GestoPagoClienteRegistroResponse(
@@ -81,6 +84,7 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
         actualizarCorreo(usuario, request.getCorreo());
         clienteMapper.actualizarCliente(request, cliente);
         clienteMapper.actualizarDomicilio(request.getDomicilio(), domicilio);
+        GestoPagoDomicilioValidator.validar(domicilio);
     }
 
     @Override
@@ -101,6 +105,7 @@ public class GestoPagoClienteServiceImpl implements GestoPagoClienteService {
             if (request.getDomicilio().debeLimpiarNumeroInterior()) {
                 domicilio.setNumeroInterior(null);
             }
+            GestoPagoDomicilioValidator.validar(domicilio);
         }
 
         clienteMapper.actualizarClienteParcial(request, cliente);

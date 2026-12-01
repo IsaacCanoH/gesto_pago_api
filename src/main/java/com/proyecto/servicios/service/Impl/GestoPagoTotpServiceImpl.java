@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import com.proyecto.servicios.entity.gestopago.GestoPagoAutenticadorTotp;
 import com.proyecto.servicios.entity.gestopago.GestoPagoUsuario;
@@ -35,6 +36,7 @@ public class GestoPagoTotpServiceImpl implements GestoPagoTotpService {
     private final GestoPagoTotpSeguro totp;
     private final GestoPagoTotpCifrador cifrador;
     private final GestoPagoSesionService sesiones;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public boolean estaActivado(Integer usuarioId) {
@@ -94,7 +96,7 @@ public class GestoPagoTotpServiceImpl implements GestoPagoTotpService {
         }
         autenticador.confirmar(paso.getAsLong());
         codigosCorreo.deleteById(usuarioId);
-        return sesiones.abrir(usuarioId, plataforma);
+        return sesiones.abrir(usuarioId, plataforma, passwordEncoder.encode(codigo));
     }
 
     private GestoPagoUsuario bloquearUsuario(Integer usuarioId) {

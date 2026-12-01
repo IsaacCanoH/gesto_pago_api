@@ -134,7 +134,7 @@ class GestoPagoValidacionWebTest {
                                   "rfc": "  CANO0504295G3  ",
                                   "correo": "  cliente@gmail.com  ",
                                   "contrasena": " Abcd1! ",
-                                  "pin": "123456",
+                                  "verificacionCorreo": "11111111-2222-4333-8444-555555555555",
                                   "telefonoMovil": " 5524698569 ",
                                   "sexo": "HOMBRE",
                                   "nacionalidad": "MEXICANA",
@@ -185,12 +185,12 @@ class GestoPagoValidacionWebTest {
     void rechazaCodigoPostal() throws Exception {
         mvc.perform(patch("/clientes")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"id\":1,\"domicilio\":{\"codigoPostal\":\"123\"}}"))
+                        .content("{\"id\":1,\"domicilio\":{\"codigoPostal\":\"12@3\"}}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensaje").value(
-                        "Datos no válidos: domicilio.codigoPostal: debe tener exactamente 5 dígitos"))
+                        "Datos no válidos: domicilio.codigoPostal: solo admite letras, números, espacios y guion"))
                 .andExpect(jsonPath("$.errores['domicilio.codigoPostal']")
-                        .value("debe tener exactamente 5 dígitos"));
+                        .value("solo admite letras, números, espacios y guion"));
         verifyNoInteractions(clienteService);
     }
 

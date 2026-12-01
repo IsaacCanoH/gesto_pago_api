@@ -18,21 +18,21 @@ import lombok.Setter;
 @Setter
 public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotBlank(message = "es obligatorio")
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String nombre;
 
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String segundoNombre;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoPaterno;
 
     @NotBlank(message = "es obligatorio")
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^[\\p{L} ]+$", message = "solo admite letras y espacios")
     private String apellidoMaterno;
 
@@ -63,9 +63,6 @@ public class GestoPagoClienteRegistroRequest implements TextoRecortable {
             message = "debe incluir mayúscula, minúscula, número y símbolo")
     private String contrasena;
 
-    @NotBlank(message = "es obligatorio")
-    @Pattern(regexp = "^[0-9]{6}$", message = "debe tener exactamente 6 dígitos")
-    private String pin;
 
     @NotBlank(message = "es obligatorio")
     @Pattern(regexp = "^[0-9]{10}$", message = "debe tener exactamente 10 dígitos")
@@ -102,6 +99,9 @@ public class GestoPagoClienteRegistroRequest implements TextoRecortable {
     @NotNull(message = "es obligatorio")
     @Valid
     private GestoPagoDomicilioRequest domicilio;
+
+    @jakarta.validation.constraints.NotNull(message = "verifica tu correo antes de registrarte")
+    private java.util.UUID verificacionCorreo;
 
     @Override
     public void recortarEspacios() {

@@ -23,7 +23,8 @@ public record GestoPagoPagoConsultaResponse(
         @JsonInclude(JsonInclude.Include.NON_NULL) String ultimosDigitos,
         @JsonInclude(JsonInclude.Include.NON_NULL) String mensajeProveedor,
         @JsonInclude(JsonInclude.Include.NON_NULL) String detalleComunicacion,
-        @JsonInclude(JsonInclude.Include.NON_NULL) Integer codigoHttpProveedor) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) Integer codigoHttpProveedor,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String leyendaProducto) {
 
     public GestoPagoPagoConsultaResponse(String upc, String numeroCuenta, Long idProducto,
             BigDecimal monto, GestoPagoEstadoPago estatus, boolean requiereRevisionManual,
@@ -31,7 +32,17 @@ public record GestoPagoPagoConsultaResponse(
             String codigoProveedor, String ultimosDigitos) {
         this(upc, numeroCuenta, idProducto, monto, estatus, requiereRevisionManual,
                 fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor,
-                ultimosDigitos, null, null, null);
+                ultimosDigitos, null, null, null, null);
+    }
+
+    public GestoPagoPagoConsultaResponse(String upc, String numeroCuenta, Long idProducto,
+            BigDecimal monto, GestoPagoEstadoPago estatus, boolean requiereRevisionManual,
+            Instant fechaCreacion, Instant fechaResolucion, String numeroAutorizacion,
+            String codigoProveedor, String ultimosDigitos, String mensajeProveedor,
+            String detalleComunicacion, Integer codigoHttpProveedor) {
+        this(upc, numeroCuenta, idProducto, monto, estatus, requiereRevisionManual,
+                fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor,
+                ultimosDigitos, mensajeProveedor, detalleComunicacion, codigoHttpProveedor, null);
     }
 
     public GestoPagoPagoConsultaResponse sinNumeroCuenta() {
@@ -42,7 +53,7 @@ public record GestoPagoPagoConsultaResponse(
                 ? numeroCuenta.substring(numeroCuenta.length() - 4) : null;
         return new GestoPagoPagoConsultaResponse(upc, null, idProducto, monto, estatus,
                 requiereRevisionManual, fechaCreacion, fechaResolucion, numeroAutorizacion, codigoProveedor, terminacion,
-                mensajeProveedor, detalleComunicacion, codigoHttpProveedor);
+                mensajeProveedor, detalleComunicacion, codigoHttpProveedor, leyendaProducto);
     }
 
     public static GestoPagoPagoConsultaResponse desde(GestoPagoPago pago) {
@@ -63,6 +74,7 @@ public record GestoPagoPagoConsultaResponse(
                 null,
                 pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getMensajeProveedor(),
                 pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getDetalleComunicacion(),
-                pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getCodigoHttpProveedor());
+                pago.getEstatus() == GestoPagoEstadoPago.EXITOSO ? null : pago.getCodigoHttpProveedor(),
+                pago.getLeyendaProducto());
     }
 }

@@ -1,11 +1,13 @@
 package com.proyecto.servicios.model.gestopago;
 
+import com.proyecto.servicios.validation.GestoPagoDomicilioValido;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
+@GestoPagoDomicilioValido
 @Getter
 @Setter
 public class GestoPagoDomicilioRequest implements TextoRecortable {
@@ -33,7 +35,8 @@ public class GestoPagoDomicilioRequest implements TextoRecortable {
     private String estado;
 
     @NotBlank(message = "es obligatorio")
-    @Pattern(regexp = "^[0-9]{5}$", message = "debe tener exactamente 5 dígitos")
+    @Size(max = 20, message = "no debe superar 20 caracteres")
+    @Pattern(regexp = "^[\\p{L}\\p{N}][\\p{L}\\p{N} -]*$", message = "solo admite letras, números, espacios y guion")
     private String codigoPostal;
 
     @NotBlank(message = "es obligatorio")

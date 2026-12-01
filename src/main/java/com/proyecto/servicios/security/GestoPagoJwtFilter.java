@@ -33,7 +33,8 @@ public class GestoPagoJwtFilter extends OncePerRequestFilter {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         return HttpMethod.OPTIONS.matches(request.getMethod())
                 || (HttpMethod.POST.matches(request.getMethod())
-                        && (("/auth/login".equals(path) || "/auth/totp/login".equals(path)) || "/clientes".equals(path)
+                        && (("/auth/login".equals(path) || "/auth/totp/login".equals(path)) || "/clientes".equals(path) || "/clientes/registro/disponibilidad".equals(path)
+                                || "/clientes/registro/correo/solicitar".equals(path) || "/clientes/registro/correo/confirmar".equals(path)
                                 || "/auth/2fa/verificar".equals(path) || "/auth/2fa/reenviar".equals(path)
                                 || "/auth/refresh".equals(path) || "/auth/sesion/reemplazar".equals(path)
                                 || "/auth/sesion/cancelar-reemplazo".equals(path)))
@@ -44,10 +45,8 @@ public class GestoPagoJwtFilter extends OncePerRequestFilter {
     }
 
     private static boolean esConsultaCatalogo(String path) {
-        return "/catalogos/paises".equals(path) || "/catalogos/nacionalidades".equals(path)
-                || "/catalogos/ocupaciones".equals(path)
-                || path.matches("/catalogos/paises/[^/]+/estados")
-                || path.matches("/catalogos/estados/[^/]+/municipios");
+        return "/catalogos/paises".equals(path) || "/catalogos/nacionalidades".equals(path) || "/catalogos/ocupaciones".equals(path)
+                || path.matches("/catalogos/codigos-postales/[^/]+");
     }
 
     @Override

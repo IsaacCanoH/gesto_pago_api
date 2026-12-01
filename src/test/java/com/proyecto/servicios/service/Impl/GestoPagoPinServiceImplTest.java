@@ -26,12 +26,14 @@ import com.proyecto.servicios.repositorys.gestopago.GestoPagoUsuarioRepository;
 class GestoPagoPinServiceImplTest {
     @Mock private GestoPagoUsuarioRepository usuarios;
     private final PasswordEncoder encoder = new BCryptPasswordEncoder();
+    private final com.proyecto.servicios.repositorys.gestopago.GestoPagoSesionRepository sesiones = org.mockito.Mockito.mock(com.proyecto.servicios.repositorys.gestopago.GestoPagoSesionRepository.class);
+    private com.proyecto.servicios.entity.gestopago.GestoPagoSesion sesion;
     private GestoPagoPinServiceImpl service;
     private GestoPagoUsuario usuario;
 
     @BeforeEach
     void preparar() {
-        service = new GestoPagoPinServiceImpl(usuarios, encoder);
+        service = new GestoPagoPinServiceImpl(usuarios, encoder, sesiones);
         GestoPagoCliente cliente = new GestoPagoCliente();
         cliente.setId(3);
         usuario = new GestoPagoUsuario();
@@ -41,7 +43,9 @@ class GestoPagoPinServiceImplTest {
 
     @Test
     void pinCorrectoAutorizaYLimpiaIntentos() {
-        usuario.setPinHash(encoder.encode("123456"));
+        sesion = new com.proyecto.servicios.entity.gestopago.GestoPagoSesion(7, Instant.now().plusSeconds(3600));
+        sesion.establecerPinCompras(encoder.encode("123456"));
+        when(sesiones.buscarNoRevocadas(7)).thenReturn(java.util.List.of(sesion));
         usuario.setPinIntentosFallidos(2);
 
         service.validar(7, "123456");
@@ -51,7 +55,9 @@ class GestoPagoPinServiceImplTest {
 
     @Test
     void quintoIntentoBloqueaTemporalmente() {
-        usuario.setPinHash(encoder.encode("123456"));
+        sesion = new com.proyecto.servicios.entity.gestopago.GestoPagoSesion(7, Instant.now().plusSeconds(3600));
+        sesion.establecerPinCompras(encoder.encode("123456"));
+        when(sesiones.buscarNoRevocadas(7)).thenReturn(java.util.List.of(sesion));
         usuario.setPinIntentosFallidos(4);
 
         assertThrows(GestoPagoPinBloqueadoException.class,
@@ -65,7 +71,9 @@ class GestoPagoPinServiceImplTest {
 
     @Test
     void pinIncorrectoNoAutoriza() {
-        usuario.setPinHash(encoder.encode("123456"));
+        sesion = new com.proyecto.servicios.entity.gestopago.GestoPagoSesion(7, Instant.now().plusSeconds(3600));
+        sesion.establecerPinCompras(encoder.encode("123456"));
+        when(sesiones.buscarNoRevocadas(7)).thenReturn(java.util.List.of(sesion));
 
         assertThrows(GestoPagoPinInvalidoException.class,
                 () -> service.validar(7, "000000"));

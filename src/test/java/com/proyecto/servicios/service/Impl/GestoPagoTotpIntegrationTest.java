@@ -42,6 +42,8 @@ import com.proyecto.servicios.service.GestoPagoTotpService;
 
 @EnabledIfEnvironmentVariable(named = "GESTOPAGO_TEST_DB_URL", matches = ".+")
 @SpringBootTest(properties = {
+        "gestopago.correo.api-key=",
+        "gestopago.correo.initial-delay-ms=3600000",
     "gestopago.auth.id-distribuidor=1", "gestopago.auth.codigo-dispositivo=prueba",
     "gestopago.auth.password=prueba", "gestopago.jwt.secret=clave-de-pruebas-con-mas-de-32-caracteres",
     "gestopago.totp.key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",

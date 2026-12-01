@@ -50,6 +50,10 @@ spring:
     openfeign:
       client:
         config:
+          brevoCorreo:
+            connectTimeout: 2000
+            readTimeout: 5000
+            loggerLevel: NONE
           gestoPagoAuth:
             connectTimeout: 2000
             readTimeout: 5000
@@ -73,3 +77,11 @@ server:
     include-binding-errors: never
     include-stacktrace: never
     include-exception: false
+
+---
+gestopago:
+  correo:
+    base-url: ${BREVO_BASE_URL:https://api.brevo.com}
+    api-key: ${BREVO_API_KEY:}
+    sender-email: ${BREVO_SENDER_EMAIL:}
+    sender-name: ${BREVO_SENDER_NAME:Gesto Pago}

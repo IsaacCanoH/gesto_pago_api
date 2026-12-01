@@ -48,6 +48,12 @@ public class GestoPagoSesionServiceImpl implements GestoPagoSesionService {
     @Override
     @Transactional(transactionManager = "sfTransactionManager", noRollbackFor = GestoPagoSesionActivaException.class)
     public GestoPagoLoginResponse abrir(Integer usuarioId, GestoPagoPlataforma plataforma) {
+        return abrir(usuarioId, plataforma, null);
+    }
+
+    @Override
+    @Transactional(transactionManager = "sfTransactionManager", noRollbackFor = GestoPagoSesionActivaException.class)
+    public GestoPagoLoginResponse abrir(Integer usuarioId, GestoPagoPlataforma plataforma, String pinComprasHash) {
         bloquearUsuario(usuarioId);
         Instant ahora = Instant.now();
         var activas = sesiones.buscarNoRevocadas(usuarioId);
@@ -59,13 +65,15 @@ public class GestoPagoSesionServiceImpl implements GestoPagoSesionService {
         if (activa.isPresent()) {
             String confirmacion = refreshSeguro.generar();
             Instant expira = ahora.plus(Duration.ofMinutes(2));
-            reemplazos.saveAndFlush(new GestoPagoReemplazoSesion(usuarioId, refreshSeguro.huella(confirmacion),
-                    activa.get().getId(), plataforma, expira));
+            var permiso = new GestoPagoReemplazoSesion(usuarioId, refreshSeguro.huella(confirmacion),
+                    activa.get().getId(), plataforma, expira);
+            permiso.establecerPinCompras(pinComprasHash);
+            reemplazos.saveAndFlush(permiso);
             throw new GestoPagoSesionActivaException(new GestoPagoConflictoSesion(
                     confirmacion, expira, activa.get().getPlataforma()));
         }
         reemplazos.findById(usuarioId).ifPresent(GestoPagoReemplazoSesion::consumir);
-        return crearSesion(usuarioId, plataforma);
+        return crearSesion(usuarioId, plataforma, pinComprasHash);
     }
 
     @Override
@@ -82,8 +90,9 @@ public class GestoPagoSesionServiceImpl implements GestoPagoSesionService {
             else if (!sesion.estaVigente(Instant.now())) sesion.revocar();
         }
         sesiones.flush();
+        String pinComprasHash = permiso.getPinComprasHash();
         permiso.consumir();
-        return crearSesion(permiso.getUsuarioId(), permiso.getPlataforma());
+        return crearSesion(permiso.getUsuarioId(), permiso.getPlataforma(), pinComprasHash);
     }
 
     @Override
@@ -108,9 +117,11 @@ public class GestoPagoSesionServiceImpl implements GestoPagoSesionService {
         if (!usuario.permiteAcceso()) throw new GestoPagoUsuarioInactivoException();
     }
 
-    private GestoPagoLoginResponse crearSesion(Integer usuarioId, GestoPagoPlataforma plataforma) {
+    private GestoPagoLoginResponse crearSesion(Integer usuarioId, GestoPagoPlataforma plataforma, String pinComprasHash) {
         Instant expira = Instant.now().truncatedTo(ChronoUnit.SECONDS).plus(VIGENCIA_SESION);
-        return emitirTokens(sesiones.saveAndFlush(new GestoPagoSesion(usuarioId, expira, plataforma)));
+        var sesion = new GestoPagoSesion(usuarioId, expira, plataforma);
+        sesion.establecerPinCompras(pinComprasHash);
+        return emitirTokens(sesiones.saveAndFlush(sesion));
     }
 
     @Override

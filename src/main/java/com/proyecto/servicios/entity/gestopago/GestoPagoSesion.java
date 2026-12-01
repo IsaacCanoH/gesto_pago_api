@@ -37,6 +37,14 @@ public class GestoPagoSesion {
     @Column(nullable = false)
     private boolean sustituida;
 
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name = "pin_compras_hash", length = 255)
+    private String pinComprasHash;
+
+    public void establecerPinCompras(String hash) {
+        pinComprasHash = hash;
+    }
+
     public GestoPagoSesion(Integer usuarioId, Instant expiraEn) {
         this(usuarioId, expiraEn, GestoPagoPlataforma.DESCONOCIDA);
     }
@@ -54,10 +62,12 @@ public class GestoPagoSesion {
 
     public void sustituir() {
         revocada = true;
+        pinComprasHash = null;
         sustituida = true;
     }
 
     public void revocar() {
         revocada = true;
+        pinComprasHash = null;
     }
 }

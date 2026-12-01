@@ -33,7 +33,7 @@ class GestoPagoClienteRegistroRequestTest {
 
         assertTrue(errores.containsAll(Set.of(
                 "nombre", "apellidoPaterno", "apellidoMaterno", "fechaNacimiento",
-                "curp", "rfc", "correo", "contrasena", "pin", "telefonoMovil",
+                "curp", "rfc", "correo", "contrasena", "verificacionCorreo", "telefonoMovil",
                 "sexo", "nacionalidad", "estadoCivil", "ocupacion", "empresa",
                 "ingresoMensual", "domicilio")));
     }
@@ -131,8 +131,9 @@ class GestoPagoClienteRegistroRequestTest {
         assertFalse(valido(request, "contrasena"));
 
         var domicilio = new GestoPagoDomicilioRequest();
+        domicilio.setPais("México");
         domicilio.setCodigoPostal("123");
-        assertFalse(VALIDACION.getValidator().validateProperty(domicilio, "codigoPostal").isEmpty());
+        assertTrue(VALIDACION.getValidator().validate(domicilio).stream().anyMatch(v -> v.getPropertyPath().toString().equals("codigoPostal")));
         domicilio.setCodigoPostal("37803");
         assertTrue(VALIDACION.getValidator().validateProperty(domicilio, "codigoPostal").isEmpty());
 
@@ -154,14 +155,11 @@ class GestoPagoClienteRegistroRequestTest {
     }
 
     @Test
-    void pinDebeTenerSeisDigitos() {
+    void registroExigeUnCorreoVerificadoSinSolicitarPinFijo() {
         var request = new GestoPagoClienteRegistroRequest();
-        for (String pin : List.of("12345", "1234567", "123a56")) {
-            request.setPin(pin);
-            assertFalse(valido(request, "pin"));
-        }
-        request.setPin("012345");
-        assertTrue(valido(request, "pin"));
+        assertFalse(valido(request, "verificacionCorreo"));
+        request.setVerificacionCorreo(java.util.UUID.randomUUID());
+        assertTrue(valido(request, "verificacionCorreo"));
     }
 
     @Test
@@ -189,13 +187,13 @@ class GestoPagoClienteRegistroRequestTest {
     }
 
     @Test
-    void nombresRequierenTresCaracteresEnRegistroYActualizaciones() {
+    void nombresRequierenEntreDosYCincuentaCaracteresEnRegistroYActualizaciones() {
         for (Class<?> tipo : List.of(GestoPagoClienteRegistroRequest.class,
                 GestoPagoClienteActualizacionRequest.class, GestoPagoClienteParcialRequest.class)) {
             for (String campo : List.of("nombre", "segundoNombre", "apellidoPaterno", "apellidoMaterno")) {
                 var validador = VALIDACION.getValidator();
-                assertFalse(validador.validateValue(tipo, campo, "Al").isEmpty(), tipo + ": " + campo);
-                assertTrue(validador.validateValue(tipo, campo, "Ana").isEmpty(), tipo + ": " + campo);
+                assertFalse(validador.validateValue(tipo, campo, "A").isEmpty(), tipo + ": " + campo);
+                assertTrue(validador.validateValue(tipo, campo, "Al").isEmpty(), tipo + ": " + campo);
                 assertTrue(validador.validateValue(tipo, campo, "A".repeat(50)).isEmpty());
                 assertFalse(validador.validateValue(tipo, campo, "A".repeat(51)).isEmpty());
             }

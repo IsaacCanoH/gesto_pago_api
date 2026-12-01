@@ -3,11 +3,12 @@ package com.proyecto.servicios.controller;
 import java.util.List;
 
 import com.proyecto.servicios.model.GenericResponse;
-import com.proyecto.servicios.model.catalogos.CatalogoEstado;
-import com.proyecto.servicios.model.catalogos.CatalogoMunicipio;
 import com.proyecto.servicios.model.catalogos.CatalogoNacionalidad;
 import com.proyecto.servicios.model.catalogos.CatalogoOpcion;
+import com.proyecto.servicios.model.catalogos.CatalogoPais;
 import com.proyecto.servicios.service.GestoPagoCatalogoService;
+import com.proyecto.servicios.service.GestoPagoCodigoPostalService;
+import com.proyecto.servicios.model.catalogos.CatalogoCodigoPostal;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,28 +29,21 @@ import org.springframework.web.bind.annotation.RestController;
 public class GestoPagoCatalogoController {
     private final GestoPagoCatalogoService catalogoService;
 
+    private final GestoPagoCodigoPostalService codigoPostalService;
+
+    @GetMapping("/codigos-postales/{codigoPostal}")
+    @Operation(summary = "Consultar dirección y colonias por código postal de México")
+    public ResponseEntity<GenericResponse<CatalogoCodigoPostal>> consultarCodigoPostal(
+            @PathVariable String codigoPostal) {
+        return ResponseEntity.ok(GenericResponse.exito("Código postal consultado",
+                codigoPostalService.consultar(codigoPostal)));
+    }
+
     @GetMapping("/paises")
-    @Operation(summary = "Consultar países y territorios")
-    public ResponseEntity<GenericResponse<List<CatalogoOpcion>>> consultarPaises(
+    @Operation(summary = "Consultar países disponibles")
+    public ResponseEntity<GenericResponse<List<CatalogoPais>>> consultarPaises(
             @RequestParam(required = false) String busqueda) {
-        return ResponseEntity.ok(GenericResponse.exito("Países consultados",
-                catalogoService.consultarPaises(busqueda)));
-    }
-
-    @GetMapping("/paises/{idPais}/estados")
-    @Operation(summary = "Consultar estados o divisiones de primer nivel por país")
-    public ResponseEntity<GenericResponse<List<CatalogoEstado>>> consultarEstados(
-            @PathVariable String idPais, @RequestParam(required = false) String busqueda) {
-        return ResponseEntity.ok(GenericResponse.exito("Estados consultados",
-                catalogoService.consultarEstados(idPais, busqueda)));
-    }
-
-    @GetMapping("/estados/{idEstado}/municipios")
-    @Operation(summary = "Consultar municipios disponibles por estado")
-    public ResponseEntity<GenericResponse<List<CatalogoMunicipio>>> consultarMunicipios(
-            @PathVariable String idEstado, @RequestParam(required = false) String busqueda) {
-        return ResponseEntity.ok(GenericResponse.exito("Municipios consultados",
-                catalogoService.consultarMunicipios(idEstado, busqueda)));
+        return ResponseEntity.ok(GenericResponse.exito("Países consultados", catalogoService.consultarPaises(busqueda)));
     }
 
     @GetMapping("/nacionalidades")
@@ -61,7 +55,7 @@ public class GestoPagoCatalogoController {
     }
 
     @GetMapping("/ocupaciones")
-    @Operation(summary = "Consultar ocupaciones del SINCO")
+    @Operation(summary = "Consultar profesiones y oficios disponibles")
     public ResponseEntity<GenericResponse<List<CatalogoOpcion>>> consultarOcupaciones(
             @RequestParam(required = false) String busqueda) {
         return ResponseEntity.ok(GenericResponse.exito("Ocupaciones consultadas",

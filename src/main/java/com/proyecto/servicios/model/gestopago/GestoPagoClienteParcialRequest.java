@@ -26,12 +26,12 @@ public class GestoPagoClienteParcialRequest implements TextoRecortable {
     @Positive(message = "debe ser mayor que cero")
     private Integer id;
 
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^(?=.*\\p{L})[\\p{L} ]+$",
             message = "solo admite letras y espacios, no solo espacios")
     private String nombre;
 
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^(?=.*\\p{L})[\\p{L} ]+$",
             message = "solo admite letras y espacios, no solo espacios")
     private String segundoNombre;
@@ -40,12 +40,12 @@ public class GestoPagoClienteParcialRequest implements TextoRecortable {
     @Setter(AccessLevel.NONE)
     private boolean limpiarSegundoNombre;
 
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^(?=.*\\p{L})[\\p{L} ]+$",
             message = "solo admite letras y espacios, no solo espacios")
     private String apellidoPaterno;
 
-    @Size(min = 3, max = 50, message = "debe tener entre 3 y 50 caracteres")
+    @Size(min = 2, max = 50, message = "debe tener entre 2 y 50 caracteres")
     @Pattern(regexp = "^(?=.*\\p{L})[\\p{L} ]+$",
             message = "solo admite letras y espacios, no solo espacios")
     private String apellidoMaterno;

@@ -48,7 +48,7 @@ public class GestoPagoProteccionSolicitudesFilter extends OncePerRequestFilter {
         try {
             if (!porCuenta && !permitir(response, "ip", ip, 180, 60)) return;
             if (!porCuenta && !"consulta".equals(grupo) && !permitir(response, grupo + ":ip", ip,
-                    "registro".equals(grupo) ? 5 : "login".equals(grupo) ? 15 : 30, 60)) return;
+                    ("registro".equals(grupo) || "correo-registro".equals(grupo)) ? 5 : "login".equals(grupo) ? 15 : 30, 60)) return;
             var auth = SecurityContextHolder.getContext().getAuthentication();
             if (porCuenta && auth != null && auth.getPrincipal() instanceof GestoPagoPrincipal principal) {
                 if (!permitir(response, "usuario", principal.usuarioId().toString(), 120, 60)) return;
@@ -95,6 +95,9 @@ public class GestoPagoProteccionSolicitudesFilter extends OncePerRequestFilter {
     }
 
     private String grupo(String path, String metodo) {
+        if ("/clientes/registro/correo/solicitar".equals(path)) return "correo-registro";
+        if ("/clientes/registro/correo/confirmar".equals(path)) return "verificacion";
+        if ("/clientes/registro/disponibilidad".equals(path)) return "disponibilidad";
         if ("/auth/login".equals(path) || "/auth/totp/login".equals(path)) return "login";
         if ("/clientes".equals(path) && "POST".equals(metodo)) return "registro";
         if (path.startsWith("/auth/2fa/")) return "verificacion";

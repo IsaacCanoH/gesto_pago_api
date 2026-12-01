@@ -98,6 +98,9 @@ public class GestoPagoPago {
     @Column(name = "estatus", nullable = false, length = 10)
     private GestoPagoEstadoPago estatus = GestoPagoEstadoPago.PENDIENTE;
 
+    @Column(name = "leyenda_producto", columnDefinition = "TEXT", updatable = false)
+    private String leyendaProducto;
+
     @Version
     @Column(name = "version", nullable = false)
     private Long version;

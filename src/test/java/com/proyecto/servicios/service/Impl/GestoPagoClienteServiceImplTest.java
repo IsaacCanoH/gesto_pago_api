@@ -69,6 +69,9 @@ class GestoPagoClienteServiceImplTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    @Mock
+    private com.proyecto.servicios.service.GestoPagoRegistroCorreoService correoVerificado;
+
     @InjectMocks
     private GestoPagoClienteServiceImpl service;
 
@@ -81,7 +84,6 @@ class GestoPagoClienteServiceImplTest {
         GestoPagoDomicilio domicilio = new GestoPagoDomicilio();
 
         when(passwordEncoder.encode("Clave1!A")).thenReturn("hash-bcrypt");
-        when(passwordEncoder.encode("123456")).thenReturn("hash-pin");
         when(clienteMapper.toCliente(request)).thenReturn(cliente);
         when(clienteRepository.save(cliente)).thenReturn(cliente);
         when(clienteMapper.toDomicilio(request.getDomicilio())).thenReturn(domicilio);
@@ -98,14 +100,14 @@ class GestoPagoClienteServiceImplTest {
         assertSame(cliente, domicilio.getCliente());
         assertSame(cliente, cuenta.getValue().getCliente());
         assertEquals("00000000000000000007", cuenta.getValue().getNumeroCuenta());
-        assertEquals("500.00", cuenta.getValue().getSaldo().toPlainString());
-        assertEquals("500.00", cuenta.getValue().getSaldoDisponible().toPlainString());
-        assertEquals("500.00", response.getSaldoInicial().toPlainString());
+        assertEquals("100.00", cuenta.getValue().getSaldo().toPlainString());
+        assertEquals("100.00", cuenta.getValue().getSaldoDisponible().toPlainString());
+        assertEquals("100.00", response.getSaldoInicial().toPlainString());
         assertEquals("ACTIVA", cuenta.getValue().getEstatus());
         assertSame(cliente, usuario.getValue().getCliente());
         assertEquals("cliente@example.com", usuario.getValue().getCorreo());
         assertEquals("hash-bcrypt", usuario.getValue().getPasswordHash());
-        assertEquals("hash-pin", usuario.getValue().getPinHash());
+        assertNull(usuario.getValue().getPinHash());
         assertTrue(usuario.getValue().isActivo());
         assertEquals(7, response.getClienteId());
         assertEquals(cuenta.getValue().getNumeroCuenta(), response.getNumeroCuenta());
@@ -317,7 +319,7 @@ class GestoPagoClienteServiceImplTest {
         request.setRfc("CANO0504295G3");
         request.setCorreo("cliente@example.com");
         request.setContrasena("Clave1!A");
-        request.setPin("123456");
+        request.setVerificacionCorreo(java.util.UUID.randomUUID());
         request.setDomicilio(new GestoPagoDomicilioRequest());
         return request;
     }
