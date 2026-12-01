@@ -405,7 +405,7 @@ class GestoPagoSecurityWebTest {
                 .thenReturn(new GestoPagoPagoConsultaResponse(
                         "P12345678901234", "00000000000000000724", 205L, BigDecimal.TEN,
                         GestoPagoEstadoPago.PENDIENTE, false, Instant.now(), null, null, null, null,
-                        "Acceso denegado por el proveedor", "Gestopago respondió con un error HTTP 403.", 403));
+                        "Acceso denegado por el proveedor", "Gestopago respondió con un error HTTP 403.", 403, null, "-1"));
 
         String datos = "\"idServicio\":456,\"idProducto\":205,\"tipoFront\":2,"
                 + "\"montoPago\":10,\"referencia\":\"1234\",\"pin\":\"123456\"";
@@ -417,7 +417,8 @@ class GestoPagoSecurityWebTest {
                 .andExpect(jsonPath("$.numeroCuenta").doesNotExist())
                 .andExpect(jsonPath("$.mensajeProveedor").value("Acceso denegado por el proveedor"))
                 .andExpect(jsonPath("$.detalleComunicacion").value("Gestopago respondió con un error HTTP 403."))
-                .andExpect(jsonPath("$.codigoHttpProveedor").value(403));
+                .andExpect(jsonPath("$.codigoHttpProveedor").value(403))
+                .andExpect(jsonPath("$.idTransaccionProveedor").value("-1"));
 
         mvc.perform(post("/pagos").header("Authorization", "Bearer token-valido")
                         .contentType(MediaType.APPLICATION_JSON)

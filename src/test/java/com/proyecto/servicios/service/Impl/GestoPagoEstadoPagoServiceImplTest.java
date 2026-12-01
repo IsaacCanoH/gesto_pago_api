@@ -244,11 +244,14 @@ class GestoPagoEstadoPagoServiceImplTest {
         cuenta.setNumeroCuenta("00000000000000000724");
         String mensaje = "Rechazo informado por Gestopago. ".repeat(40);
 
-        servicio.registrarEnvio(12L, new GestoPagoRespuestaEnvio("02", mensaje, null, null));
+        servicio.registrarEnvio(12L, new GestoPagoRespuestaEnvio("02", mensaje, "-1", "0"));
         var detalle = GestoPagoPagoConsultaResponse.desde(pago).sinNumeroCuenta();
 
         assertEquals(mensaje, pago.getMensajeProveedor());
         assertEquals(mensaje, detalle.mensajeProveedor());
+        assertEquals("-1", GestoPagoPagoConsultaResponse.desde(pago).idTransaccionProveedor());
+        assertEquals("-1", detalle.idTransaccionProveedor());
+        assertEquals(detalle, detalle.sinNumeroCuenta());
         assertEquals("02", detalle.codigoProveedor());
         assertEquals("0724", detalle.ultimosDigitos());
         assertNull(detalle.numeroCuenta());
