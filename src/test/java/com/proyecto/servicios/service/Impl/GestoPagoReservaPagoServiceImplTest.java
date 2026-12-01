@@ -81,6 +81,37 @@ class GestoPagoReservaPagoServiceImplTest {
     }
 
     @Test
+    void telefonoSeValidaPorTipoDeReferenciaAunqueElProductoSeaTipoDos() {
+        var producto = prepararRepositorios();
+        producto.setTipoReferencia("a");
+        prepararCuenta();
+        for (String referencia : new String[] {"551234567", "55123456789", "551234567A", "５５１２３４５６７８"}) {
+            assertThrows(GestoPagoPagoInvalidoException.class, () -> servicio.reservar(
+                    new GestoPagoReservaPagoCommand(NUMERO_CUENTA, 456L, 123L, 2, new BigDecimal("40.00"), null, referencia), 5));
+        }
+        when(upcGenerator.generar()).thenReturn("P12345678901234");
+        when(pagos.save(any(GestoPagoPago.class))).thenAnswer(i -> i.getArgument(0));
+        var pago = servicio.reservar(new GestoPagoReservaPagoCommand(NUMERO_CUENTA, 456L, 123L, 2,
+                new BigDecimal("40.00"), null, "5512345678"), 5);
+        assertEquals("5512345678", pago.getTelefono());
+        org.junit.jupiter.api.Assertions.assertNull(pago.getReferencia());
+    }
+
+    @Test
+    void conservaReferenciaNoTelefonicaYUnaCopiaDeLaLeyenda() {
+        var producto = prepararRepositorios();
+        producto.setTipoReferencia("bc");
+        producto.setLeyenda("Conserva este comprobante.");
+        prepararCuenta();
+        when(upcGenerator.generar()).thenReturn("P12345678901234");
+        when(pagos.save(any(GestoPagoPago.class))).thenAnswer(i -> i.getArgument(0));
+        var pago = servicio.reservar(command("40.00"), 5);
+        producto.setLeyenda("Condiciones nuevas");
+        assertEquals("REFERENCIA123", pago.getReferencia());
+        assertEquals("Conserva este comprobante.", pago.getLeyendaProducto());
+    }
+
+    @Test
     void retieneSinDescontarSaldoYGuardaPagoPendiente() {
         prepararRepositorios();
         prepararCuenta();
@@ -157,6 +188,7 @@ class GestoPagoReservaPagoServiceImplTest {
     void respetaPrecioDeProductoTelefonico() {
         GestoPagoProducto producto = prepararRepositorios();
         producto.setTipoFront(1);
+        producto.setTipoReferencia("a");
         producto.setPrecio(new BigDecimal("50.00"));
 
         assertThrows(GestoPagoPagoInvalidoException.class,
@@ -170,6 +202,7 @@ class GestoPagoReservaPagoServiceImplTest {
     void productoTelefonicoSinPrecioNoAceptaUnMontoElegidoPorElCliente() {
         GestoPagoProducto producto = prepararRepositorios();
         producto.setTipoFront(1);
+        producto.setTipoReferencia("a");
         producto.setPrecio(null);
 
         assertThrows(GestoPagoPagoInvalidoException.class,
@@ -183,6 +216,7 @@ class GestoPagoReservaPagoServiceImplTest {
     void reservaProductoTelefonicoSinReferenciaAdicional() {
         GestoPagoProducto producto = prepararRepositorios();
         producto.setTipoFront(1);
+        producto.setTipoReferencia("a");
         producto.setPrecio(new BigDecimal("40.00"));
         prepararCuenta();
         when(upcGenerator.generar()).thenReturn("P12345678901234");

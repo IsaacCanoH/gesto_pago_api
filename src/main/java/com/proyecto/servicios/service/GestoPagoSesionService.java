@@ -8,6 +8,8 @@ public interface GestoPagoSesionService {
 
     GestoPagoLoginResponse abrir(Integer usuarioId, GestoPagoPlataforma plataforma);
 
+    GestoPagoLoginResponse abrir(Integer usuarioId, GestoPagoPlataforma plataforma, String pinComprasHash);
+
     GestoPagoLoginResponse reemplazar(String confirmacion);
 
     void cancelarReemplazo(String confirmacion);

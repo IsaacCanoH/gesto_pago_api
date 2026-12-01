@@ -48,6 +48,8 @@ import com.proyecto.servicios.service.GestoPagoPinService;
 
 @EnabledIfEnvironmentVariable(named = "GESTOPAGO_TEST_DB_URL", matches = ".+")
 @SpringBootTest(properties = {
+        "gestopago.correo.api-key=",
+        "gestopago.correo.initial-delay-ms=3600000",
         "gestopago.auth.id-distribuidor=1",
         "gestopago.auth.codigo-dispositivo=prueba",
         "gestopago.auth.password=prueba",
@@ -75,6 +77,7 @@ class GestoPagoPagoPersistenceIntegrationTest {
     @Autowired private GestoPagoCuentaService consultaCuentas;
     @Autowired private GestoPagoPinService pines;
     @Autowired private PasswordEncoder encoder;
+    @Autowired private com.proyecto.servicios.service.GestoPagoSesionService sesiones;
 
     @Test
     void pagosConcurrentesNoGastanElMismoSaldoYLiquidacionNoDuplicaElDescuento() throws Exception {
@@ -87,6 +90,7 @@ class GestoPagoPagoPersistenceIntegrationTest {
         producto.setServicio("SERVICIO");
         producto.setProducto("PRODUCTO 100");
         producto.setTipoFront(1);
+        producto.setTipoReferencia("a");
         producto.setPrecio(new BigDecimal("100.00"));
         productos.save(producto);
 
@@ -118,7 +122,7 @@ class GestoPagoPagoPersistenceIntegrationTest {
                 new BigDecimal("100.00"), "5512345678", null, cuentaId);
         assertThrows(GestoPagoPinNoConfiguradoException.class,
                 () -> pines.validar(usuarioId, "123456"));
-        usuario.setPinHash(encoder.encode("123456"));
+        sesiones.abrir(usuarioId, com.proyecto.servicios.model.gestopago.GestoPagoPlataforma.MOVIL, encoder.encode("123456"));
         usuarios.saveAndFlush(usuario);
         assertThrows(GestoPagoPinInvalidoException.class,
                 () -> pines.validar(usuarioId, "000000"));

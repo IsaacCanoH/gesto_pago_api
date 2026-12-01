@@ -97,9 +97,9 @@ En la web se envía `X-GestoPago-Client: WEB` y se habilita el envío de credenc
 
 ## Clientes y cuentas
 
-El registro crea al cliente, su domicilio, usuario y cuenta en una sola transacción. La cuenta se genera con un número único de 20 dígitos, queda activa y recibe **$500.00 de saldo inicial para la demostración**. La respuesta contiene `clienteId`, `numeroCuenta` y `saldoInicial`.
+El registro crea al cliente, su domicilio, usuario y cuenta en una sola transacción. La cuenta se genera con un número único de 20 dígitos, queda activa y recibe **$100.00 de saldo inicial para la demostración**. La respuesta contiene `clienteId`, `numeroCuenta` y `saldoInicial`.
 
-Se validan mayoría de edad, nombres de 3 a 50 caracteres, CURP de 18 caracteres, RFC de 13, correo Gmail, teléfonos de 10 dígitos, código postal de 5 e ingreso mayor que cero. CURP, RFC y correo no se repiten. La contraseña admite de 8 a 64 caracteres, con mayúscula, minúscula, número y símbolo; su tamaño máximo es de 72 bytes en UTF-8. La contraseña y el PIN se guardan como hashes BCrypt.
+Se validan mayoría de edad, nombres de 2 a 50 caracteres, CURP de 18 caracteres, RFC de 13, correo Gmail, teléfonos de 10 dígitos, código postal de cinco dígitos para México e ingreso mayor que cero. CURP, RFC y correo no se repiten. La contraseña tiene exactamente 8 caracteres e incluye mayúscula, minúscula, número y símbolo. La contraseña y el PIN se guardan como hashes BCrypt.
 
 Ejemplo de registro con datos de muestra:
 
@@ -113,7 +113,7 @@ Ejemplo de registro con datos de muestra:
   "rfc": "LOHM981115AB1",
   "correo": "cliente.prueba@gmail.com",
   "contrasena": "Br7!pL2x",
-  "pin": "483927",
+  "verificacionCorreo": "11111111-2222-4333-8444-555555555555",
   "telefonoMovil": "5512345678",
   "sexo": "MUJER",
   "nacionalidad": "Mexicana",
@@ -138,6 +138,9 @@ Ejemplo de registro con datos de muestra:
 | Método | Endpoint | Solicitud y resultado |
 | --- | --- | --- |
 | POST | `/clientes` | Datos del registro; crea cliente, usuario, domicilio y cuenta. |
+| POST | `/clientes/registro/correo/solicitar` | Correo Gmail; envía un código de seis dígitos por Brevo y devuelve el identificador de verificación. Vence en cinco minutos; reenvío después de un minuto. |
+| POST | `/clientes/registro/correo/confirmar` | `idVerificacion` y `codigo`; confirma el correo durante treinta minutos, con un máximo de cinco intentos. El registro consume la verificación una sola vez. |
+| POST | `/clientes/registro/disponibilidad` | Consulta pública con `campo` (`correo`, `curp` o `rfc`) y `valor`; devuelve `datos.disponible`, con límite de 30 consultas por minuto e IP. |
 | POST | `/clientes/buscar` | Filtros opcionales por `id`, `curp`, `rfc`, `correo`, `numeroCuenta`, `activa`, `desde`, `hasta`, además de `pagina`, `tamanio`, `parcial` y `detalle`. Solo consulta al cliente autenticado. |
 | PUT | `/clientes` | `id` y datos editables completos del cliente y domicilio. |
 | PATCH | `/clientes` | `id` y los campos editables que se desean cambiar. |
@@ -154,21 +157,28 @@ Las consultas y cambios comprueban la propiedad desde la sesión. La desactivaci
 
 ## Catálogos de registro y productos
 
-Los catálogos de registro se leen de los JSON incluidos en `src/main/resources/catalogos`. Sus fuentes y licencias están en [fuentes.json](src/main/resources/catalogos/fuentes.json). Las ocupaciones usan nombres en singular y de hasta 100 caracteres. Países, estados y municipios se relacionan mediante los identificadores devueltos por cada consulta.
+Países, nacionalidades y ocupaciones se consultan en las tablas `gestopago_catalogo_paises`, `gestopago_catalogo_nacionalidades` y `gestopago_catalogo_ocupaciones`. La migración V25 carga 250 países, 72 nacionalidades y 100 profesiones y oficios. Sus fuentes están en [fuentes.json](src/main/resources/catalogos/fuentes.json). Los nombres de ocupaciones se toman de la primera página del PDF de profesiones; se conservan completos cuando hace falta y no se incluye Desempleado. Los domicilios de México se consultan en PostgreSQL, en `gestopago_codigos_postales`. La migración V21 crea la tabla y carga 158,570 combinaciones únicas de código postal, estado, municipio y colonia a partir de CPdescarga.txt de Correos de México. El índice único comienza por código postal para facilitar su búsqueda. No requiere credenciales ni conexión con un proveedor postal externo.
 
 | Método | Endpoint | Parámetros |
 | --- | --- | --- |
-| GET | `/catalogos/paises` | `busqueda`, opcional. |
-| GET | `/catalogos/paises/{idPais}/estados` | `idPais` del catálogo de países; `busqueda`, opcional. |
-| GET | `/catalogos/estados/{idEstado}/municipios` | `idEstado` del catálogo de estados; `busqueda`, opcional. |
+| GET | `/catalogos/codigos-postales/{codigoPostal}` | Código postal mexicano de cinco dígitos; devuelve país, estado, municipio y colonias con ciudad cuando está disponible. |
+| GET | `/catalogos/paises` | Países almacenados en el catálogo; admite `busqueda`. |
 | GET | `/catalogos/nacionalidades` | `busqueda`, opcional. |
 | GET | `/catalogos/ocupaciones` | `busqueda`, opcional. |
 | GET | `/gestopago/productos` | JWT; devuelve el catálogo disponible. |
 | POST | `/gestopago/productos/paginar` | JWT y `{"pagina":0,"tamanio":10}`. |
 
-Los catálogos de registro devuelven listas en `datos`, con identificadores y nombres. Los productos incluyen `idServicio`, `idProducto`, `idCatTipoServicio`, `servicio`, `producto`, `tipoFront`, `precio`, `tipoReferencia`, `leyenda`, `showAyuda` y `hasDigitoVerificador`. `tipoFront = 1` identifica recargas de importe fijo y `tipoFront = 2`, servicios de importe capturado.
+Nacionalidades y ocupaciones devuelven listas en `datos`, con identificadores y nombres. La consulta postal devuelve un objeto con `codigoPostal`, `pais`, `estado`, `municipio` y `colonias`; cada colonia contiene `nombre` y `ciudad`. Los productos incluyen `idServicio`, `idProducto`, `idCatTipoServicio`, `servicio`, `producto`, `tipoFront`, `precio`, `tipoReferencia`, `leyenda`, `showAyuda` y `hasDigitoVerificador`. `tipoFront = 1` identifica recargas de importe fijo y `tipoFront = 2`, servicios de importe capturado.
 
 El catálogo de productos se sincroniza con GestoPago cada día a las 12:00, hora de Ciudad de México, y utiliza caché Redis. La sincronización actualiza productos y desactiva los que salen del catálogo sin borrar sus operaciones. Se evita reemplazar los datos con respuestas vacías o incompletas. El acceso HTTP a `/gestopago/productos/sincronizar` y a las rutas de `/personas` está bloqueado para los clientes.
+
+## Comprobantes por correo
+
+Cada pago que termina como exitoso o fallido guarda un comprobante para enviarlo al correo del usuario asociado a la cuenta. Incluye servicio, producto, importe, UPC, fecha y los últimos cuatro dígitos de la cuenta. Los fallidos incluyen el motivo y el mensaje de GestoPago cuando están disponibles. Los pendientes esperan su resolución.
+
+El envío utiliza la API HTTPS de Brevo. Se configura con `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` y `BREVO_SENDER_NAME` en el `.env` local o en las variables de Railway. El remitente debe estar verificado en Brevo. La migración V22 crea `gestopago_comprobantes_correo`; no se envían pagos anteriores a esta integración.
+
+La cola se procesa cada 15 segundos y conserva los comprobantes después de reiniciar la API. Cada pago tiene un único registro y una clave de idempotencia de Brevo. Los errores temporales se reintentan hasta cinco veces, separados por un minuto. Los errores definitivos y los intentos antiguos con resultado incierto se conservan para revisión; el correo no modifica el resultado del pago. La aceptación por Brevo se registra junto con su identificador de mensaje.
 
 ## Pagos e historial
 
@@ -253,3 +263,9 @@ Los contadores se guardan en PostgreSQL y se comparten entre instancias. Las res
 ```
 
 Se prueban registro, validaciones, catálogos, consultas propias, pagos, historial, autenticación, cookies, CSRF, sesión única y límites de solicitudes. Las pruebas de integración utilizan una base PostgreSQL de pruebas configurada con `GESTOPAGO_TEST_DB_URL`, `GESTOPAGO_TEST_DB_USER` y `GESTOPAGO_TEST_DB_PASSWORD`. Cubren solicitudes simultáneas, límites compartidos y descuentos de saldo realizados una sola vez. Sin esas variables, se ejecutan las pruebas que no necesitan esa base externa.
+
+El código aceptado por Google Authenticator al iniciar sesión se guarda como hash BCrypt asociado a esa sesión y se utiliza como PIN de compras. Se conserva al renovar el acceso y deja de funcionar al cerrar o sustituir la sesión. El registro ya no solicita un PIN fijo.
+
+Los productos con `tipoReferencia` `a` o `ab` requieren un teléfono de diez dígitos. Los demás conservan su referencia de servicio. Al reservar un pago se guarda la leyenda del producto; se devuelve en la consulta y se incluye en el comprobante por correo.
+
+Los domicilios de otros países admiten captura manual de estado, municipio y colonia, con letras, números y espacios. Su código postal admite hasta 20 caracteres, con letras, números, espacios y guion. México conserva el código postal de cinco dígitos y la consulta de su catálogo postal.

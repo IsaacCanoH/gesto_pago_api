@@ -221,6 +221,12 @@ public class GlobalExceptionHandler {
         return respuestaError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
+    @ExceptionHandler(GestoPagoCodigoPostalNoDisponibleException.class)
+    public ResponseEntity<GenericResponse<Void>> manejarCodigoPostalNoDisponible(
+            GestoPagoCodigoPostalNoDisponibleException exception) {
+        return respuestaError(HttpStatus.SERVICE_UNAVAILABLE, exception.getMessage());
+    }
+
     @ExceptionHandler(GestoPagoCatalogoNoEncontradoException.class)
     public ResponseEntity<GenericResponse<Void>> manejarCatalogoNoEncontrado(
             GestoPagoCatalogoNoEncontradoException exception) {

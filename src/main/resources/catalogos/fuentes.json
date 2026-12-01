@@ -2,177 +2,40 @@
   "fechaDescarga": "2026-11-28T15:58:53.766259+00:00",
   "fuentes": [
     {
+      "nombre": "¡En español, por favor! — Profesiones",
+      "url": "https://ss-ilucica-trogir.skole.hr/wp-content/uploads/sites/381/2025/01/PROFESIONES.pdf",
+      "pagina": 1,
+      "sha256": "8f6df5839925465ac596627bd1fafe146de69e692ba7f33240bfe957f81d884d",
+      "transformaciones": "Extracción de la primera página por columnas. Unión de nombres partidos en líneas, eliminación de finales abiertos de especialidad y corrección de Farmacéutico. Actor y Actriz se presentan como opciones separadas. Se conservan los nombres completos cuando son necesarios. No se incluye Desempleado. Carga inicial mediante migración V25."
+    },
+    {
       "nombre": "Countries States Cities Database",
       "url": "https://github.com/dr5hn/countries-states-cities-database",
       "licencia": "ODbL-1.0",
       "atribucion": "Data by Countries States Cities Database | https://github.com/dr5hn/countries-states-cities-database | ODbL v1.0",
-      "transformaciones": "Paises con traduccion al espanol cuando existe. Estados de primer nivel; Mexico sustituido por INEGI. Se conservan identificadores de origen."
-    },
-    {
-      "nombre": "INEGI. Catalogo Unico de Claves Geoestadisticas",
-      "url": "https://www.inegi.org.mx/servicios/catalogounico/",
-      "licencia": "https://www.inegi.org.mx/inegi/terminos.html",
-      "atribucion": "Fuente: INEGI, Catalogo Unico de Claves Geoestadisticas. Consulta: 2026-11-28.",
-      "transformaciones": "Seleccion de claves y nombres de entidades y municipios; prefijo MX en identificadores."
-    },
-    {
-      "nombre": "INEGI. Sistema Nacional de Clasificacion de Ocupaciones 2019. SINCO. 2020.",
-      "url": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198411",
-      "licencia": "https://www.inegi.org.mx/inegi/terminos.html",
-      "atribucion": "Fuente: INEGI, Sistema Nacional de Clasificacion de Ocupaciones 2019. SINCO. 2020.",
-      "transformaciones": "Extraccion de los grupos unitarios de cuatro digitos de la version abreviada; union de lineas del PDF. Transformacion realizada por Gesto Pago. Adecuacion editorial de las 490 denominaciones al singular, con concordancia de adjetivos y verbos. Se mantienen los codigos, la clasificacion y los complementos plurales que corresponden al significado. El documento original permanece intacto. Las 38 etiquetas superiores a 100 caracteres se resumen editorialmente en nombre; su denominacion completa se conserva en descripcion."
+      "transformaciones": "Se conservan los 250 países, sus nombres en español y códigos ISO del catálogo anterior. Carga inicial en tabla mediante migración V25."
     },
     {
       "nombre": "Wikidata. P1549, gentilicio; P297, codigo ISO de pais",
       "url": "https://www.wikidata.org/wiki/Property:P1549",
       "licencia": "CC0-1.0",
-      "transformaciones": "Gentilicios disponibles en espanol vinculados a paises del catalogo. Una opcion por pais, preferentemente femenina segun calificador del origen; se excluyen plurales identificados y se conserva una variante existente. No constituye verificacion de ciudadania."
+      "transformaciones": "Gentilicios disponibles en espanol vinculados a codigos ISO de pais. Una opcion por pais, preferentemente femenina segun calificador del origen; se excluyen plurales identificados y se conserva una variante existente. No constituye verificacion de ciudadania. Se conservan las 72 opciones existentes y su relación con el país; carga inicial en tabla mediante migración V25."
+    },
+    {
+      "nombre": "Correos de México. Catálogo Nacional de Códigos Postales",
+      "url": "https://www.correosdemexico.gob.mx/SSLServicios/ConsultaCP/CodigoPostal_Exportar.aspx",
+      "archivoOrigen": "CPdescarga.txt",
+      "sha256": "4226fff1b293aebfb83db6ed430a52966bf6a1110b69e2fa4c8f25401e445fe8",
+      "aviso": "El Catálogo Nacional de Códigos Postales, es elaborado por Correos de México y se proporciona en forma gratuita para uso particular, no estando permitida su comercialización, total o parcial, ni su distribución a terceros bajo ningún concepto.",
+      "transformaciones": "Lectura Windows-1252 con separador |. Se conservan código postal, estado, municipio y asentamiento, sin duplicados en esos cuatro campos. Migración V21 en UTF-8; código postal conservado como texto.",
+      "filasOrigen": 159591,
+      "filasImportadas": 158570
     }
   ],
   "archivosOriginales": [
     {
       "archivo": "4-72-Clausula-Licencia-Abierta.txt",
       "sha256": "6d94032c8a4acd9da801682a96118192d0a2a309f785dfb5498085c8558a9f4d"
-    },
-    {
-      "archivo": "countries.json",
-      "sha256": "43df689ce9303665de103f0643b2b633adb1dca8320bf49db5d1df4b30c3a182"
-    },
-    {
-      "archivo": "estados-inegi.json",
-      "sha256": "504d80452aa87d483ae5c927c3dad6f666f517e93a68ee09c2c076ac3422e8c6"
-    },
-    {
-      "archivo": "LICENSE-ODbL.txt",
-      "sha256": "6042621cae96bbce3a10739b480a074e25b0ea23025c00d7874582ad2c47b780"
-    },
-    {
-      "archivo": "municipios-01.json",
-      "sha256": "3143fa70bf5200f619607e444072264a37210244df7826ae28bfee5c645a82d1"
-    },
-    {
-      "archivo": "municipios-02.json",
-      "sha256": "31e633c6ea1b3704bcdc175d75a535a56a35629962789d6acd1a1cd9ca350e65"
-    },
-    {
-      "archivo": "municipios-03.json",
-      "sha256": "243080b6c4571587e2f2d3b3b0823ea6d0fb78fff1fbe5adf195c8a7ce807189"
-    },
-    {
-      "archivo": "municipios-04.json",
-      "sha256": "8cc5f12b823ac594dc72eda819f72fb9786589e5031f05816594951dafb106e5"
-    },
-    {
-      "archivo": "municipios-05.json",
-      "sha256": "25a91ad8e4bf84037a22d49eace530033523c822958a0fe9737b96a1cf23d04a"
-    },
-    {
-      "archivo": "municipios-06.json",
-      "sha256": "d3915837448bdf7004688bcefc2b542aef6f6285af5705566a1be4f42c99ecf9"
-    },
-    {
-      "archivo": "municipios-07.json",
-      "sha256": "8bf119b5cc25a0421ee7c86f5d52948aae50377a8c4820b2e2bfec9b8ea43145"
-    },
-    {
-      "archivo": "municipios-08.json",
-      "sha256": "a60a4234c34c2c7b893f15cea664ae70f3bb8d27e4025fc23972788040d51900"
-    },
-    {
-      "archivo": "municipios-09.json",
-      "sha256": "b11a202fd0ed19956b098f1f2f3e8a4d9edcca6c7ea5408534da1ef0b02510e2"
-    },
-    {
-      "archivo": "municipios-10.json",
-      "sha256": "0dad1522e9c14b269ac2a5976810cdae6c638e9b2cff1bebcf8a87fbebabfccd"
-    },
-    {
-      "archivo": "municipios-11.json",
-      "sha256": "ad8a28c7d7bdbbe993cea70a6ed7bdc66c25d545e3759aadf3990429add63f88"
-    },
-    {
-      "archivo": "municipios-12.json",
-      "sha256": "0fe0da20b587e90d1e304cebaa7cad21948be1d50a2ce8992f0a25f059c5ed7e"
-    },
-    {
-      "archivo": "municipios-13.json",
-      "sha256": "d44e31190fdb6142f776023d55fe4e6cac332b5238456433b29e867848e03b84"
-    },
-    {
-      "archivo": "municipios-14.json",
-      "sha256": "e5e35a99b9dac7d33128403adc8400bfeabee28334333c04a269c88c95ee1a38"
-    },
-    {
-      "archivo": "municipios-15.json",
-      "sha256": "cf14d09d1db9e158ac8a1fa7483225bc447388ef5ffc00fa61517dd2614f3a62"
-    },
-    {
-      "archivo": "municipios-16.json",
-      "sha256": "dd3370193086485db54a865a49fae64fec07101bc92aa4ccb27f0811acde5514"
-    },
-    {
-      "archivo": "municipios-17.json",
-      "sha256": "eae31f8203faa218efa7d94b4f1dcd7270e88a020d7f15bf0900490a7ca3eb2a"
-    },
-    {
-      "archivo": "municipios-18.json",
-      "sha256": "9b06caef35c52234532858ea72ba68efcd6b5aceb050ab3d6faa50f22945da37"
-    },
-    {
-      "archivo": "municipios-19.json",
-      "sha256": "31f5a3912494ba652d25964af7871190d9e83c258a2b6fbed9e31f5d33fbf19e"
-    },
-    {
-      "archivo": "municipios-20.json",
-      "sha256": "39c2b503a15eddf5c3bef56b16892ff896a5aa7ba57ae151dadc0f3c7db72fdc"
-    },
-    {
-      "archivo": "municipios-21.json",
-      "sha256": "054a9fb30faf071eee7c915c63a352cee67e5215bd1a367512818c463dffc8f2"
-    },
-    {
-      "archivo": "municipios-22.json",
-      "sha256": "5bc7b1678d062666c32423b7dc9cae9b9e80cda7e23caf22ed79edd56159b935"
-    },
-    {
-      "archivo": "municipios-23.json",
-      "sha256": "ea31ed8bfb6df4fbbb79788f7e8344d163bae1d4e4754290c0bc3d1b67b86440"
-    },
-    {
-      "archivo": "municipios-24.json",
-      "sha256": "795baf09719d8c8462a93d843b5efaaf3ca333e2688d6ae63e4bac0358ba334c"
-    },
-    {
-      "archivo": "municipios-25.json",
-      "sha256": "823d6637b08395c702c753dd2f5b1d1f45ced39271b79bb55f1fe8cd9afb4444"
-    },
-    {
-      "archivo": "municipios-26.json",
-      "sha256": "ab63badd30cff561c658040c3c81eba8141ddaa4b7e2c206c22b681d310277be"
-    },
-    {
-      "archivo": "municipios-27.json",
-      "sha256": "21d2fee2a258f0ba229d3765b8227b31a42279813f7888e85384070305108b90"
-    },
-    {
-      "archivo": "municipios-28.json",
-      "sha256": "7c2a43bb4b067fb043f417cc6e1c2a5f16c74afe68d7fc8492cb45a480151369"
-    },
-    {
-      "archivo": "municipios-29.json",
-      "sha256": "fa32c92c55beb6b3adb006d96009b26a3c92d95225d248884530d8171ca700e1"
-    },
-    {
-      "archivo": "municipios-30.json",
-      "sha256": "661c235fa4cc60a23f2632d44dc61dce4c714b4567f52a9b2271a346399c91c3"
-    },
-    {
-      "archivo": "municipios-31.json",
-      "sha256": "8f93f889d64f90eaf8dcfe10ae666b61e43c9dfbccb11bee496dfac40b30d0b1"
-    },
-    {
-      "archivo": "municipios-32.json",
-      "sha256": "067fb84e1526a1a390658cf5d98dd0c7b159c58a277cb28cd7137332bce05f50"
     },
     {
       "archivo": "nacionalidades-wikidata.json",
@@ -189,14 +52,6 @@
     {
       "archivo": "sinco-2019.pdf",
       "sha256": "6a8a80d6e193ecb466d2b3d85478b62c310476dc84d6b6a15b1af2530176f5f6"
-    },
-    {
-      "archivo": "SOURCES-CSC.txt",
-      "sha256": "95ba3f248c3b5ee962115d91aa40755e1b6c1c418e815319c3c22257847d7fb8"
-    },
-    {
-      "archivo": "states.json",
-      "sha256": "698fee214a1b41e17c46a16bc9f88cc71e44a8474f2cb6deb84d1d99a36d9e61"
     },
     {
       "archivo": "Unicode-3.0.txt",

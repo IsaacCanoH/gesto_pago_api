@@ -1,5 +1,7 @@
 package com.proyecto.servicios.service.Impl;
 
+import com.proyecto.servicios.service.GestoPagoComprobanteService;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -40,6 +42,7 @@ class GestoPagoEstadoPagoServiceImplTest {
     @Mock private GestoPagoPagoRepository pagos;
     @Mock private GestoPagoCuentaRepository cuentas;
     @Mock private GestoPagoUsuarioRepository usuarios;
+    @Mock private GestoPagoComprobanteService comprobantes;
 
     private GestoPagoEstadoPagoServiceImpl servicio;
     private GestoPagoPago pago;
@@ -47,7 +50,7 @@ class GestoPagoEstadoPagoServiceImplTest {
 
     @BeforeEach
     void preparar() {
-        servicio = new GestoPagoEstadoPagoServiceImpl(pagos, cuentas, usuarios);
+        servicio = new GestoPagoEstadoPagoServiceImpl(pagos, cuentas, usuarios, comprobantes);
         cuenta = new GestoPagoCuenta();
         cuenta.setId(7);
         cuenta.setSaldo(new BigDecimal("100.00"));
@@ -72,6 +75,7 @@ class GestoPagoEstadoPagoServiceImplTest {
         assertEquals(GestoPagoEstadoPago.EXITOSO, pago.getEstatus());
         assertEquals("701", pago.getNumeroAutorizacion());
         verify(cuentas, times(1)).findByIdParaLiquidar(7);
+        verify(comprobantes, times(1)).encolar(pago);
     }
 
     @Test
@@ -85,6 +89,7 @@ class GestoPagoEstadoPagoServiceImplTest {
         assertEquals(new BigDecimal("100.00"), cuenta.getSaldo());
         assertEquals(new BigDecimal("0.00"), cuenta.getSaldoRetenido());
         assertEquals(GestoPagoEstadoPago.FALLIDO, pago.getEstatus());
+        verify(comprobantes, times(1)).encolar(pago);
     }
 
     @Test

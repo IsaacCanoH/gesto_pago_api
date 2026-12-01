@@ -2,6 +2,9 @@ package com.proyecto.servicios.service.Impl;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Objects;
+import com.proyecto.servicios.entity.gestopago.GestoPagoSesion;
+import com.proyecto.servicios.repositorys.gestopago.GestoPagoSesionRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -26,20 +29,23 @@ public class GestoPagoPinServiceImpl implements GestoPagoPinService {
 
     private final GestoPagoUsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final GestoPagoSesionRepository sesiones;
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager",
             noRollbackFor = {GestoPagoPinInvalidoException.class, GestoPagoPinBloqueadoException.class})
     public void validar(Integer usuarioId, String pin) {
         GestoPagoUsuario usuario = obtenerUsuarioActivoParaPin(usuarioId);
-        if (usuario.getPinHash() == null) {
-            throw new GestoPagoPinNoConfiguradoException();
-        }
         Instant ahora = Instant.now();
+        String pinHash = sesiones.buscarNoRevocadas(usuarioId).stream()
+                .filter(sesion -> sesion.estaVigente(ahora))
+                .map(GestoPagoSesion::getPinComprasHash)
+                .filter(Objects::nonNull).findFirst()
+                .orElseThrow(GestoPagoPinNoConfiguradoException::new);
         if (usuario.getPinBloqueadoHasta() != null && ahora.isBefore(usuario.getPinBloqueadoHasta())) {
             throw new GestoPagoPinBloqueadoException();
         }
-        if (!passwordEncoder.matches(pin, usuario.getPinHash())) {
+        if (!passwordEncoder.matches(pin, pinHash)) {
             int intentos = usuario.getPinIntentosFallidos() + 1;
             if (intentos >= INTENTOS_MAXIMOS) {
                 usuario.setPinIntentosFallidos(0);

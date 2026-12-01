@@ -22,4 +22,8 @@ public class GestoPagoProductoResponse {
     private Boolean showAyuda;
     private String tipoReferencia;
     private String leyenda;
+
+    public boolean isRequiereTelefono() {
+        return "a".equalsIgnoreCase(tipoReferencia) || "ab".equalsIgnoreCase(tipoReferencia);
+    }
 }

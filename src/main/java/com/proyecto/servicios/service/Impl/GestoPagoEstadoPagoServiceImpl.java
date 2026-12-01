@@ -1,5 +1,7 @@
 package com.proyecto.servicios.service.Impl;
 
+import com.proyecto.servicios.service.GestoPagoComprobanteService;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
@@ -41,6 +43,7 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
     private final GestoPagoPagoRepository pagoRepository;
     private final GestoPagoCuentaRepository cuentaRepository;
     private final GestoPagoUsuarioRepository usuarioRepository;
+    private final GestoPagoComprobanteService comprobantes;
 
     @Override
     @Transactional(transactionManager = "sfTransactionManager")
@@ -176,6 +179,7 @@ public class GestoPagoEstadoPagoServiceImpl implements GestoPagoEstadoPagoServic
         }
         pago.setEstatus(resultado);
         pago.setFechaResolucion(Instant.now());
+        comprobantes.encolar(pago);
     }
 
     private void guardarRespuesta(GestoPagoPago pago, String codigo, String mensaje,

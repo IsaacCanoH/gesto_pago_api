@@ -61,6 +61,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(controllers = {
         GestoPagoAuthController.class,
+        com.proyecto.servicios.controller.GestoPagoRegistroCorreoController.class,
         GestoPagoUsuarioController.class,
         GestoPagoClienteController.class,
         GestoPagoCuentaController.class,
@@ -80,6 +81,8 @@ class GestoPagoSecurityWebTest {
 
     @Autowired
     private MockMvc mvc;
+
+    @MockBean private com.proyecto.servicios.service.GestoPagoRegistroCorreoService registroCorreo;
 
     @MockBean
     private GestoPagoAuthService authService;
@@ -107,6 +110,27 @@ class GestoPagoSecurityWebTest {
 
     @MockBean
     private GestoPagoSesionService sesionService;
+
+    @Test
+    void verificacionDeCorreoEsPublicaYValidaCorreoYCodigo() throws Exception {
+        UUID id = UUID.randomUUID();
+        when(registroCorreo.solicitar("cliente@gmail.com")).thenReturn(
+                new com.proyecto.servicios.model.gestopago.GestoPagoRegistroCorreoResponse(id, Instant.now().plusSeconds(300), Instant.now().plusSeconds(60)));
+        mvc.perform(post("/clientes/registro/correo/solicitar").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"correo\":\"cliente@gmail.com\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.datos.idVerificacion").value(id.toString()));
+        mvc.perform(post("/clientes/registro/correo/solicitar").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"correo\":\"cliente@outlook.com\"}"))
+                .andExpect(status().isBadRequest());
+        when(registroCorreo.confirmar(id, "012345")).thenReturn(Instant.now().plusSeconds(1800));
+        mvc.perform(post("/clientes/registro/correo/confirmar").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"idVerificacion\":\"" + id + "\",\"codigo\":\"012345\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.datos.verificadoHasta").exists());
+        mvc.perform(post("/clientes/registro/correo/confirmar").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"idVerificacion\":\"" + id + "\",\"codigo\":\"12345A\"}"))
+                .andExpect(status().isBadRequest());
+        verify(registroCorreo, times(1)).confirmar(any(), any());
+    }
 
     @Test
     void loginPublico() throws Exception {
@@ -486,7 +510,7 @@ class GestoPagoSecurityWebTest {
                         .header("Authorization", "Bearer token-valido")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"contrasenaActual\":\"ClaveVieja1!\","
-                                + "\"contrasenaNueva\":\"ClaveNueva2!\"}"))
+                                + "\"contrasenaNueva\":\"Nueva12!\"}"))
                 .andExpect(status().isOk());
 
         verify(usuarioService).cambiarContrasena(eq(7), eq(7), any());

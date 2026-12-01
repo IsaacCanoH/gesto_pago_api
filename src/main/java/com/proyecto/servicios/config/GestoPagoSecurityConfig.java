@@ -49,11 +49,11 @@ public class GestoPagoSecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "/clientes", "/auth/login", "/auth/totp/login",
+                        .requestMatchers(HttpMethod.POST, "/clientes", "/clientes/registro/disponibilidad",
+                                "/clientes/registro/correo/solicitar", "/clientes/registro/correo/confirmar", "/auth/login", "/auth/totp/login",
                                 "/auth/2fa/verificar", "/auth/2fa/reenviar", "/auth/refresh",
                                 "/auth/sesion/reemplazar", "/auth/sesion/cancelar-reemplazo").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/auth/csrf", "/catalogos/paises", "/catalogos/paises/*/estados",
-                                "/catalogos/estados/*/municipios", "/catalogos/nacionalidades",
+                        .requestMatchers(HttpMethod.GET, "/auth/csrf", "/catalogos/paises", "/catalogos/codigos-postales/*", "/catalogos/nacionalidades",
                                 "/catalogos/ocupaciones").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",

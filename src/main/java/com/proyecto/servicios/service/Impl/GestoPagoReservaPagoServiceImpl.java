@@ -85,6 +85,7 @@ public class GestoPagoReservaPagoServiceImpl implements GestoPagoReservaPagoServ
         GestoPagoPago pago = new GestoPagoPago();
         pago.setCuenta(cuenta);
         pago.setProducto(producto);
+        pago.setLeyendaProducto(producto.getLeyenda());
         pago.setIdServicioProveedor(producto.getIdServicio());
         pago.setIdProductoProveedor(producto.getIdProducto());
         pago.setMontoPago(monto);
@@ -126,26 +127,26 @@ public class GestoPagoReservaPagoServiceImpl implements GestoPagoReservaPagoServ
                 || Long.valueOf(11).equals(producto.getIdCatTipoServicio())) {
             throw new GestoPagoPagoInvalidoException("Los productos con PIN aún no están disponibles");
         }
-        if (Integer.valueOf(2).equals(producto.getTipoFront())) {
-            if (command.referencia() == null || command.referencia().isBlank()
-                    || command.referencia().length() > 100) {
-                throw new GestoPagoPagoInvalidoException("La referencia debe tener entre 1 y 100 caracteres");
-            }
-            return new DatosProveedor("1111111111", command.referencia());
+        if (!Integer.valueOf(1).equals(producto.getTipoFront()) && !Integer.valueOf(2).equals(producto.getTipoFront())) {
+            throw new GestoPagoPagoInvalidoException("El tipo de producto no está disponible para pagos");
         }
-        if (Integer.valueOf(1).equals(producto.getTipoFront())) {
-            if (command.telefono() == null || command.telefono().isBlank()
-                    || command.telefono().length() < 10 || command.telefono().length() > 20
-                    || command.referencia() != null) {
-                throw new GestoPagoPagoInvalidoException(
-                        "Este producto requiere un teléfono o identificador de 10 a 20 caracteres, sin referencia adicional");
-            }
-            if (producto.getPrecio() == null || producto.getPrecio().compareTo(monto) != 0) {
-                throw new GestoPagoPagoInvalidoException("El monto debe coincidir con el precio del producto");
-            }
-            return new DatosProveedor(command.telefono(), null);
+        if (Integer.valueOf(1).equals(producto.getTipoFront())
+                && (producto.getPrecio() == null || producto.getPrecio().compareTo(monto) != 0)) {
+            throw new GestoPagoPagoInvalidoException("El monto debe coincidir con el precio del producto");
         }
-        throw new GestoPagoPagoInvalidoException("El tipo de producto no está disponible para pagos");
+        String referencia = command.referencia() != null ? command.referencia() : command.telefono();
+        if (referencia == null || referencia.isBlank() || referencia.length() > 100) {
+            throw new GestoPagoPagoInvalidoException("La referencia debe tener entre 1 y 100 caracteres");
+        }
+        boolean telefono = "a".equalsIgnoreCase(producto.getTipoReferencia())
+                || "ab".equalsIgnoreCase(producto.getTipoReferencia());
+        if (telefono) {
+            if (!referencia.matches("[0-9]{10}")) {
+                throw new GestoPagoPagoInvalidoException("Ingresa un teléfono de 10 dígitos, solo números");
+            }
+            return new DatosProveedor(referencia, null);
+        }
+        return new DatosProveedor("1111111111", referencia);
     }
 
     private record DatosProveedor(String telefono, String referencia) {

@@ -39,7 +39,8 @@ public class GestoPagoDomicilioParcialRequest implements TextoRecortable {
     @Pattern(regexp = ".*\\S.*", message = "no puede contener solo espacios")
     private String estado;
 
-    @Pattern(regexp = "^[0-9]{5}$", message = "debe tener exactamente 5 dígitos")
+    @Size(max = 20, message = "no debe superar 20 caracteres")
+    @Pattern(regexp = "^[\\p{L}\\p{N}][\\p{L}\\p{N} -]*$", message = "solo admite letras, números, espacios y guion")
     private String codigoPostal;
 
     @Size(max = 60, message = "no debe superar 60 caracteres")

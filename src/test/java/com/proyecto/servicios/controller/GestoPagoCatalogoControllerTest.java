@@ -24,8 +24,17 @@ import org.springframework.test.web.servlet.MockMvc;
 @Import({GestoPagoSecurityConfig.class,
         com.proyecto.servicios.config.GestoPagoSeguridadWebConfig.class,
         com.proyecto.servicios.security.GestoPagoWebSession.class, GestoPagoSecurityErrorWriter.class,
-        GestoPagoCatalogoRepository.class, GestoPagoCatalogoServiceImpl.class})
+        GestoPagoCatalogoRepository.class, GestoPagoCatalogoServiceImpl.class,
+        GestoPagoCatalogoControllerTest.CatalogosConfig.class})
 class GestoPagoCatalogoControllerTest {
+    @org.springframework.boot.test.context.TestConfiguration
+    static class CatalogosConfig {
+        @org.springframework.context.annotation.Bean(name = "sfDatasource")
+        javax.sql.DataSource datasource() {
+            return com.proyecto.servicios.support.GestoPagoCatalogoFixture.crear();
+        }
+    }
+
     @MockBean private com.proyecto.servicios.security.GestoPagoLimiteSolicitudes limites;
     @org.junit.jupiter.api.BeforeEach
     void permitirSolicitudes() {
@@ -38,15 +47,17 @@ class GestoPagoCatalogoControllerTest {
     private MockMvc mvc;
 
     @MockBean
+    private com.proyecto.servicios.service.GestoPagoCodigoPostalService codigosPostales;
+
+    @MockBean
     private GestoPagoAuthService authService;
 
     @MockBean
     private GestoPagoSesionService sesionService;
 
     @Test
-    void losCincoCatalogosSonPublicosYConservanElFormatoDeLaApi() throws Exception {
-        for (String ruta : new String[]{"/catalogos/paises", "/catalogos/paises/MX/estados",
-                "/catalogos/estados/MX-11/municipios", "/catalogos/nacionalidades", "/catalogos/ocupaciones"}) {
+    void losCatalogosRestantesSonPublicosYConservanElFormatoDeLaApi() throws Exception {
+        for (String ruta : new String[]{"/catalogos/paises", "/catalogos/nacionalidades", "/catalogos/ocupaciones"}) {
             mvc.perform(get(ruta))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.codigo").value(0))
@@ -59,8 +70,8 @@ class GestoPagoCatalogoControllerTest {
 
     @Test
     void consultaPublicaIgnoraCredencialesDeUnaSesionAnterior() throws Exception {
-        mvc.perform(get("/catalogos/paises").header("Authorization", "Bearer expirado")
-                        .param("busqueda", "mexico"))
+        mvc.perform(get("/catalogos/nacionalidades").header("Authorization", "Bearer expirado")
+                        .param("busqueda", "mexicana"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.datos.length()").value(1))
                 .andExpect(jsonPath("$.datos[0].id").value("MX"));
@@ -68,18 +79,34 @@ class GestoPagoCatalogoControllerTest {
     }
 
     @Test
-    void paisInexistenteDevuelve404ConElFormatoDeErrorHabitual() throws Exception {
-        mvc.perform(get("/catalogos/paises/ZZ/estados"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.codigo").value(1))
-                .andExpect(jsonPath("$.mensaje").value("País no encontrado en el catálogo"));
+    void consultaCodigoPostalSinAutenticacionConElFormatoDeLaApi() throws Exception {
+        var direccion = new com.proyecto.servicios.model.catalogos.CatalogoCodigoPostal(
+                "06700", "México", "Ciudad de México", "Cuauhtémoc", java.util.List.of(
+                new com.proyecto.servicios.model.catalogos.CatalogoCodigoPostal.Colonia("Roma Norte", "Ciudad de México")));
+        org.mockito.Mockito.when(codigosPostales.consultar("06700")).thenReturn(direccion);
+        mvc.perform(get("/catalogos/codigos-postales/06700").header("Authorization", "Bearer expirado"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.codigo").value(0))
+                .andExpect(jsonPath("$.datos.codigoPostal").value("06700"))
+                .andExpect(jsonPath("$.datos.colonias[0].nombre").value("Roma Norte"));
+        verifyNoInteractions(authService, sesionService);
     }
 
     @Test
-    void estadoInexistenteDevuelve404() throws Exception {
-        mvc.perform(get("/catalogos/estados/MX-99/municipios"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.codigo").value(1));
+    void erroresPostalesMantienenElContratoSinExponerElProveedor() throws Exception {
+        org.mockito.Mockito.when(codigosPostales.consultar("00000"))
+                .thenThrow(new com.proyecto.servicios.exception.GestoPagoCatalogoNoEncontradoException("No encontramos ese código postal en México"));
+        mvc.perform(get("/catalogos/codigos-postales/00000"))
+                .andExpect(status().isNotFound()).andExpect(jsonPath("$.codigo").value(1));
+        org.mockito.Mockito.when(codigosPostales.consultar("06700"))
+                .thenThrow(new com.proyecto.servicios.exception.GestoPagoCodigoPostalNoDisponibleException());
+        mvc.perform(get("/catalogos/codigos-postales/06700"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.mensaje").value("No pudimos consultar el código postal. Intenta de nuevo."));
+        org.mockito.Mockito.when(codigosPostales.consultar("abcde"))
+                .thenThrow(new com.proyecto.servicios.exception.GestoPagoClienteInvalidoException("El código postal debe tener exactamente 5 dígitos"));
+        mvc.perform(get("/catalogos/codigos-postales/abcde"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

@@ -11,6 +11,10 @@ public interface GestoPagoClienteRepository extends JpaRepository<GestoPagoClien
         JpaSpecificationExecutor<GestoPagoCliente> {
     boolean existsByCurp(String curp);
 
+    boolean existsByCurpIgnoreCase(String curp);
+
+    boolean existsByRfcIgnoreCase(String rfc);
+
     boolean existsByRfc(String rfc);
 
 }

@@ -50,6 +50,9 @@ import com.proyecto.servicios.service.GestoPagoSesionService;
 
 @EnabledIfEnvironmentVariable(named = "GESTOPAGO_TEST_DB_URL", matches = ".+")
 @SpringBootTest(properties = {
+        "gestopago.correo.api-key=clave-falsa-de-pruebas",
+        "gestopago.correo.sender-email=pruebas@example.test",
+        "gestopago.correo.initial-delay-ms=3600000",
     "gestopago.auth.id-distribuidor=1", "gestopago.auth.codigo-dispositivo=prueba",
     "gestopago.auth.password=prueba", "gestopago.jwt.secret=clave-de-pruebas-con-mas-de-32-caracteres",
     "gestopago.totp.key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
@@ -75,12 +78,18 @@ class GestoPagoSesionUnicaIntegrationTest {
     @Autowired private MockMvc mvc;
     @Autowired private ObjectMapper json;
     @MockBean private JavaMailSender correo;
+    @MockBean private com.proyecto.servicios.client.BrevoCorreoClient brevo;
+    @Autowired private com.proyecto.servicios.service.GestoPagoRegistroCorreoService registroCorreo;
+    @Autowired private com.proyecto.servicios.service.GestoPagoPinService pin;
     private JdbcTemplate db;
     private Integer usuarioId;
     private String email;
 
     @BeforeEach
     void crearUsuario() {
+        org.mockito.Mockito.reset(brevo);
+        org.mockito.Mockito.when(brevo.enviar(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(new com.proyecto.servicios.model.gestopago.BrevoCorreoRequest.Respuesta("correo-de-prueba"));
         db = new JdbcTemplate(dataSource);
         db.update("DELETE FROM gestopago_limites_solicitudes");
         String id = UUID.randomUUID().toString().replace("-", "").toUpperCase();
@@ -98,6 +107,85 @@ class GestoPagoSesionUnicaIntegrationTest {
         usuarioId = usuarios.save(usuario).getId();
     }
 
+
+    @Test
+    void pinDeSesionSeConservaAlRenovarYSeEliminaAlCerrar() {
+        var sesion = sesiones.abrir(usuarioId, GestoPagoPlataforma.MOVIL, encoder.encode("012345"));
+        pin.validar(usuarioId, "012345");
+        assertThrows(com.proyecto.servicios.exception.GestoPagoPinInvalidoException.class,
+                () -> pin.validar(usuarioId, "654321"));
+        var renovada = sesiones.renovar(sesion.refreshToken());
+        pin.validar(usuarioId, "012345");
+        sesiones.cerrar(renovada.token());
+        assertThrows(com.proyecto.servicios.exception.GestoPagoPinNoConfiguradoException.class,
+                () -> pin.validar(usuarioId, "012345"));
+        assertEquals(0, db.queryForObject("select count(*) from gestopago_sesiones where usuario_id = ? and pin_compras_hash is not null", Integer.class, usuarioId));
+        sesiones.abrir(usuarioId, GestoPagoPlataforma.WEB, encoder.encode("654321"));
+        assertThrows(com.proyecto.servicios.exception.GestoPagoPinInvalidoException.class,
+                () -> pin.validar(usuarioId, "012345"));
+        pin.validar(usuarioId, "654321");
+    }
+
+    @Test
+    void correoDebeConfirmarseYLaPruebaSoloSeConsumeUnaVez() {
+        String destino = correoNuevo();
+        var reto = registroCorreo.solicitar("  " + destino.toUpperCase() + "  ");
+        var captor = org.mockito.ArgumentCaptor.forClass(com.proyecto.servicios.model.gestopago.BrevoCorreoRequest.class);
+        org.mockito.Mockito.verify(brevo).enviar(org.mockito.ArgumentMatchers.anyString(), captor.capture());
+        var mensaje = captor.getValue();
+        assertEquals(destino, mensaje.to().getFirst().email());
+        var matcher = java.util.regex.Pattern.compile("[0-9]{6}").matcher(mensaje.textContent());
+        assertTrue(matcher.find());
+        String codigo = matcher.group();
+        String hash = db.queryForObject("select codigo_hash from gestopago_verificaciones_registro where correo = ?", String.class, destino);
+        assertNotEquals(codigo, hash);
+        assertTrue(encoder.matches(codigo, hash));
+        assertThrows(com.proyecto.servicios.exception.GestoPagoClienteInvalidoException.class,
+                () -> registroCorreo.consumir(destino, reto.idVerificacion()));
+        assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.solicitar(destino));
+        assertTrue(registroCorreo.confirmar(reto.idVerificacion(), codigo).isAfter(Instant.now()));
+        assertNull(db.queryForObject("select codigo_hash from gestopago_verificaciones_registro where correo = ?", String.class, destino));
+        assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.confirmar(reto.idVerificacion(), codigo));
+        assertThrows(com.proyecto.servicios.exception.GestoPagoClienteInvalidoException.class,
+                () -> registroCorreo.consumir(correoNuevo(), reto.idVerificacion()));
+        registroCorreo.consumir(destino, reto.idVerificacion());
+        assertThrows(com.proyecto.servicios.exception.GestoPagoClienteInvalidoException.class,
+                () -> registroCorreo.consumir(destino, reto.idVerificacion()));
+    }
+
+    @Test
+    void correoLimitaIntentosYReenvioInvalidaElCodigoAnterior() {
+        String destino = correoNuevo();
+        var reto = registroCorreo.solicitar(destino);
+        db.update("update gestopago_verificaciones_registro set codigo_hash = ? where correo = ?", encoder.encode("012345"), destino);
+        for (int i = 0; i < 5; i++) {
+            assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.confirmar(reto.idVerificacion(), "000000"));
+        }
+        assertEquals(5, db.queryForObject("select intentos from gestopago_verificaciones_registro where correo = ?", Integer.class, destino));
+        assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.confirmar(reto.idVerificacion(), "012345"));
+        db.update("update gestopago_verificaciones_registro set enviado_en = CURRENT_TIMESTAMP - INTERVAL '61 seconds' where correo = ?", destino);
+        var nuevo = registroCorreo.solicitar(destino);
+        assertNotEquals(reto.idVerificacion(), nuevo.idVerificacion());
+        assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.confirmar(reto.idVerificacion(), "012345"));
+        assertEquals(0, db.queryForObject("select intentos from gestopago_verificaciones_registro where correo = ?", Integer.class, destino));
+        db.update("update gestopago_verificaciones_registro set expira_en = CURRENT_TIMESTAMP - INTERVAL '1 second' where correo = ?", destino);
+        assertThrows(GestoPagoVerificacionException.class, () -> registroCorreo.confirmar(nuevo.idVerificacion(), "012345"));
+    }
+
+    @Test
+    void noAceptaCorreosRegistradosNiPruebasDeCorreoVencidas() {
+        assertThrows(com.proyecto.servicios.exception.GestoPagoCorreoDuplicadoException.class, () -> registroCorreo.solicitar(email));
+        String destino = correoNuevo();
+        var reto = registroCorreo.solicitar(destino);
+        db.update("update gestopago_verificaciones_registro set verificado_hasta = CURRENT_TIMESTAMP - INTERVAL '1 second' where correo = ?", destino);
+        assertThrows(com.proyecto.servicios.exception.GestoPagoClienteInvalidoException.class,
+                () -> registroCorreo.consumir(destino, reto.idVerificacion()));
+    }
+
+    private String correoNuevo() {
+        return "registro-" + UUID.randomUUID() + "@gmail.com";
+    }
+
     @Test
     void conflictoDespuesDe2faSeConfirmaUnaVezYRevocaJwtYRefreshAnteriores() throws Exception {
         var anterior = sesiones.abrir(usuarioId, GestoPagoPlataforma.WEB);
@@ -111,6 +199,9 @@ class GestoPagoSesionUnicaIntegrationTest {
                 .andExpect(jsonPath("$.datos.token").doesNotExist()).andReturn();
         String permiso = json.readTree(response.getResponse().getContentAsString()).path("datos").path("confirmacion").asText();
         assertEquals(43, permiso.length());
+        String pinPendiente = db.queryForObject("select pin_compras_hash from gestopago_reemplazos_sesion where usuario_id = ?", String.class, usuarioId);
+        assertTrue(encoder.matches(codigo, pinPendiente));
+        assertNotEquals(codigo, pinPendiente);
         assertEquals(usuarioId, sesiones.validar(anterior.token()));
         assertEquals(1, activas());
         mvc.perform(post("/auth/2fa/verificar").contentType(MediaType.APPLICATION_JSON).content(body))
@@ -119,6 +210,8 @@ class GestoPagoSesionUnicaIntegrationTest {
                 .content(json.writeValueAsString(Map.of("confirmacion", permiso))))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.datos.token").isString());
         assertEquals(1, activas());
+        pin.validar(usuarioId, codigo);
+        assertNull(db.queryForObject("select pin_compras_hash from gestopago_reemplazos_sesion where usuario_id = ?", String.class, usuarioId));
         assertThrows(GestoPagoSesionSustituidaException.class, () -> sesiones.validar(anterior.token()));
         assertThrows(GestoPagoSesionSustituidaException.class, () -> sesiones.renovar(anterior.refreshToken()));
         assertThrows(GestoPagoVerificacionException.class, () -> sesiones.reemplazar(permiso));
